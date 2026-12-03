@@ -45,7 +45,11 @@
   #define TEMP_TIMER_IRQ_PRIO TEMP_TIMER_IRQ_PRIO_DEFAULT
 #endif
 #if HAS_TMC_SW_SERIAL
-  #include <SoftwareSerial.h>
+  #if ENABLED(CREALITY_TMC_UART_COMPAT)
+    #include "../../e3v3se/CrealityTMCSerial.h"
+  #else
+    #include <SoftwareSerial.h>
+  #endif
   #ifndef SWSERIAL_TIMER_IRQ_PRIO
     #define SWSERIAL_TIMER_IRQ_PRIO SWSERIAL_TIMER_IRQ_PRIO_DEFAULT
   #endif
@@ -191,7 +195,11 @@ bool HAL_timer_interrupt_enabled(const uint8_t timer_num) {
 }
 
 void SetTimerInterruptPriorities() {
-  TERN_(HAS_TMC_SW_SERIAL, SoftwareSerial::setInterruptPriority(SWSERIAL_TIMER_IRQ_PRIO, 0));
+  #if ENABLED(CREALITY_TMC_UART_COMPAT)
+    CrealityTMCSerial::setInterruptPriority(SWSERIAL_TIMER_IRQ_PRIO, 0);
+  #else
+    TERN_(HAS_TMC_SW_SERIAL, SoftwareSerial::setInterruptPriority(SWSERIAL_TIMER_IRQ_PRIO, 0));
+  #endif
   TERN_(HAS_SERVOS, libServo::setInterruptPriority(SERVO_TIMER_IRQ_PRIO, 0));
 }
 

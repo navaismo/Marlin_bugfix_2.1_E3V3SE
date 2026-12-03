@@ -1,0 +1,159 @@
+--- a/src/TMCStepper.h
++++ b/src/TMCStepper.h
+@@ -64,6 +64,15 @@
+ 	#include <SoftwareSerial.h>
+ #endif
+ 
++#if TMCSTEPPER_SW_SERIAL
++#if defined(CREALITY_TMC_UART_COMPAT) && CREALITY_TMC_UART_COMPAT
++  #include <CrealityTMCSerial.h>
++  using TMC2208SoftwareSerial = CrealityTMCSerial;
++#else
++  using TMC2208SoftwareSerial = SoftwareSerial;
++#endif
++#endif
++
+ #include "source/SERIAL_SWITCH.h"
+ #include "source/SW_SPI.h"
+ 
+--- a/src/source/TMC2208Stepper.cpp
++++ b/src/source/TMC2208Stepper.cpp
+@@ -38,7 +38,7 @@
+ 		#endif
+ 		slave_address(addr)
+ 		{
+-			SoftwareSerial *SWSerialObj = new SoftwareSerial(SW_RX_pin, SW_TX_pin);
++			TMC2208SoftwareSerial *SWSerialObj = new TMC2208SoftwareSerial(SW_RX_pin, SW_TX_pin);
+ 			SWSerial = SWSerialObj;
+ 			defaults();
+ 		}
+@@ -266,6 +266,86 @@
+ 
+ #endif // ARDUINO_ARCH_RP2040 && RP2040_SINGLE_WIRE_UART_PIN
+ 
++#if defined(CREALITY_TMC_UART_COMPAT) && CREALITY_TMC_UART_COMPAT
++// Transaction flow from the resolved TMCStepper 0.7.3 reference.
++uint64_t TMC2208Stepper::_sendDatagram(uint8_t datagram[], const uint8_t len, uint16_t timeout) {
++	while (available() > 0) serial_read(); // Flush
++
++	#if defined(ARDUINO_ARCH_AVR)
++		if (RXTX_pin > 0) {
++			digitalWrite(RXTX_pin, HIGH);
++			pinMode(RXTX_pin, OUTPUT);
++		}
++	#endif
++
++	for(int i=0; i<=len; i++) serial_write(datagram[i]);
++
++	#if defined(ARDUINO_ARCH_AVR)
++		if (RXTX_pin > 0) {
++			pinMode(RXTX_pin, INPUT_PULLUP);
++		}
++	#endif
++
++	delay(this->replyDelay);
++
++	// scan for the rx frame and read it
++	uint32_t ms = millis();
++	uint32_t sync_target = (static_cast<uint32_t>(datagram[0])<<16) | 0xFF00 | datagram[2];
++	uint32_t sync = 0;
++
++	do {
++		uint32_t ms2 = millis();
++		if (ms2 != ms) {
++			// 1ms tick
++			ms = ms2;
++			timeout--;
++		}
++		if (!timeout) return 0;
++
++		int16_t res = serial_read();
++		if (res < 0) continue;
++
++		sync <<= 8;
++		sync |= res & 0xFF;
++		sync &= 0xFFFFFF;
++
++	} while (sync != sync_target);
++
++	uint64_t out = sync;
++	ms = millis();
++	timeout = this->abort_window;
++
++	for(uint8_t i=0; i<5;) {
++		uint32_t ms2 = millis();
++		if (ms2 != ms) {
++			// 1ms tick
++			ms = ms2;
++			timeout--;
++		}
++		if (!timeout) return 0;
++
++		int16_t res = serial_read();
++		if (res < 0) continue;
++
++		out <<= 8;
++		out |= res & 0xFF;
++
++		i++;
++	}
++
++	#if defined(ARDUINO_ARCH_AVR)
++		if (RXTX_pin > 0) {
++			digitalWrite(RXTX_pin, HIGH);
++			pinMode(RXTX_pin, OUTPUT);
++		}
++	#endif
++
++	while (available() > 0) serial_read(); // Flush
++
++	return out;
++}
++
++#else
+ uint64_t TMC2208Stepper::_sendDatagram(uint8_t datagram[], const uint8_t len, uint16_t timeout) {
+ 	// === STEP 0: flush stale RX bytes ===
+ 	const uint32_t _flush_t0 = micros();
+@@ -349,6 +429,8 @@
+ 	return out;
+ }
+ 
++#endif
++
+ uint32_t TMC2208Stepper::read(uint8_t addr) {
+ 	constexpr uint8_t len = 3;
+ 	addr |= TMC_READ;
+@@ -358,7 +440,9 @@
+ 
+ 	for (uint8_t i = 0; i < max_retries; i++) {
+ 		preReadCommunication();
+-		delay(3);
++		#if !defined(CREALITY_TMC_UART_COMPAT) || !CREALITY_TMC_UART_COMPAT
++			delay(3);
++		#endif
+ 		out = _sendDatagram(datagram, len, abort_window);
+ 		postReadCommunication();
+ 
+--- a/src/source/TMC2208Stepper.h
++++ b/src/source/TMC2208Stepper.h
+@@ -196,7 +196,7 @@
+ 
+ 		Stream * HWSerial = nullptr;
+ 		#if TMCSTEPPER_SW_SERIAL
+-			SoftwareSerial * SWSerial = nullptr;
++			TMC2208SoftwareSerial * SWSerial = nullptr;
+ 			#if HAS_HALF_DUPLEX_MODE
+ 				const uint16_t RXTX_pin = 0; // Half duplex
+ 			#endif
+@@ -218,7 +218,11 @@
+ 		static constexpr uint8_t  TMC2208_SYNC = 0x05,
+ 															TMC2208_SLAVE_ADDR = 0x00;
+ 		static constexpr uint8_t replyDelay = 2;
++		#if defined(CREALITY_TMC_UART_COMPAT) && CREALITY_TMC_UART_COMPAT
++		static constexpr uint8_t abort_window = 5;
++		#else
+ 		static constexpr uint8_t abort_window = 8;
++		#endif
+ 		static constexpr uint8_t max_retries = 2;
+ 
+ 		uint64_t _sendDatagram(uint8_t [], const uint8_t, uint16_t);

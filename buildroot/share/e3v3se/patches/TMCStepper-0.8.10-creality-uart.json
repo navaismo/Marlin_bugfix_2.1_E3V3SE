@@ -1,0 +1,14 @@
+{
+  "src/TMCStepper.h": {
+    "original": "97b5947fc3b5153c0b29e620c2f990f54f04c127c075cafd174aa00479d29d7e",
+    "patched": "f06abf7b645f26f7d6b11ce83270ded985333abc561707d0d7d26b0f53ebf00c"
+  },
+  "src/source/TMC2208Stepper.cpp": {
+    "original": "3098280b29ee07af8dd3cf609cac96152552f57e2c5e84a40aef83471f02862c",
+    "patched": "c851a2b2b8a851f991d4d9fab9514e4c2083581855a528e03b71c3c50a50bdb4"
+  },
+  "src/source/TMC2208Stepper.h": {
+    "original": "046dc5486014e4f907af4b38a49d583cd6f166658762865963e761911c1f0e48",
+    "patched": "69687f0a3db3121fe6a9a649004b03b5c75814de3c7acca2ae7ab0ef0b610f46"
+  }
+}

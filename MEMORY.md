@@ -1,5 +1,19 @@
 # Repository memory
 
+## C13 TMC research (2026-12-01)
+
+- Active experimental branch: `c13_tmc_debug`, based on `c13_pure_octoprint`.
+  I preserved the validated TIM7 UART transport and enabled TMC_DEBUG.
+- I built an E0 TMC2208_STANDALONE candidate with XYZ UART/double-edge stepping,
+  conventional E pulses, both motion engines, E-steps 715.12 and unchanged timing.
+  It is not flashed or physically validated; the TPU failure is still unresolved.
+- I kept periodic driver monitoring and automatic monitor actions disabled.
+  ARM EEPROM comparison remains V93 / 771 bytes / 60 fields / 128 operations.
+- Persistent evidence and baseline/candidate artifacts: see
+  `docs/tmc-e0-standalone.md`. They live outside the source tree in
+  `/home/shaka/Projects/Marlin/Artifacts/TMC_Research/2026-12-01-C13-E0-standalone/`.
+
+
 ## Current integration (2026-11-03)
 
 - November upstream target: `1c204b77c916bb16b59aeb765bdca4e0fd180efa`.

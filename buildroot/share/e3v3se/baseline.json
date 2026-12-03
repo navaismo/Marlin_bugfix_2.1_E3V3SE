@@ -3,6 +3,7 @@
     ".gitignore",
     "Marlin/Configuration.h",
     "Marlin/Configuration_adv.h",
+    "Marlin/src/HAL/STM32/timers.cpp",
     "Marlin/src/MarlinCore.cpp",
     "Marlin/src/core/boards.h",
     "Marlin/src/core/macros.h",
@@ -18,6 +19,7 @@
     "Marlin/src/gcode/feature/pause/M125.cpp",
     "Marlin/src/gcode/feature/pause/M600.cpp",
     "Marlin/src/gcode/feature/powerloss/M1000.cpp",
+    "Marlin/src/gcode/feature/trinamic/M122.cpp",
     "Marlin/src/gcode/gcode.cpp",
     "Marlin/src/gcode/gcode.h",
     "Marlin/src/gcode/host/M115.cpp",
@@ -56,8 +58,8 @@
   ],
   "build": {
     "STM32F103RET6_creality": {
-      "ram": 18104,
-      "flash": 225856
+      "ram": 18048,
+      "flash": 232056
     }
   }
 }

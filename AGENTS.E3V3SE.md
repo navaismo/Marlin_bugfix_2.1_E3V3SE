@@ -21,6 +21,8 @@ Read [`MEMORY.md`](./MEMORY.md) for the repository's branch map, custom-feature 
 
 ## Verification
 
+- Write accounts of project work, tests, observations and decisions in the maintainer's first person (for example, "In my physical test..."). Do not describe the maintainer as "the user" or refer to "the user's test". Preserve validation limits, third-party attribution and technical descriptions of UI users.
+
 - Prefer a focused PlatformIO build for the active target plus the relevant native/build test. The exact commands and single-test selectors are in [`.github/copilot-instructions.md`](./.github/copilot-instructions.md).
 - Pin edits should be checked with `make validate-pins PINSPATH=<pin-family>`; broader board or formatting changes may also need `make validate-boards` or `make validate-lines`.
 - Report which board environment and branch/configuration were verified. A passing build for one variant does not validate the other MCU or the host-support variant.
@@ -37,6 +39,6 @@ Read [`MEMORY.md`](./MEMORY.md) for the repository's branch map, custom-feature 
 - Docs (`MEMORY.md`, this file, `.github/copilot-instructions.md`) are per-branch via git; update them on the branch you change.
 - After changing config defines run `config_profile.py --profile <name> derive`, then `check`, then update `baseline.json` (flash and boundary list) after review.
 
-## Current host-only variant (2026-11-15)
+## Current host-only variant (2026-12-01)
 
-This worktree is `c13_pure_octoprint`, with active profile `c13_pure_octoprint`. SD printing is excluded; bootloader SD flashing remains available. Keep the four SD-capable standard variants distinct from these host-only variants.
+This worktree is `c13_tmc_debug`, derived from `c13_pure_octoprint`, with active profile `c13_pure_octoprint`. The standalone E candidate and persistent reproduction artifacts are documented in `docs/tmc-e0-standalone.md`. SD printing is excluded; bootloader SD flashing remains available. Keep the four SD-capable standard variants distinct from these host-only variants.

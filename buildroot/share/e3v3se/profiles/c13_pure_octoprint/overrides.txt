@@ -7,7 +7,7 @@ Configuration.h E CUSTOM_MACHINE_NAME "Ender-3 V3 SE"
 Configuration.h E X_DRIVER_TYPE TMC2208
 Configuration.h E Y_DRIVER_TYPE TMC2208
 Configuration.h E Z_DRIVER_TYPE TMC2208
-Configuration.h E E0_DRIVER_TYPE TMC2208
+Configuration.h E E0_DRIVER_TYPE TMC2208_STANDALONE
 Configuration.h D AXIS4_NAME
 Configuration.h D AXIS4_ROTATES
 Configuration.h D AXIS5_NAME
@@ -228,6 +228,10 @@ Configuration_adv.h E CHOPPER_TIMING_X USER_X_24V
 Configuration_adv.h E CHOPPER_TIMING_Y USER_Y_24V
 Configuration_adv.h E CHOPPER_TIMING_Z USER_Z_24V
 Configuration_adv.h E CHOPPER_TIMING_E CHOPPER_DEFAULT_24V
+Configuration_adv.h E CURRENT_STEP_DOWN 0
+Configuration_adv.h D REPORT_CURRENT_CHANGE
+Configuration_adv.h D STOP_ON_ERROR
 Configuration_adv.h E HYBRID_THRESHOLD
+Configuration_adv.h E TMC_DEBUG
 Configuration_adv.h E MEATPACK_ON_SERIAL_PORT_1
 Configuration_adv.h D FREEZE_JERK

@@ -4981,3 +4981,20 @@ static_assert(WITHIN(MULTISTEPPING_LIMIT, 1, 128) && IS_POWER_OF_2(MULTISTEPPING
 #if ENABLED(DWIN_PRINT_DONE_SOUND) && !ALL(DWIN_CREALITY_LCD, DWIN_LCD_BEEP)
   #error "DWIN_PRINT_DONE_SOUND requires the Creality LCD and DWIN_LCD_BEEP."
 #endif
+
+// The compatibility UART is deliberately limited to the tested C13 hardware path.
+#if ENABLED(CREALITY_TMC_UART_COMPAT)
+  #if !MB(CREALITY_V3_GD303) || !defined(HAL_STM32) || !defined(STM32F103xE)
+    #error "CREALITY_TMC_UART_COMPAT requires C13 / STM32F103RE and the modern STM32 HAL."
+  #endif
+  #if !AXIS_DRIVER_TYPE_X(TMC2208) || !AXIS_DRIVER_TYPE_Y(TMC2208) || !AXIS_DRIVER_TYPE_Z(TMC2208)
+    #error "CREALITY_TMC_UART_COMPAT requires TMC2208 on XYZ."
+  #endif
+  #if X_SERIAL_RX_PIN != X_SERIAL_TX_PIN || Y_SERIAL_RX_PIN != Y_SERIAL_TX_PIN || Z_SERIAL_RX_PIN != Z_SERIAL_TX_PIN
+    #error "CREALITY_TMC_UART_COMPAT requires single-wire UART."
+  #endif
+  #ifdef TIMER_SERIAL
+    #error "CREALITY_TMC_UART_COMPAT owns TIM7; remove TIMER_SERIAL overrides."
+  #endif
+  static_assert(TMC_BAUD_RATE == 19200, "CREALITY_TMC_UART_COMPAT requires the stock 19200 baud request.");
+#endif

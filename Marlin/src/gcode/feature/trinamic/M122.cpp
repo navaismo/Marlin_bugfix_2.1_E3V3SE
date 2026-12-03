@@ -48,6 +48,20 @@
  *   P<ms> - Enable continuous debug reporting with the given interval in ms.
  */
 void GcodeSuite::M122() {
+  #if ENABLED(TMC_DEBUG) && MB(CREALITY_V3_GD303) && AXIS_DRIVER_TYPE_X(TMC2208)
+    // Temporary bench diagnostic: one X read; no motion or configuration writes.
+    if (parser.seen_test('Q')) {
+      SERIAL_ECHOLNPGM("UART probe X begin");
+      const uint32_t started = micros();
+      const uint32_t ioin = stepperX.IOIN();
+      const uint32_t elapsed = micros() - started;
+      SERIAL_ECHOPGM("UART probe X IOIN decimal=", ioin);
+      SERIAL_ECHOPGM(" CRCerror=", stepperX.CRCerror);
+      SERIAL_ECHOLNPGM(" elapsed_us=", elapsed);
+      return;
+    }
+  #endif
+
   xyze_bool_t print_axis = ARRAY_N_1(LOGICAL_AXES, false);
 
   bool print_all = true;
