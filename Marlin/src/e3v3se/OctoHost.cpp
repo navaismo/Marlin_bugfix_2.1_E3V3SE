@@ -81,7 +81,7 @@ void GcodeSuite::M9000() {
     TERN_(DWIN_PRINT_DONE_SOUND, PrintDoneSound::cancel());
     Clear_Thumb_UpperArea();
     Clear_Title_Bar();
-    Goto_ThumbPrint();
+    Goto_ThumbPrint(true, true);
     if (title[0]) Draw_OctoTitle(title);
   }
   else if (parser.boolval('F'))

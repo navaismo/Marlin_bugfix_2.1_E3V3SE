@@ -2535,8 +2535,7 @@ void Draw_Tune_Menu()
 
 
     void Draw_ThumbTune_Menu() {
-      // Draw_ThumbTitle(vvfilename); 
-      OctoRefresh = false; 
+      // Draw_ThumbTitle(vvfilename);
       Clear_Below_Area();
       HMI_flag.Refresh_bottom_flag = true;
       const int16_t Oscroll = ThumbMROWS - thumb_index_tune; // Scrolled-up lines
@@ -3319,7 +3318,6 @@ void Clear_Thumb_Area()
 
 void Popup_window_PauseOrStop()
 {
-  OctoRefresh = false;
   Clear_Main_Window();
   Draw_Popup_Bkgd_60();
   HMI_flag.Refresh_bottom_flag = true; // Flag does not refresh bottom parameters
@@ -3793,16 +3791,28 @@ static bool G29_small(void) //
 }
 #endif
 
+// Keep the job source independent of the currently displayed menu.
+static bool DWIN_PrintingIsPaused() {
+  #if ENABLED(OCTOPRINT_PLUGIN)
+    if (OctoRefresh) return isPaused;
+  #endif
+  return marlin.printingIsPaused();
+}
+
 #if ENABLED(DWIN_RENDER_THUMBNAIL)
   // Function to render the print job details with Thumbnail in the LCD.
-  void Goto_ThumbPrint(const bool reset_progress)
+  void Goto_ThumbPrint(const bool reset_progress, const bool host_print)
   {
     #if ENABLED(OCTOPRINT_PLUGIN)
-      OctoRefresh = true;
-      hasThumbnail = true; 
-      HostPrint::draw_title();
+      if (reset_progress) OctoRefresh = host_print;
+      if (OctoRefresh) {
+        hasThumbnail = true;
+        HostPrint::draw_title();
+      }
+    #else
+      UNUSED(host_print);
     #endif
-    
+
     checkkey = ThumbPrint;
     
     Clear_Below_Area();
@@ -3814,12 +3824,16 @@ static bool G29_small(void) //
     Draw_Print_ProgressBar();
     
     #if ENABLED(OCTOPRINT_PLUGIN)
-      DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 12, 123, F("Print Time:")); // Label Print Time
-      Draw_Print_Time();
-    #else
-      DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 12, 123, F("Elapsed Time:")); // Label Print Time
-      Draw_Print_ProgressElapsed();
+      if (OctoRefresh) {
+        DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 12, 123, F("Print Time:"));
+        Draw_Print_Time();
+      }
+      else
     #endif
+    {
+      DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 12, 123, F("Elapsed Time:"));
+      Draw_Print_ProgressElapsed();
+    }
     // DWIN_Draw_String(false, false, font6x12, Color_White, Color_Bg_Black, 126, 123, F(vprint_time));   // value Print Time
     DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 12, 144, F("Time Left:"));  // Label Time Left
     Draw_Print_ProgressRemain();
@@ -3830,7 +3844,7 @@ static bool G29_small(void) //
 
     ICON_Tune();
     // Pause --Pause
-    if (isPaused)
+    if (DWIN_PrintingIsPaused())
     {
       ICON_Continue();
     }
@@ -3842,7 +3856,7 @@ static bool G29_small(void) //
     ICON_Stop();
     
     #if ENABLED(OCTOPRINT_PLUGIN)
-      SERIAL_ECHOLN("M9000 lcd-rendered");
+      if (OctoRefresh) SERIAL_ECHOLN("M9000 lcd-rendered");
     #endif
 
   }
@@ -3928,8 +3942,7 @@ static bool G29_small(void) //
       const bool changed = isPaused != paused;
       isPaused = paused;
       HMI_flag.pause_flag = paused;
-      if (changed && checkkey == ThumbPrint) {
-        OctoRefresh = true;
+      if (changed && OctoRefresh && checkkey == ThumbPrint) {
         draw_title();
         if (paused) ICON_Continue(); else ICON_Pause();
       }
@@ -6610,6 +6623,29 @@ void HMI_SelectFile()
   DWIN_UpdateLCD();
 }
 
+static void DWIN_ResumePrint() {
+  #if ENABLED(OCTOPRINT_PLUGIN)
+    if (OctoRefresh) {
+      isPaused = false;
+      SERIAL_ECHOLNPGM("M9000 resume-job");
+    }
+    else
+  #endif
+  {
+    Show_JPN_print_title();
+    ICON_Pause();
+    if (HMI_flag.cloud_printing_flag && !HMI_flag.filement_resume_flag)
+      SERIAL_ECHOLN("M79 S3");
+    pause_resume_feedstock(FEEDING_DEF_DISTANCE, FEEDING_DEF_SPEED);
+    queue.inject("M24");
+  }
+  #if ENABLED(DWIN_RENDER_THUMBNAIL)
+    if (hasThumbnail) Goto_ThumbPrint(false);
+    else
+  #endif
+    Goto_PrintProcess();
+}
+
 /* Printing */
 void HMI_Printing()
 {
@@ -6638,7 +6674,7 @@ void HMI_Printing()
         break;
       case 1:
         ICON_Tune();
-        if (marlin.printingIsPaused())
+        if (DWIN_PrintingIsPaused())
         {
           ICON_Continue();
         }
@@ -6648,7 +6684,7 @@ void HMI_Printing()
         }
         break;
       case 2:
-        if (marlin.printingIsPaused())
+        if (DWIN_PrintingIsPaused())
         {
 
           ICON_Continue();
@@ -6670,13 +6706,13 @@ void HMI_Printing()
       {
       case 0:
         ICON_Tune();
-        if (marlin.printingIsPaused())
+        if (DWIN_PrintingIsPaused())
           ICON_Continue();
         else
           ICON_Pause();
         break;
       case 1:
-        if (marlin.printingIsPaused())
+        if (DWIN_PrintingIsPaused())
           ICON_Continue();
         else
           ICON_Pause();
@@ -6693,7 +6729,6 @@ void HMI_Printing()
     switch (select_print.now)
     {
     case 0: // Tune
-      OctoRefresh = false;
       checkkey = Tune;
       HMI_ValueStruct.show_mode = 0;
       select_tune.reset();
@@ -6702,47 +6737,15 @@ void HMI_Printing()
       Draw_Tune_Menu();
       break;
     case 1: // Pause
-      OctoRefresh = false;
-      #if ENABLED(OCTOPRINT_PLUGIN)
-        if (isPaused){
-          isPaused = false;
-          SERIAL_ECHOLNPGM("M9000 resume-job");
-          Goto_ThumbPrint(false);
-          
-        }else{
-
-          HMI_flag.select_flag = true;
-          checkkey = Print_window;
-          Popup_window_PauseOrStop();
-        }
-      #else
-        if (HMI_flag.pause_flag)
-        { // Sure
-          Show_JPN_print_title();
-          ICON_Pause();
-          if (HMI_flag.cloud_printing_flag && !HMI_flag.filement_resume_flag)
-          {
-            SERIAL_ECHOLN("M79 S3");
-          }
-          pause_resume_feedstock(FEEDING_DEF_DISTANCE, FEEDING_DEF_SPEED);
-          // strcat_P(cmd, M24_STR);
-          queue.inject("M24");
-          // RUN_AND_WAIT_GCODE_CMD("M24", true);
-          // queue.enqueue_now_P(PSTR("M24"));
-          // gcode.process_subcommands_now(F("M24"));
-          Goto_PrintProcess();
-        }
-        else
-        {
-          // Cancel
-          HMI_flag.select_flag = true;
-          checkkey = Print_window;
-          Popup_window_PauseOrStop();
-        }
-      #endif 
+      if (DWIN_PrintingIsPaused())
+        DWIN_ResumePrint();
+      else {
+        HMI_flag.select_flag = true;
+        checkkey = Print_window;
+        Popup_window_PauseOrStop();
+      }
       break;
     case 2: // Stop
-      OctoRefresh = false;
       HMI_flag.select_flag = true;
       checkkey = Print_window;
       Popup_window_PauseOrStop();
@@ -6757,7 +6760,6 @@ void HMI_Printing()
 /* Pause and Stop window */
 void HMI_PauseOrStop()
 {
-  OctoRefresh = false;
   ENCODER_DiffState encoder_diffState = get_encoder_state();
   if (encoder_diffState == ENCODER_DIFF_NO)
     return;
@@ -6771,17 +6773,21 @@ void HMI_PauseOrStop()
     if (select_print.now == 1)
     { // pause window
       #if ENABLED(OCTOPRINT_PLUGIN)
-        if (HMI_flag.select_flag)
-        {  
-          isPaused = true;
-          SERIAL_ECHOLNPGM("M9000 pause-job");
-          Goto_ThumbPrint(false);
+        if (OctoRefresh) {
+          if (HMI_flag.select_flag)
+          {
+            isPaused = true;
+            SERIAL_ECHOLNPGM("M9000 pause-job");
+            Goto_ThumbPrint(false);
+          }
+          else
+          {
+            Goto_ThumbPrint(false);
+          }
         }
         else
-        {
-          Goto_ThumbPrint(false);
-        }  
-      #else
+      #endif
+      {
         if (HMI_flag.select_flag)
         {
           HMI_flag.pause_action = true;
@@ -6795,11 +6801,11 @@ void HMI_PauseOrStop()
             Goto_ThumbPrint(false);
           } else {
             Goto_PrintProcess();
-          }  
+          }
           #else
             Goto_PrintProcess();
           #endif
-          
+
           // Queue.inject p(pstr("m25"));
           RUN_AND_WAIT_GCODE_CMD("M25", true);
           ICON_Continue();
@@ -6812,31 +6818,35 @@ void HMI_PauseOrStop()
             Goto_ThumbPrint(false);
           } else {
             Goto_PrintProcess();
-          }  
+          }
           #else
             Goto_PrintProcess();
           #endif
         }
-       #endif 
+      }
     }
     else if (select_print.now == 2)
     { // stop window
       #if ENABLED(OCTOPRINT_PLUGIN)
-        if (HMI_flag.select_flag)
-        {  
-          isPaused = false;
-          SERIAL_ECHOLNPGM("M9000 cancel-job");
-          hostui.cancel();
-          select_page.set(0);
-          Goto_MainMenu();
+        if (OctoRefresh) {
+          if (HMI_flag.select_flag)
+          {
+            isPaused = false;
+            SERIAL_ECHOLNPGM("M9000 cancel-job");
+            hostui.cancel();
+            select_page.set(0);
+            Goto_MainMenu();
+
+          }
+          else
+          {
+            Goto_ThumbPrint(false);
+          }
 
         }
         else
-        {
-          Goto_ThumbPrint(false);
-        }
-
-      #else
+      #endif
+      {
         if (HMI_flag.select_flag)
         {
           if (HMI_flag.home_flag)
@@ -6876,12 +6886,12 @@ void HMI_PauseOrStop()
             Goto_ThumbPrint(false);
           } else {
             Goto_PrintProcess();
-          }  
+          }
           #else
             Goto_PrintProcess();
           #endif
         }
-      #endif  
+      }
     }
     else if (select_print.now == 20)
     {
@@ -10429,7 +10439,6 @@ void HMI_M117Info()
 #if ENABLED(DWIN_RENDER_THUMBNAIL)
 void HMI_ThumbPrint()
 {
-
   ENCODER_DiffState encoder_diffState = get_encoder_state();
   if (encoder_diffState == ENCODER_DIFF_NO || HMI_flag.pause_action || HMI_flag.Level_check_start_flag)
     return;
@@ -10455,7 +10464,7 @@ void HMI_ThumbPrint()
         break;
       case 1:
         ICON_Tune();
-        if (TERN(OCTOPRINT_PLUGIN, isPaused, marlin.printingIsPaused()))
+        if (DWIN_PrintingIsPaused())
         {
           ICON_Continue();
         }
@@ -10465,7 +10474,7 @@ void HMI_ThumbPrint()
         }
         break;
       case 2:
-        if (TERN(OCTOPRINT_PLUGIN, isPaused, marlin.printingIsPaused()))
+        if (DWIN_PrintingIsPaused())
         {
 
           ICON_Continue();
@@ -10487,13 +10496,13 @@ void HMI_ThumbPrint()
       {
       case 0:
         ICON_Tune();
-        if (TERN(OCTOPRINT_PLUGIN, isPaused, marlin.printingIsPaused()))
+        if (DWIN_PrintingIsPaused())
           ICON_Continue();
         else
           ICON_Pause();
         break;
       case 1:
-        if (TERN(OCTOPRINT_PLUGIN, isPaused, marlin.printingIsPaused()))
+        if (DWIN_PrintingIsPaused())
           ICON_Continue();
         else
           ICON_Pause();
@@ -10518,16 +10527,14 @@ void HMI_ThumbPrint()
       thumb_index_tune = ThumbMROWS; // select_tune was reset: reset the scroll window too
       Draw_ThumbTune_Menu();
       break;
-    case 1: // Press Pause
-        if(isPaused){ //If already paused
-          SERIAL_ECHOLNPGM("M9000 resume-job");
-          isPaused = false;
-          Goto_ThumbPrint(false);
-
-        }else{
-          checkkey = ThumbPrint_window;
-          ThumbPopup_PauseOrStop();
-        }
+    case 1: // Pause
+      if (DWIN_PrintingIsPaused())
+        DWIN_ResumePrint();
+      else {
+        HMI_flag.select_flag = true;
+        checkkey = ThumbPrint_window;
+        ThumbPopup_PauseOrStop();
+      }
       break;
     case 2: // Stop
       HMI_flag.select_flag = true;
@@ -11960,7 +11967,7 @@ void EachMomentUpdate()
 
     #if ENABLED(OCTOPRINT_PLUGIN)
       // Update LCD when using OctoPrint
-      if (serial_connection_active && OctoRefresh && TERN1(ADVANCED_PAUSE_FEATURE, checkkey != AdvancedPause))
+      if (serial_connection_active && OctoRefresh && checkkey == ThumbPrint)
         DWIN_OctoUpdate();
     #endif
 
@@ -12103,6 +12110,9 @@ void EachMomentUpdate()
         // rock_20211122
 
         ui.set_progress_done();
+        #if ENABLED(DWIN_RENDER_THUMBNAIL)
+          if (ui.get_total_layer_count()) ui.set_current_layer(ui.get_total_layer_count());
+        #endif
         ui.reset_remaining_time();
         ui.total_time_reset();
         
@@ -12284,11 +12294,12 @@ void EachMomentUpdate()
         {
           // _card_percent = card_pct;
           Draw_Print_ProgressBar();
-          #if ENABLED(DWIN_RENDER_THUMBNAIL)
-            Draw_Layer_Number();
-          #endif
         }
       }
+
+      #if ENABLED(DWIN_RENDER_THUMBNAIL)
+        Draw_Layer_Number();
+      #endif
 
       duration_t elapsed = print_job_timer.duration(); // print timer
 
