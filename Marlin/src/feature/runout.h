@@ -54,6 +54,11 @@
 
 #define FILAMENT_IS_OUT(N...) (READ(FIL_RUNOUT##N##_PIN) == FIL_RUNOUT##N##_STATE)
 
+// Keep this board-specific time filter out of encoder and distance responses.
+#if MB(CREALITY_V3_GD303, CREALITY_F401RE) && DISABLED(FILAMENT_MOTION_SENSOR) && !HAS_FILAMENT_RUNOUT_DISTANCE
+  #include "../e3v3se/RunoutDebounce.h"
+#endif
+
 typedef Flags<
           #if NUM_MOTION_SENSORS > NUM_RUNOUT_SENSORS
             NUM_MOTION_SENSORS
@@ -122,6 +127,7 @@ class TFilamentMonitor : public FilamentMonitorBase {
     static void reset() {
       filament_ran_out = false;
       response.reset();
+      TERN_(HAS_E3V3SE_RUNOUT_DEBOUNCE, E3V3SE::FilamentRunoutDebounce::reset());
     }
 
     // Call this method when filament is present,
@@ -155,7 +161,10 @@ class TFilamentMonitor : public FilamentMonitorBase {
 
     // Give the response a chance to update its counter.
     static void run() {
-      if (!enabled || filament_ran_out || !should_monitor_runout()) return;
+      if (!enabled || filament_ran_out || !should_monitor_runout()) {
+        TERN_(HAS_E3V3SE_RUNOUT_DEBOUNCE, E3V3SE::FilamentRunoutDebounce::reset());
+        return;
+      }
       TERN_(HAS_FILAMENT_RUNOUT_DISTANCE, cli()); // Prevent RunoutResponseDelayed::block_completed from accumulating here
       response.run();
       sensor.run();
@@ -335,7 +344,11 @@ class FilamentSensorBase {
       static void run() {
         for (uint8_t s = 0; s < NUM_RUNOUT_SENSORS; ++s) {
           const bool out = poll_runout_state(s);
-          if (!out) filament_present(s);
+          #if HAS_E3V3SE_RUNOUT_DEBOUNCE
+            if (!E3V3SE::FilamentRunoutDebounce::is_out(s, out)) filament_present(s);
+          #else
+            if (!out) filament_present(s);
+          #endif
           TERN_(FILAMENT_SWITCH_AND_MOTION, set_ignore_motion(out));
           #if ENABLED(FILAMENT_RUNOUT_SENSOR_DEBUG)
             static uint8_t was_out; // = 0
