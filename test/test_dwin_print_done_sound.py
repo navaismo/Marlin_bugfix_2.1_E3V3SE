@@ -83,7 +83,7 @@ void Clear_Below_Area(){}void Clear_Title_Bar(){}void Draw_Print_ProgressBar(){}
 void DWIN_Draw_Rectangle(int,int,int,int,int,int){}
 void DWIN_Draw_String(bool,bool,int,int,int,int,int,const char*){}
 void Draw_Print_Time(){}void Draw_Print_ProgressRemain(){}void Draw_Layer_Number(bool){}
-void Clear_Thumb_UpperArea(){}void Goto_ThumbPrint(){}void Draw_OctoTitle(const char*){}
+void Clear_Thumb_UpperArea(){}void Goto_ThumbPrint(bool=true,bool=false){}void Draw_OctoTitle(const char*){}
 void Goto_MainMenu(){checkkey=MainMenu;}
 struct {void set_progress(int){}void set_current_layer(int){}int get_total_layer_count(){return 30;}
  void set_remaining_time(int){}void set_total_layers(int){}void set_print_time(uint32_t){} }ui;

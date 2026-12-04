@@ -922,7 +922,8 @@ void HMI_Boot_Set(); //Boot settings
 void HMI_Init();
 void dwinInitScreen();
 #if ENABLED(DWIN_RENDER_THUMBNAIL)
-  void Goto_ThumbPrint(const bool reset_progress=true);
+  // host_print selects a new host job; redraws keep the existing source.
+  void Goto_ThumbPrint(const bool reset_progress=true, const bool host_print=false);
 #endif
 void DWIN_Update();
 void EachMomentUpdate();

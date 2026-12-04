@@ -31,6 +31,8 @@ std::vector<Rectangle> cleared;
 void DWIN_Draw_Rectangle(int,int,int x1,int y1,int x2,int y2) { cleared.push_back({x1,y1,x2,y2}); }
 constexpr int Color_Bg_Black=0;
 void Clear_Title_Bar() {}
+bool DWIN_PrintingIsPaused() { return isPaused; }
+namespace HostPrint { void draw_title() {} }
 void Draw_OctoTitle(const char*) {}
 void Draw_Mid_Status_Area(bool) {}
 void Draw_Print_ProgressBar() {}
@@ -60,7 +62,7 @@ def main():
     clear = function(dwin, 'void Clear_Below_Area(')
     navigation = '\n'.join(function(dwin, name) for name in (
         'void HMI_Printing(', 'void HMI_PauseOrStop(', 'void HMI_ThumbPrint(',
-        'void HMI_ThumbTune(', 'void MarlinUI::pause_show_message('))
+        'void HMI_ThumbTune(', 'static void DWIN_ResumePrint(', 'void MarlinUI::pause_show_message('))
     starts = function(dwin, 'void Show_G_Pic(')
     host_source = ROOT/'Marlin/src/e3v3se/OctoHost.cpp'
     if host_source.exists():
