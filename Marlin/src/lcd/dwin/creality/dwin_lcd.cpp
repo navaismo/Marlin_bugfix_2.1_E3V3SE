@@ -723,6 +723,19 @@ model_information_t model_information;
 //   "Layer height"
 // };
 
+#if ENABLED(DWIN_RENDER_THUMBNAIL)
+  static uint16_t metadata_total_layers(const char *line) {
+    if (strncmp(line, "total layer number", 18)
+        && strncmp(line, "total layers count", 18)
+        && strncmp(line, "LAYER_COUNT", 11)) return 0;
+    const char *value = strchr(line, '=');
+    if (!value) value = strchr(line, ':');
+    if (!value) return 0;
+    const long layers = atol(value + 1);
+    return layers > 0 && layers <= 65535L ? uint16_t(layers) : 0;
+  }
+#endif
+
 uint8_t read_gcode_model_information(const char* fileName) {
   char string_buf[_GCODE_METADATA_STRING_LENGTH_MAX + 1];
   char byte;
@@ -757,27 +770,30 @@ uint8_t read_gcode_model_information(const char* fileName) {
   bool have_cura_time     = false;
   bool have_cura_filament = false;
   bool have_cura_height   = false;
+  bool have_layers        = false;
 
   // ---------------------------------------------------------------------------
   // PASS 1: first MAX_HEADER_LINES
   //   -Search for Cura-type header (TIME, Filament used, Layer height)
   //   -Detect if it is OrcaSlicer
   // ---------------------------------------------------------------------------
-  while (!card.eof() && line_idx++ < _GCODE_METADATA_STRING_LENGTH_MAX) {
+  while (!card.eof() && line_idx < _GCODE_METADATA_STRING_LENGTH_MAX) {
 
     // Read a full line
     uint16_t i = 0;
-    while (!card.eof() && i < _GCODE_METADATA_STRING_LENGTH_MAX) {
+    while (!card.eof()) {
       int16_t c = card.get();
       if (c < 0) break;
       byte = (char)c;
       if (byte == '\r' || byte == '\n') break;
-      string_buf[i++] = byte;
+      if (i < _GCODE_METADATA_STRING_LENGTH_MAX)
+        string_buf[i++] = byte;
     }
     string_buf[i] = '\0';
 
     if (i == 0)
       continue;
+    ++line_idx; // Ignore the empty LF half of CRLF and count complete nonempty lines.
 
     #if ENABLED(USER_LOGIC_DEUBG)
       SERIAL_ECHOLNPAIR("Header line: ", string_buf);
@@ -798,6 +814,16 @@ uint8_t read_gcode_model_information(const char* fileName) {
 
     if (!*char_pos)
       continue;
+
+    #if ENABLED(DWIN_RENDER_THUMBNAIL)
+      if (!have_layers) {
+        const uint16_t layers = metadata_total_layers(char_pos);
+        if (layers) {
+          ui.set_total_layers(layers);
+          have_layers = true;
+        }
+      }
+    #endif
 
     // ---Curate style ---
     // ;TIMES:441
@@ -838,7 +864,8 @@ uint8_t read_gcode_model_information(const char* fileName) {
       have_cura_height = true;
     }
 
-    if (have_cura_time && have_cura_filament && have_cura_height) {
+    if (have_cura_time && have_cura_filament && have_cura_height
+        && TERN1(DWIN_RENDER_THUMBNAIL, have_layers)) {
       // Card.closefile();
       ui.set_remaining_time(ui.get_total_time());
       // SERIAL_ECHOLN("Cura-type header detected and parsed successfully.");
@@ -851,9 +878,10 @@ uint8_t read_gcode_model_information(const char* fileName) {
   }
 
   // If it is not Orca and we did not find a Cura-type header, exit
+  const bool have_cura_metadata = have_cura_time && have_cura_filament && have_cura_height;
   if (!is_orca) {
-    // Card.closefile();
-    return METADATA_PARSE_ERROR;
+    if (have_cura_metadata) ui.set_remaining_time(ui.get_total_time());
+    return have_cura_metadata ? METADATA_PARSE_OK : METADATA_PARSE_ERROR;
   }
 
   // ---------------------------------------------------------------------------
@@ -878,7 +906,6 @@ uint8_t read_gcode_model_information(const char* fileName) {
   }
 
   bool have_filament_mm   = false;
-  bool have_layers        = false;
   bool have_time          = false;
   bool have_layer_height  = false;
 
@@ -889,12 +916,13 @@ uint8_t read_gcode_model_information(const char* fileName) {
 
   while (!card.eof()) {
     uint16_t i = 0;
-    while (!card.eof() && i < _GCODE_METADATA_STRING_LENGTH_MAX) {
+    while (!card.eof()) {
       int16_t c = card.get();
       if (c < 0) break;
       byte = (char)c;
       if (byte == '\r' || byte == '\n') break;
-      string_buf[i++] = byte;
+      if (i < _GCODE_METADATA_STRING_LENGTH_MAX)
+        string_buf[i++] = byte;
     }
     string_buf[i] = '\0';
 
@@ -1004,7 +1032,7 @@ uint8_t read_gcode_model_information(const char* fileName) {
   //   model_information.total_layers = orca_layers;
 
   // Consider it OK if we get at least some useful info
-  if (have_time && have_filament_mm && have_layer_height){
+  if (have_cura_metadata || (have_time && have_filament_mm && have_layer_height)){
       ui.set_remaining_time(ui.get_total_time());
       // SERIAL_ECHOLN("Orca-type header detected and parsed successfully.");
       // SERIAL_ECHOLNPAIR("Total time: ", ui.get_total_time());
