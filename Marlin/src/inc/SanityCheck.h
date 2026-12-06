@@ -4998,3 +4998,5 @@ static_assert(WITHIN(MULTISTEPPING_LIMIT, 1, 128) && IS_POWER_OF_2(MULTISTEPPING
   #endif
   static_assert(TMC_BAUD_RATE == 19200, "CREALITY_TMC_UART_COMPAT requires the stock 19200 baud request.");
 #endif
+
+#include "../e3v3se/aura/SanityCheck.h"
