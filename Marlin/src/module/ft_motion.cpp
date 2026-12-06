@@ -199,7 +199,7 @@ void FTMotion::loop() {
   }
 
   // Set busy status for use by planner.busy()
-  busy = stepping.is_busy();
+  busy = stepping.is_busy() TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, || stepper.experimental_e_busy());
   TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, e3v3se::extrusion_diagnostics.expire_clock(DWT->CYCCNT));
 }
 
