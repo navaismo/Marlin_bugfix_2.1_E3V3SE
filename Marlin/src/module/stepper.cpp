@@ -1756,7 +1756,7 @@ HAL_STEP_TIMER_ISR() {
  * ticks until the next one. Called by the stepper timer ISR and, without
  * a stepper timer, by the ESP32 I2S stream task.
  */
-hal_timer_t Stepper::isr_events() {
+hal_timer_t Stepper::isr_events(const hal_timer_t max_interval) {
 
   #if HAS_STANDARD_MOTION
     static hal_timer_t nextMainISR = 0;           // Interval until the next main Stepper Pulse phase (0 = Now)
@@ -1796,7 +1796,7 @@ hal_timer_t Stepper::isr_events() {
       // Get time until next FTM stepping event
       if (!ftMotion_nextStepperISR) ftMotion_nextStepperISR = ftMotion.stepping.advance_until_step();
 
-      interval = HAL_TIMER_TYPE_MAX;         // Time until the next step
+      interval = max_interval;               // Remaining hardware timer budget
       NOMORE(interval, ftMotion_nextStepperISR);
 
       #if ENABLED(BABYSTEPPING)
@@ -1822,6 +1822,7 @@ hal_timer_t Stepper::isr_events() {
 
           interval = hal_timer_t(STEPPER_TIMER_RATE * 0.03);                  // Max wait of 30ms regardless of stepper timer frequency
           NOMORE(interval, nextMainISR);                                      // Time until the next Pulse / Block phase
+          NOMORE(interval, max_interval);
           nextMainISR -= interval;
         #endif
       }
@@ -1882,6 +1883,7 @@ hal_timer_t Stepper::isr_events() {
         //  Non-zero : The phase will occur on a future ISR call
         //
 
+        NOMORE(interval, max_interval);
         nextMainISR -= interval;
         TERN_(HAS_ZV_SHAPING, ShapingQueue::decrement_delays(interval));
         TERN_(LIN_ADVANCE, if (nextAdvanceISR != LA_ADV_NEVER) nextAdvanceISR -= interval);
@@ -1915,7 +1917,7 @@ void Stepper::isr() {
   // Loop until all events for this ISR have been issued
   do {
 
-    const hal_timer_t interval = isr_events();
+    const hal_timer_t interval = isr_events(HAL_TIMER_TYPE_MAX - next_isr_ticks);
 
     /**
      * This needs to avoid a race-condition caused by interleaving
@@ -1960,6 +1962,7 @@ void Stepper::isr() {
      * On ARM the ISR epilogue+prologue is estimated at  20 instructions - Give 1µs as margin
      */
     min_ticks = HAL_timer_get_count(MF_TIMER_STEP) + hal_timer_t(TERN(__AVR__, 8, 1) * (STEPPER_TIMER_TICKS_PER_US));
+    NOMORE(min_ticks, hal_timer_t(HAL_TIMER_TYPE_MAX));
 
     #if ENABLED(OLD_ADAPTIVE_MULTISTEPPING)
       /**
