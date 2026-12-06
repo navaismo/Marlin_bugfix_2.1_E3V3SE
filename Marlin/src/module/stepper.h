@@ -812,6 +812,9 @@ class Stepper {
     #if ENABLED(FT_MOTION)
       // Set current position in steps when reset flag is set in M493 and planner already synchronized
       static void ftMotion_syncPosition();
+      #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+        static bool experimental_e_busy();
+      #endif
     #endif
 
     #if HAS_ZV_SHAPING
