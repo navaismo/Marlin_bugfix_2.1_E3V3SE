@@ -36,6 +36,11 @@
 #include <Arduino.h>
 #include <HardwareTimer.h>
 
+// Independent C13 transport fix, including when AURA is disabled.
+#ifndef CREALITY_TMC_UART_TIM7_FIXED
+  #define CREALITY_TMC_UART_TIM7_FIXED 1
+#endif
+
 class CrealityTMCSerial : public Stream {
 public:
   CrealityTMCSerial(uint16_t rx, uint16_t tx);
@@ -67,7 +72,12 @@ private:
   static CrealityTMCSerial *volatile active_out;
   static CrealityTMCSerial *volatile active_in;
   static volatile int32_t tx_ticks, rx_ticks, tx_bits, rx_bits;
-  static uint32_t tx_buffer, rx_buffer, current_speed, idle_guard_us;
+  static uint32_t tx_buffer, rx_buffer, idle_guard_us;
+  #if defined(CREALITY_TMC_UART_TIM7_FIXED) && CREALITY_TMC_UART_TIM7_FIXED
+    static volatile uint32_t current_speed;
+  #else
+    static uint32_t current_speed;
+  #endif
   static volatile uint32_t tick_count;
   static void setSpeed(uint32_t baud);
   static void interrupt();
