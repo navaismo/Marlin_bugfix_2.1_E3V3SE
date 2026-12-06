@@ -1668,7 +1668,16 @@ float Planner::get_axis_position_mm(const AxisEnum axis) {
  * Block until the planner is finished processing
  */
 void Planner::synchronize() {
+  #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+    auto &pd = e3v3se::pipeline_diagnostics;
+    const auto previous = pd.wait;
+    pd.wait = e3v3se::PipelineWait::Drain;
+    pd.event(e3v3se::PipelineEvent::Sync, 1);
+  #endif
   while (busy()) marlin.idle();
+  #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+    pd.event(e3v3se::PipelineEvent::Sync, 0); pd.wait = previous;
+  #endif
 }
 
 /**

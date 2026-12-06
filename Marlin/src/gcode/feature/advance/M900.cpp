@@ -27,6 +27,9 @@
 #include "../../gcode.h"
 #include "../../../module/planner.h"
 #include "../../../module/stepper.h"
+#if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+  #include "../../../module/ft_motion.h"
+#endif
 
 #if ENABLED(ADVANCE_K_EXTRA)
   float other_extruder_advance_K[EXTRUDERS];
@@ -128,7 +131,11 @@ void GcodeSuite::M900() {
 
   if (newK != oldK || TERN0(SMOOTH_LIN_ADVANCE, newU != oldU)) {
     planner.synchronize();
-    if (newK != oldK) planner.set_advance_k(newK, tool_index);
+    if (newK != oldK) {
+      TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_diagnostics.event(e3v3se::PipelineEvent::K, newK));
+      planner.set_advance_k(newK, tool_index);
+      TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, ft_config_t::prep_for_shaper_change());
+    }
     #if ENABLED(SMOOTH_LIN_ADVANCE)
       if (newU != oldU) stepper.set_advance_tau(newU, tool_index);
     #endif

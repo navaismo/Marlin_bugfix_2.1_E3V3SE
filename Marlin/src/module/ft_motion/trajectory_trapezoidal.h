@@ -80,6 +80,10 @@ public:
     return pos_after_coast + nominal_speed * tau_decel - 0.5f * acceleration * sq(tau_decel);
   }
 
+  #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+    #include "../../e3v3se/aura/TrapezoidalVelocity.inc"
+  #endif
+
   float getTotalDuration() const override {
     return total_duration;
   }

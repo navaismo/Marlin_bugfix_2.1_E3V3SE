@@ -1066,6 +1066,7 @@ void GcodeSuite::process_parsed_command(bool no_ok/*=false*/) {
       #endif
 
       #if HAS_LIN_ADVANCE_K
+        TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, case 9002: M9002(); break;)
         case 900: M900(); break;                                  // M900: Set advance K factor.
       #endif
 

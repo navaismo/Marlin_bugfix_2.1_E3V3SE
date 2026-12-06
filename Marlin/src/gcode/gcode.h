@@ -1298,6 +1298,9 @@ private:
 
   #if HAS_LIN_ADVANCE_K
     static void M900();
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      static void M9002();
+    #endif
     static void M900_report(const bool forReplay=true);
   #endif
 
