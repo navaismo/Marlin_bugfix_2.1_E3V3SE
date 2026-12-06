@@ -49,7 +49,11 @@ volatile int32_t CrealityTMCSerial::tx_bits = 0;
 volatile int32_t CrealityTMCSerial::rx_bits = -1;
 uint32_t CrealityTMCSerial::tx_buffer = 0;
 uint32_t CrealityTMCSerial::rx_buffer = 0;
+#if defined(CREALITY_TMC_UART_TIM7_FIXED) && CREALITY_TMC_UART_TIM7_FIXED
+volatile uint32_t CrealityTMCSerial::current_speed = 0;
+#else
 uint32_t CrealityTMCSerial::current_speed = 0;
+#endif
 uint32_t CrealityTMCSerial::idle_guard_us = 511;
 volatile uint32_t CrealityTMCSerial::tick_count = 0;
 
@@ -87,6 +91,13 @@ void CrealityTMCSerial::setSpeed(uint32_t baud) {
     timer.attachInterrupt(interrupt);
     timer.resume();
   }
+  #if defined(CREALITY_TMC_UART_TIM7_FIXED) && CREALITY_TMC_UART_TIM7_FIXED
+  else {
+    // Reviewed TIM7 lifecycle correction: discard stale updates on shutdown.
+    __HAL_TIM_CLEAR_FLAG(timer.getHandle(), TIM_FLAG_UPDATE);
+    NVIC_ClearPendingIRQ(TIM7_IRQn);
+  }
+  #endif
   current_speed = baud;
 }
 
@@ -220,6 +231,10 @@ void CrealityTMCSerial::send() {
         active_in = this;
       }
       active_out = nullptr;
+      #if defined(CREALITY_TMC_UART_TIM7_FIXED) && CREALITY_TMC_UART_TIM7_FIXED
+        // The final stop bit and guard are complete. Keep RX listeners alive.
+        if (!listener) setSpeed(0);
+      #endif
     }
   }
 }
