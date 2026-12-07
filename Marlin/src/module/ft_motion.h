@@ -347,7 +347,7 @@ class FTMotion {
         _TOSTEPS_q16(u, U_AXIS), _TOSTEPS_q16(v, V_AXIS), _TOSTEPS_q16(w, W_AXIS)
       );
       #undef _TOSTEPS_q16
-      #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
         #include "../e3v3se/aura/FTMotionObserve.inc"
       #endif
       #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
