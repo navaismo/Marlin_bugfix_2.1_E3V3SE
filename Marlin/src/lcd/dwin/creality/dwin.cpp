@@ -253,13 +253,30 @@ bool dwin_abort_flag = false; // Flag to reset feedrate, return to Home
 
     void start() {
       if (!enabled || phase) return;
-      phase = 6;
+      phase = 7; // Pending completion rendering and UART drainage; no GPIO edge yet.
       deadline = millis();
     }
 
     void tick() {
       if (!enabled) { cancel(); return; }
-      if (!phase || PENDING(millis(), deadline)) return;
+      if (!phase) return;
+      // Acknowledgement, job changes and safety owners must not leave a late alert.
+      if (!marlin.isRunning() || marlin.wait_for_user || TERN0(ADVANCED_PAUSE_FEATURE, checkkey == AdvancedPause)) { cancel(); return; }
+      const bool completed = HMI_flag.done_confirm_flag
+        && (TERN0(OCTOPRINT_PLUGIN, checkkey == M117Info)
+            || TERN0(SDSUPPORT, checkkey == PrintProcess || checkkey == ThumbPrint));
+      if (!completed) {
+        // SD completion can be observed while a menu still owns the screen.
+        if (phase == 7 && TERN0(SDSUPPORT, HMI_flag.print_finish)) return;
+        cancel(); return;
+      }
+      if (phase == 7) {
+        if (TERN0(M9001_DRAW_PROTOCOL, HostPrint::finish_pending()) || !DWIN_TransmitIdle()) return;
+        phase = 6;
+        deadline = millis();
+        return; // Start on the next UI tick, as in the physically validated B3 sequence.
+      }
+      if (PENDING(millis(), deadline)) return;
       // Fixed-frequency confirmation: short, short, long (80 / 80 / 240 ms),
       // with 80 ms gaps. No delays, tone queue, samples or serial traffic.
       const bool sounding = !(phase & 1);
@@ -10338,6 +10355,7 @@ void HMI_M117Info()
   if (encoder_diffState == ENCODER_DIFF_ENTER)
   {
     // If enter go back to main menu
+    HMI_flag.done_confirm_flag = false;
     Goto_MainMenu();
     HMI_flag.Refresh_bottom_flag = true; // Flag not to refresh bottom parameters --Flag not to refresh bottom parameters
   }
@@ -13282,7 +13300,21 @@ void HMI_Auto_Bed_PID(void)
     // finishc job, clear controls and allow go back main window
   void Goto_ThumbFinish()
   {
+    // Host completion cannot displace a stopped machine or an active user prompt.
+    if (!marlin.isRunning() || marlin.wait_for_user || TERN0(ADVANCED_PAUSE_FEATURE, checkkey == AdvancedPause)) return;
+    if (HMI_flag.done_confirm_flag && checkkey == M117Info) return;
+    if (!HMI_flag.done_confirm_flag) {
+      HMI_flag.done_confirm_flag = true;
+      TERN_(DWIN_PRINT_DONE_SOUND, PrintDoneSound::start());
+    }
+    TERN_(M9001_DRAW_PROTOCOL, HostPrint::clear_status());
     OctoRefresh = false; // stop octoprint updates
+    EncoderRate.enabled = false;
+    #if ENABLED(DWIN_RENDER_THUMBNAIL)
+      // Native menus can occupy the thumbnail area. Preserve it only when its
+      // current owner is a thumbnail view (including its Tune/editor screens).
+      if (!WITHIN(checkkey, ThumbPrint, ThumbPrint_window)) Clear_Thumb_UpperArea();
+    #endif
     checkkey = M117Info;
     Clear_Below_Area();
     Draw_Mid_Status_Area(true);
@@ -13316,7 +13348,7 @@ void HMI_Auto_Bed_PID(void)
       DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, OK_BUTTON_X, 225);
     }
 
-    
+    DWIN_UpdateLCD(); // Publish progress and Confirm after the status-bar refresh.
   }
 
 
