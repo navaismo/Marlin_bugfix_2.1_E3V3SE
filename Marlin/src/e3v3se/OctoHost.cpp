@@ -87,12 +87,13 @@ namespace HostPrint {
   }
   void update_finish() {
     if (field < 4 || field >= 8) return;
-    if (checkkey != M117Info || !HMI_flag.done_confirm_flag) {
+    if (!marlin.isRunning() || marlin.wait_for_user || checkkey != M117Info || !HMI_flag.done_confirm_flag) {
       field = 0;
       return;
     }
     if (LcdDraw::active() || PENDING(millis(), next_field)) return;
     draw_field(field++ - 4, true);
+    DWIN_UpdateLCD();
     next_field = millis() + 80;
   }
   void refresh(const bool force) {
@@ -151,9 +152,19 @@ static void copy_title(char *dst, const size_t dstlen, const char *src) {
  *  S1        Open the print screen
  */
 void GcodeSuite::M9000() {
+  #if ALL(M9001_DRAW_PROTOCOL, AURA_DIAGNOSTICS)
+    // On-demand snapshot only: no background sampling, buffers or motion hooks.
+    if (parser.boolval('Q')) {
+      SERIAL_ECHOLNPGM("LCD state=", int(checkkey), " done=", int(HMI_flag.done_confirm_flag),
+        " refresh=", int(OctoRefresh), " field=", int(HostPrint::field),
+        " draw=", int(LcdDraw::active()), " progress=", ui.get_progress_permyriad(),
+        " sound=", int(TERN0(DWIN_PRINT_DONE_SOUND, PrintDoneSound::enabled)));
+      return;
+    }
+  #endif
   if (parser.seen('A')) {
     serial_connection_active = parser.value_bool();
-    if (serial_connection_active && !marlin.printJobOngoing()) Goto_MainMenu();
+    if (serial_connection_active && !marlin.printJobOngoing() && !HMI_flag.done_confirm_flag) Goto_MainMenu();
   }
 
   #if ENABLED(DWIN_RENDER_THUMBNAIL)

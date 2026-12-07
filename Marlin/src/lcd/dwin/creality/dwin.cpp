@@ -3942,6 +3942,8 @@ static bool G29_small(void) //
     }
 
     bool show_status(const char * const text) {
+      // Completion owns the panel until explicit dismissal or a new job.
+      if (HMI_flag.done_confirm_flag && checkkey == M117Info) return true;
       if (!hasThumbnail || !(OctoRefresh || isPaused || marlin.printJobOngoing() || marlin.printingIsPaused())) return false;
       // Reuse the scrolling title buffer; keep the original job title intact.
       strncpy(shift_name, text, sizeof(shift_name) - 1);
@@ -10517,6 +10519,7 @@ void HMI_M117Info()
   if (encoder_diffState == ENCODER_DIFF_ENTER)
   {
     // If enter go back to main menu
+    HMI_flag.done_confirm_flag = false;
     Goto_MainMenu();
     HMI_flag.Refresh_bottom_flag = true; // Flag not to refresh bottom parameters --Flag not to refresh bottom parameters
   }
@@ -13497,12 +13500,22 @@ void HMI_Auto_Bed_PID(void)
     // finishc job, clear controls and allow go back main window
   void Goto_ThumbFinish()
   {
+    // Host completion cannot displace a stopped machine or an active user prompt.
+    if (!marlin.isRunning() || marlin.wait_for_user || TERN0(ADVANCED_PAUSE_FEATURE, checkkey == AdvancedPause)) return;
+    if (HMI_flag.done_confirm_flag && checkkey == M117Info) return;
+    TERN_(M9001_DRAW_PROTOCOL, LcdDraw::cancel());
     if (!HMI_flag.done_confirm_flag) {
       HMI_flag.done_confirm_flag = true;
       TERN_(DWIN_PRINT_DONE_SOUND, PrintDoneSound::start());
     }
     TERN_(M9001_DRAW_PROTOCOL, HostPrint::clear_status());
     OctoRefresh = false; // stop octoprint updates
+    EncoderRate.enabled = false;
+    #if ENABLED(DWIN_RENDER_THUMBNAIL)
+      // Native menus can occupy the thumbnail area. Preserve it only when its
+      // current owner is a thumbnail view (including its Tune/editor screens).
+      if (!WITHIN(checkkey, ThumbPrint, ThumbPrint_window)) Clear_Thumb_UpperArea();
+    #endif
     checkkey = M117Info;
     Clear_Below_Area();
     Draw_Mid_Status_Area(true);
@@ -13545,7 +13558,7 @@ void HMI_Auto_Bed_PID(void)
       DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, OK_BUTTON_X, 225);
     }
 
-    
+    DWIN_UpdateLCD(); // Publish progress and Confirm after the status-bar refresh.
   }
 
 
