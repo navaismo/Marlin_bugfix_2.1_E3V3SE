@@ -200,7 +200,7 @@ void FTMotion::loop() {
 
   // Set busy status for use by planner.busy()
   busy = stepping.is_busy() TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, || stepper.experimental_e_busy());
-  TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, e3v3se::extrusion_diagnostics.expire_clock(DWT->CYCCNT));
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.expire_clock(DWT->CYCCNT));
 }
 
 #if HAS_FTM_SHAPING
@@ -495,7 +495,7 @@ bool FTMotion::plan_next_block() {
       experimental_e_delay.offset(offset);
       experimental_pa.offset_e(offset);
       TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_diagnostics.offset(offset));
-      e3v3se::extrusion_diagnostics.last_position += offset;
+      TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.last_position += offset);
     #endif
 
     // Make sure the difference is accounted-for in the past
@@ -513,7 +513,7 @@ xyze_float_t FTMotion::calc_traj_point(const float dist) {
   #define _SET_TRAJ(q) traj_coords.q = startPos.q + ratio.q * dist;
   LOGICAL_AXIS_MAP_LC(_SET_TRAJ);
 
-  TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, e3v3se::extrusion_diagnostics.nominal = traj_coords.e);
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.nominal = traj_coords.e);
 
   #if FTM_HAS_LIN_ADVANCE
     float traj_e = traj_coords.e;
@@ -656,8 +656,10 @@ xyze_float_t FTMotion::calc_traj_point(const float dist) {
 
   #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
     if (experimental_pa_active()) experimental_pa.sample(traj_coords.pos);
-    auto &d = e3v3se::extrusion_diagnostics;
-    d.compensated = traj_coords.e;
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      auto &d = e3v3se::extrusion_diagnostics;
+      d.compensated = traj_coords.e;
+    #endif
 
   #endif
   return traj_coords;
