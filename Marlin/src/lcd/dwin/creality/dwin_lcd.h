@@ -275,3 +275,7 @@ void DWIN_ICON_AnimationControl(uint16_t state);
 
 void DWIN_ICON_SHOW_SRAM(uint16_t x,uint16_t y,uint16_t addr);
 void DWIN_SHOW_MAIN_PIC();
+#if ALL(DWIN_PRINT_DONE_SOUND, HAL_STM32)
+  // Nonblocking: software ring empty and the final hardware stop bit transmitted.
+  bool DWIN_TransmitIdle();
+#endif
