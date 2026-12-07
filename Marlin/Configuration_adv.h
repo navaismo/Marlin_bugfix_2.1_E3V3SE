@@ -31,6 +31,10 @@
  * Basic settings can be found in Configuration.h
  */
 #define CONFIGURATION_ADV_H_VERSION 02010300
+//#define AURA
+//#define AURA_DIAGNOSTICS  // Developer counters and scheduler observations; optional.
+#define AURA_E_STEPS_PER_MM 433.57 // Validation-machine default; calibrate with M92 E.
+#include "src/e3v3se/aura/Configuration.h"
 
 // @section develop
 
@@ -1384,7 +1388,6 @@
 #ifdef XY_FREQUENCY_LIMIT
   #define XY_FREQUENCY_MIN_PERCENT 5 // (%) Minimum FR percentage to apply. Set with M201 S<min%>.
 #endif
-// Minimum planner junction speed is calculated automatically by Marlin.
 
 //
 // Backlash Compensation
@@ -1488,12 +1491,16 @@
     #define CALIBRATION_PIN_PULLUP
   #endif
 #endif
+#if ENABLED(AURA)
 
 /**
  * Multi-stepping sends steps in bursts to reduce MCU usage for high step-rates.
  * This allows higher feedrates than the MCU could otherwise support.
  */
-#define MULTISTEPPING_LIMIT   16  // :[1, 2, 4, 8, 16, 32, 64, 128]
+#define MULTISTEPPING_LIMIT   1  // :[1, 2, 4, 8, 16, 32, 64, 128]
+#else
+#define MULTISTEPPING_LIMIT 16  // :[1, 2, 4, 8, 16, 32, 64, 128]
+#endif
 
 /**
  * Adaptive Step Smoothing increases the resolution of multi-axis moves, particularly at step frequencies
@@ -2208,10 +2215,9 @@
   //#define MARLIN_SNAKE
   //#define GAMES_EASTER_EGG          // Add extra blank lines above the "Games" sub-menu
 #endif
-
-//
 //#define DWIN_PRINT_DONE_SOUND // Compile Display Settings > Print done sound; runtime default off.
 
+//
 // Additional options for DGUS / DWIN displays
 //
 #if HAS_DGUS_LCD

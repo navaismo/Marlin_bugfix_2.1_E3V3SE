@@ -72,7 +72,7 @@ Configuration.h D V_MAX_ENDSTOP_HIT_STATE
 Configuration.h D W_MIN_ENDSTOP_HIT_STATE
 Configuration.h D W_MAX_ENDSTOP_HIT_STATE
 Configuration.h E ENDSTOP_INTERRUPTS_FEATURE
-Configuration.h E DEFAULT_AXIS_STEPS_PER_UNIT { 80, 80, 400, 715.12 }
+Configuration.h E DEFAULT_AXIS_STEPS_PER_UNIT { 80, 80, 400, TERN(AURA, AURA_E_STEPS_PER_MM, 715.12) }
 Configuration.h E DEFAULT_MAX_FEEDRATE { 500, 500, 20, 30 }
 Configuration.h E LIMITED_MAX_FR_EDITING
 Configuration.h E MAX_FEEDRATE_EDIT_VALUES { 1000, 1000, 40, 60 }
@@ -166,6 +166,7 @@ Configuration_adv.h E DISABLE_IDLE_X false
 Configuration_adv.h E DISABLE_IDLE_Y false
 Configuration_adv.h E DISABLE_IDLE_Z false
 Configuration_adv.h E DISABLE_IDLE_E false
+Configuration_adv.h E MULTISTEPPING_LIMIT 1
 Configuration_adv.h E ADAPTIVE_STEP_SMOOTHING
 Configuration_adv.h E ENCODER_10X_STEPS_PER_SEC 80
 Configuration_adv.h E ENCODER_100X_STEPS_PER_SEC 130
