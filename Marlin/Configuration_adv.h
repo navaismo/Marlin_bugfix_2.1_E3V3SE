@@ -32,6 +32,12 @@
  */
 #define CONFIGURATION_ADV_H_VERSION 02010300
 
+// AURA is the single engine selector. Dependencies are derived before FT settings.
+//#define AURA
+//#define AURA_DIAGNOSTICS  // Developer counters and scheduler observations; optional.
+#define AURA_E_STEPS_PER_MM 433.57 // Validation-machine default; calibrate with M92 E.
+#include "src/e3v3se/aura/Configuration.h"
+
 // @section develop
 
 /**
@@ -1269,8 +1275,7 @@
     #define FTM_DIR_CHANGE_HOLD_Y
     #define FTM_DIR_CHANGE_HOLD_Z
     #define FTM_DIR_CHANGE_HOLD_E
-
-#endif // FT_MOTION
+  #endif // FT_MOTION
 
 /**
  * Input Shaping
@@ -1287,8 +1292,8 @@
  *
  * Tune with M593 D<factor> F<frequency>
  */
-// #define INPUT_SHAPING_X
-// #define INPUT_SHAPING_Y
+//#define INPUT_SHAPING_X
+//#define INPUT_SHAPING_Y
 //#define INPUT_SHAPING_Z
 //#define DWIN_INPUT_SHAPING_MENU // Legacy X/Y menu; automatically disabled with FT_MOTION.
 #if ENABLED(FT_MOTION)
@@ -1321,7 +1326,7 @@
 #endif
 
 #if ANY(INPUT_SHAPING_X, INPUT_SHAPING_Y, INPUT_SHAPING_Z, FTM_SHAPER_ZV, FTM_SHAPER_ZVD, FTM_SHAPER_ZVDD, FTM_SHAPER_ZVDDD, FTM_SHAPER_EI, FTM_SHAPER_2HEI, FTM_SHAPER_3HEI, FTM_SHAPER_MZV)
-  #define RESONANCE_TEST            // Sine sweep motion for resonance study (enabled in pure OctoPrint)
+  #define RESONANCE_TEST// Sine sweep motion for resonance study
   #if ENABLED(RESONANCE_TEST)
     #define PINPUT_RESONANCE_EVENTS // Pinput_Shaping M495 host events (enabled in pure OctoPrint). See docs/resonance-host-events.md.
     #if ENABLED(PINPUT_RESONANCE_EVENTS)
@@ -1390,7 +1395,6 @@
 #ifdef XY_FREQUENCY_LIMIT
   #define XY_FREQUENCY_MIN_PERCENT 5 // (%) Minimum FR percentage to apply. Set with M201 S<min%>.
 #endif
-// Minimum planner junction speed is calculated automatically by Marlin.
 
 //
 // Backlash Compensation
@@ -1494,12 +1498,16 @@
     #define CALIBRATION_PIN_PULLUP
   #endif
 #endif
+#if ENABLED(AURA)
 
 /**
  * Multi-stepping sends steps in bursts to reduce MCU usage for high step-rates.
  * This allows higher feedrates than the MCU could otherwise support.
  */
+#define MULTISTEPPING_LIMIT   1  // :[1, 2, 4, 8, 16, 32, 64, 128]
+#else
 #define MULTISTEPPING_LIMIT   16  // :[1, 2, 4, 8, 16, 32, 64, 128]
+#endif
 
 /**
  * Adaptive Step Smoothing increases the resolution of multi-axis moves, particularly at step frequencies
@@ -2213,9 +2221,6 @@
   //#define MARLIN_SNAKE
   //#define GAMES_EASTER_EGG          // Add extra blank lines above the "Games" sub-menu
 #endif
-
-//
-// The host-only print-card protocol uses bounded Base64 batches, without a framebuffer.
 #if ENABLED(OCTOPRINT_PLUGIN) && DISABLED(SDSUPPORT)
   #define M9001_DRAW_PROTOCOL
 #endif
@@ -2227,6 +2232,7 @@
 
 #define DWIN_PRINT_DONE_SOUND // Compile Display Settings > Print done sound; runtime default off.
 
+//
 // Additional options for DGUS / DWIN displays
 //
 #if HAS_DGUS_LCD
