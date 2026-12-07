@@ -4,8 +4,8 @@
 
   struct ExperimentalExtruderIO {
     static uint32_t clock() { return DWT->CYCCNT; } // Enabled by Marlin's Cortex-M delay initialization.
-    static void step(const bool active) { E0_STEP_WRITE(active); e3v3se::extrusion_diagnostics.on_step(active, clock()); }
-    static void dir(const bool forward) { if (forward) { FWD_E_DIR(0); } else { REV_E_DIR(0); } e3v3se::extrusion_diagnostics.on_dir(forward, clock()); }
+    static void step(const bool active) { E0_STEP_WRITE(active); TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.on_step(active, clock())); }
+    static void dir(const bool forward) { if (forward) { FWD_E_DIR(0); } else { REV_E_DIR(0); } TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.on_dir(forward, clock())); }
   };
   constexpr uint32_t e_cycles(const uint32_t ns) { return (uint64_t(ns) * (F_CPU) + 999999999UL) / 1000000000UL; }
   static e3v3se::PulseExecutor<ExperimentalExtruderIO,
@@ -20,7 +20,7 @@
 
   static uint32_t e_prepare(const bool forward) {
     const uint32_t cycles = e_executor.prepare(forward);
-    if (cycles) e3v3se::ExtrusionDiagnostics::inc(e3v3se::extrusion_diagnostics.deferred);
+    TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, if (cycles) e3v3se::ExtrusionDiagnostics::inc(e3v3se::extrusion_diagnostics.deferred));
     return cycles;
   }
 
