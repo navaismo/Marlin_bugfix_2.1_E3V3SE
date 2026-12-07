@@ -30,3 +30,10 @@
 #if ENABLED(AURA_DIAGNOSTICS) && DISABLED(AURA)
   #error "AURA_DIAGNOSTICS requires AURA."
 #endif
+
+#if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE) && DISABLED(AURA)
+  #error "Select AURA in Configuration_adv.h; EXPERIMENTAL_EXTRUDER_ENGINE is an internal alias."
+#endif
+#if ENABLED(AURA) && ENABLED(MONITOR_DRIVER_STATUS)
+  #error "C13 AURA has not validated periodic driver monitoring; leave MONITOR_DRIVER_STATUS disabled."
+#endif
