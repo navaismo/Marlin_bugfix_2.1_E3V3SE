@@ -685,6 +685,74 @@ void DWIN_ICON_SHOW_SRAM(uint16_t x,uint16_t y,uint16_t addr)
 
 
 // ----
+// Informational Orca metadata: the existing field contains at most 15 bytes.
+// Keep the integer significand exact, then divide once for ordinary lengths.
+// This preserves atof -> float -> metres -> dtostrf rounding without strtod.
+static float filament_metadata_mm(const char *p) {
+  const char * const end = p + 15;
+  while (p < end && (*p == ' ' || (*p >= '\t' && *p <= '\r'))) ++p;
+  const bool negative = p < end && *p == '-';
+  if (p < end && (*p == '-' || *p == '+')) ++p;
+  const bool hexadecimal = end - p >= 2 && p[0] == '0' && (p[1] == 'x' || p[1] == 'X');
+  if (hexadecimal) p += 2;
+  uint64_t significand = 0;
+  int16_t exponent = 0;
+  bool have_digit = false, fractional = false;
+  while (p < end) {
+    uint8_t digit = 255;
+    if (*p >= '0' && *p <= '9') digit = *p - '0';
+    else if (hexadecimal && *p >= 'a' && *p <= 'f') digit = *p - 'a' + 10;
+    else if (hexadecimal && *p >= 'A' && *p <= 'F') digit = *p - 'A' + 10;
+    if (digit != 255) {
+      significand = significand * (hexadecimal ? 16U : 10U) + digit;
+      ++p;
+      have_digit = true;
+      if (fractional) exponent -= hexadecimal ? 4 : 1;
+    }
+    else if (*p == '.' && !fractional) {
+      fractional = true;
+      ++p;
+    }
+    else break;
+  }
+  if (!have_digit || !significand) return 0;
+  if (p < end && (hexadecimal ? (*p == 'p' || *p == 'P') : (*p == 'e' || *p == 'E'))) {
+    ++p;
+    const bool exp_negative = p < end && *p == '-';
+    if (p < end && (*p == '-' || *p == '+')) ++p;
+    int16_t explicit_exponent = 0;
+    while (p < end && *p >= '0' && *p <= '9') {
+      if (explicit_exponent < 100) explicit_exponent = explicit_exponent * 10 + (*p - '0');
+      ++p;
+    }
+    exponent += exp_negative ? -explicit_exponent : explicit_exponent;
+  }
+  // Beyond these bounds the input either exceeds the formatter's safe domain
+  // or is too small to survive the existing float mm-to-m conversion.
+  double value = double(significand);
+  if (hexadecimal) {
+    if (exponent > 40 || exponent < -210) return 0;
+    while (exponent > 0) { value *= 2.0; --exponent; }
+    while (exponent < 0) { value *= 0.5; ++exponent; }
+  }
+  else if (exponent > 12 || exponent < -64) return 0;
+  if (exponent > 0) {
+    uint64_t scale = 1;
+    while (exponent > 0) { scale *= 10U; --exponent; }
+    value *= double(scale);
+  }
+  while (exponent < 0) {
+    uint64_t scale = 1;
+    for (uint8_t i = 0; i < 18 && exponent < 0; ++i, ++exponent) scale *= 10U;
+    value /= double(scale);
+  }
+  // Avoid nonfinite conversion, signed formatter overflow and tmp[16] overflow.
+  if (value > double(3000000000000ULL)) return 0;
+  const float mm = float(value);
+  if (mm * 0.001f >= 2147483648.0f) return 0;
+  return negative ? -mm : mm;
+}
+
 #define ORCA_FOOTER_WINDOW    32768UL     //Bytes from the end that we are going to scan
 
 // Remove trailing spaces/newlines
@@ -1015,7 +1083,7 @@ uint8_t read_gcode_model_information(const char* fileName) {
 
   // Filament: mm -> m (2 decimals, "Xm")
   if (have_filament_mm) {
-    const float mm     = atof(filament_mm_str);
+    const float mm     = filament_metadata_mm(filament_mm_str);
     const float meters = mm * 0.001f;
     char tmp[16];
     dtostrf(meters, 0, 2, tmp);       // e.g.: "0.cz"
