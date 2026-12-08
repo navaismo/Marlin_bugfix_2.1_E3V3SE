@@ -12,7 +12,6 @@
 #include "../sd/cardreader.h"
 #include "../HAL/shared/Delay.h"
 #include <string.h>
-#include <stdio.h>
 
 // Thumbnail read/write routines
 bool gcode_readline(char *buffer, const size_t bufsize) {
@@ -49,6 +48,30 @@ static uint16_t parse_hex4(const char *p) {
 }
 
 
+// Match the two integer conversions and one separator in "%hu%*c%hu".
+// Reject an out-of-range magnitude instead of relying on scanf overflow.
+static bool parse_thumb_dimensions(const char *p, const size_t length, uint16_t &w, uint16_t &h) {
+  const char * const end = p + length;
+  auto scan = [end](const char *&s, uint16_t &value) {
+    while (s < end && (*s == ' ' || (*s >= '\t' && *s <= '\r'))) ++s;
+    const bool negative = s < end && *s == '-';
+    if (s < end && (*s == '-' || *s == '+')) ++s;
+    if (s == end || *s < '0' || *s > '9') return false;
+    uint16_t v = 0;
+    while (s < end && *s >= '0' && *s <= '9') {
+      const uint8_t digit = *s++ - '0';
+      if (v > 6553 || (v == 6553 && digit > 5)) return false;
+      v = uint16_t(v * 10U + digit);
+    }
+    value = negative ? uint16_t(0U - v) : v;
+    return true;
+  };
+  if (!scan(p, w) || p == end) return false;
+  ++p; // Consume exactly one separator, including whitespace.
+  return scan(p, h);
+}
+
+
 bool find_thumb_raw16_header(uint16_t &w, uint16_t &h) {
   char line[96];
 
@@ -70,7 +93,7 @@ bool find_thumb_raw16_header(uint16_t &w, uint16_t &h) {
       uint16_t tw = 0, th = 0;
 
       // Try to parse the "96x96" that comes right after
-      if (sscanf(p + 24, "%hu%*c%hu", &tw, &th) == 2) {
+      if (parse_thumb_dimensions(p + 24, strlen(p + 24), tw, th)) {
         w = tw;
         h = th;
       }
