@@ -153,6 +153,9 @@ static char *print_name = card.longest_filename();
 static uint8_t print_len_name = strlen(print_name);
 int8_t shift_amt;  // = 0
 millis_t shift_ms; // = 0
+#if DISABLED(OCTOPRINT_PLUGIN)
+  constexpr int8_t M117_HEADER = -2; // File scrolling uses only -1 and nonnegative offsets.
+#endif
 static uint8_t left_move_index = 0;
 
 bool isPaused = false;
@@ -1177,6 +1180,9 @@ void ICON_Stop()
 
 void Clear_Title_Bar()
 {
+  #if DISABLED(OCTOPRINT_PLUGIN)
+    if (shift_amt == M117_HEADER) shift_amt = 0;
+  #endif
 #if ENABLED(DWIN_CREALITY_480_LCD)
   DWIN_Draw_Rectangle(1, Color_Bg_Blue, 0, 0, DWIN_WIDTH, 30);
 #elif ENABLED(DWIN_CREALITY_320_LCD)
@@ -11685,6 +11691,22 @@ void Remove_card_window_check(void)
   }
 #endif
 
+#if DISABLED(OCTOPRINT_PLUGIN)
+  static void DWIN_UpdateM117(const millis_t ms) {
+    if (shift_amt != M117_HEADER || PENDING(ms, shift_ms)) return;
+    // Never restore an old title over a menu, completion, or safety owner.
+    shift_amt = 0;
+    if (!marlin.isRunning() || marlin.wait_for_user || ui.alert_level || HMI_flag.done_confirm_flag) return;
+    if (checkkey == MainMenu) {
+      Clear_Title_Bar();
+      DWIN_ICON_Show(HMI_flag.language, LANGUAGE_Main, TITLE_X, TITLE_Y);
+    }
+    else if (checkkey == PrintProcess || TERN0(DWIN_RENDER_THUMBNAIL, checkkey == ThumbPrint)) {
+      if (DWIN_PrintingIsPaused()) Show_JPN_pause_title(); else Show_JPN_print_title();
+    }
+  }
+#endif
+
 void EachMomentUpdate()
 {
   TERN_(PREHEAT_ALERT, Preheat_alert());
@@ -11692,6 +11714,9 @@ void EachMomentUpdate()
   static uint8_t heat_index = BG_NOZZLE_MIN, bed_heat_index = BG_BED_MIN;
   static millis_t next_var_update_ms = 0, next_rts_update_ms = 0, next_heat_flash_ms = 0, next_heat_bed_flash_ms = 0, next_high_ms = 0, next_move_file_name_ms = 0;
   const millis_t ms = millis();
+  #if DISABLED(OCTOPRINT_PLUGIN)
+    DWIN_UpdateM117(ms);
+  #endif
   if (ELAPSED(ms, next_var_update_ms))
   {
     next_var_update_ms = ms + DWIN_VAR_UPDATE_INTERVAL;
@@ -13230,6 +13255,19 @@ void HMI_Auto_Bed_PID(void)
 // Function to send string to LCD
 void DWIN_Show_M117(char *str)
 {
+  #if DISABLED(OCTOPRINT_PLUGIN)
+    // Only status-capable owners admit text; menus and prompts keep their title.
+    if ((checkkey != MainMenu && checkkey != PrintProcess && !(TERN0(DWIN_RENDER_THUMBNAIL, checkkey == ThumbPrint)))
+        || !marlin.isRunning() || marlin.wait_for_user || ui.alert_level || HMI_flag.done_confirm_flag) return;
+    Clear_Title_Bar();
+    // The file browser owns these fields only in SelectFile, never on this path.
+    strncpy(shift_name, str, (DWIN_WIDTH - 8) / MENU_CHR_W);
+    shift_name[(DWIN_WIDTH - 8) / MENU_CHR_W] = '\0';
+    shift_ms = millis() + 10000UL;
+    shift_amt = M117_HEADER;
+    DWIN_Draw_String(false, false, DWIN_FONT_HEAD, Color_Blue, Color_Bg_Blue, 4, 4, shift_name);
+  #else
+
   #if ENABLED(OCTOPRINT_PLUGIN)
     OctoRefresh = false; // stop octoprint updates
   #endif
@@ -13267,6 +13305,7 @@ void DWIN_Show_M117(char *str)
     DWIN_Draw_String(true, true, font8x16, Color_White, Color_Bg_Black, (DWIN_WIDTH - strlen(str) * MENU_CHR_W) / 2, 150, F(str)); // Centered Received String
   }
   Draw_Back_First();
+  #endif
 }
 
 void DWIN_CompletedHoming()
