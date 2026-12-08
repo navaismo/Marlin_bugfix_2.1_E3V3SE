@@ -10912,9 +10912,8 @@ void HMI_Tune()
 
 #if HAS_PREHEAT
 
-/* PLA Preheat */
-void HMI_PLAPreheatSetting()
-{
+// Selection, value precision and editor hand-off are identical for all material presets.
+static void NO_INLINE HMI_PreheatSetting(select_t &selection, const uint8_t preset, const uint8_t temperature_item) {
   ENCODER_DiffState encoder_diffState = get_encoder_state();
   if (encoder_diffState == ENCODER_DIFF_NO)
     return;
@@ -10922,52 +10921,52 @@ void HMI_PLAPreheatSetting()
   // Avoid flicker by updating only the previous menu
   if (encoder_diffState == ENCODER_DIFF_CW)
   {
-    if (select_PLA.inc(1 + PREHEAT_CASE_TOTAL))
-      Move_Highlight(1, select_PLA.now);
+    if (selection.inc(1 + PREHEAT_CASE_TOTAL))
+      Move_Highlight(1, selection.now);
   }
   else if (encoder_diffState == ENCODER_DIFF_CCW)
   {
-    if (select_PLA.dec())
-      Move_Highlight(-1, select_PLA.now);
+    if (selection.dec())
+      Move_Highlight(-1, selection.now);
   }
   else if (encoder_diffState == ENCODER_DIFF_ENTER)
   {
-    switch (select_PLA.now)
+    switch (selection.now)
     {
     case 0: // Back
       checkkey = TemperatureID;
-      select_temp.set(TEMP_CASE_PLA);
-      index_temp = MROWS;
+      select_temp.set(temperature_item);
+      index_temp = _MAX(MROWS, select_temp.now);
       HMI_ValueStruct.show_mode = -1;
       Draw_Temperature_Menu();
       break;
 #if HAS_HOTEND
     case PREHEAT_CASE_TEMP: // Nozzle temperature
       checkkey = ETemp;
-      HMI_ValueStruct.E_Temp = ui.material_preset[0].hotend_temp;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
+      HMI_ValueStruct.E_Temp = ui.material_preset[preset].hotend_temp;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[preset].hotend_temp);
       EncoderRate.enabled = true;
       break;
 #endif
 #if HAS_HEATED_BED
     case PREHEAT_CASE_BED: // Bed temperature
       checkkey = BedTemp;
-      HMI_ValueStruct.Bed_Temp = ui.material_preset[0].bed_temp;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+      HMI_ValueStruct.Bed_Temp = ui.material_preset[preset].bed_temp;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[preset].bed_temp);
       EncoderRate.enabled = true;
       break;
 #endif
 #if HAS_FAN
     case PREHEAT_CASE_FAN: // Fan speed
       checkkey = FanSpeed;
-      HMI_ValueStruct.Fan_speed = ui.material_preset[0].fan_speed;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+      HMI_ValueStruct.Fan_speed = ui.material_preset[preset].fan_speed;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[preset].fan_speed);
       EncoderRate.enabled = true;
       break;
 #endif
 #if ENABLED(EEPROM_SETTINGS)
     case PREHEAT_CASE_SAVE:
-    { // Save PLA configuration
+    { // Save preset configuration
       const bool success = settings.save();
       HMI_AudioFeedback(success);
     }
@@ -10980,213 +10979,14 @@ void HMI_PLAPreheatSetting()
   DWIN_UpdateLCD();
 }
 
-/* TPU Preheat */
-void HMI_TPUPreheatSetting()
-{
-  ENCODER_DiffState encoder_diffState = get_encoder_state();
-  if (encoder_diffState == ENCODER_DIFF_NO)
-    return;
-
-  // Avoid flicker by updating only the previous menu
-  if (encoder_diffState == ENCODER_DIFF_CW)
-  {
-    if (select_TPU.inc(1 + PREHEAT_CASE_TOTAL))
-      Move_Highlight(1, select_TPU.now);
-  }
-  else if (encoder_diffState == ENCODER_DIFF_CCW)
-  {
-    if (select_TPU.dec())
-      Move_Highlight(-1, select_TPU.now);
-  }
-  else if (encoder_diffState == ENCODER_DIFF_ENTER)
-  {
-    switch (select_TPU.now)
-    {
-    case 0: // Back
-      checkkey = TemperatureID;
-      select_temp.set(TEMP_CASE_TPU);
-      index_temp = MROWS;
-      HMI_ValueStruct.show_mode = -1;
-      Draw_Temperature_Menu();
-      break;
-#if HAS_HOTEND
-    case PREHEAT_CASE_TEMP: // Set nozzle temperature
-      checkkey = ETemp;
-      HMI_ValueStruct.E_Temp = ui.material_preset[1].hotend_temp;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if HAS_HEATED_BED
-    case PREHEAT_CASE_BED: // Set bed temperature
-      checkkey = BedTemp;
-      HMI_ValueStruct.Bed_Temp = ui.material_preset[1].bed_temp;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if HAS_FAN
-    case PREHEAT_CASE_FAN: // Set fan speed
-      checkkey = FanSpeed;
-      HMI_ValueStruct.Fan_speed = ui.material_preset[1].fan_speed;
-      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if ENABLED(EEPROM_SETTINGS)
-    case PREHEAT_CASE_SAVE:
-    { // Save ABS configuration
-      const bool success = settings.save();
-      HMI_AudioFeedback(success);
-    }
-    break;
-#endif
-    default:
-      break;
-    }
-  }
-  DWIN_UpdateLCD();
-}
-
+void HMI_PLAPreheatSetting() { HMI_PreheatSetting(select_PLA, 0, TEMP_CASE_PLA); }
+void HMI_TPUPreheatSetting() { HMI_PreheatSetting(select_TPU, 1, TEMP_CASE_TPU); }
 
 #if ENABLED(EXTRA_PREHEAT_LABELS)
-  /* PETG Preheat */
-  void HMI_PETGPreheatSetting()
-  {
-    ENCODER_DiffState encoder_diffState = get_encoder_state();
-    if (encoder_diffState == ENCODER_DIFF_NO)
-      return;
-
-    // Avoid flicker by updating only the previous menu
-    if (encoder_diffState == ENCODER_DIFF_CW)
-    {
-      if (select_PETG.inc(1 + PREHEAT_CASE_TOTAL))
-        Move_Highlight(1, select_PETG.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_CCW)
-    {
-      if (select_PETG.dec())
-        Move_Highlight(-1, select_PETG.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_ENTER)
-    {
-      switch (select_PETG.now)
-      {
-      case 0: // Back
-        checkkey = TemperatureID;
-        select_temp.set(TEMP_CASE_PETG);
-        index_temp = _MAX(MROWS, select_temp.now);
-        HMI_ValueStruct.show_mode = -1;
-        Draw_Temperature_Menu();
-        break;
-  #if HAS_HOTEND
-      case PREHEAT_CASE_TEMP: // Set nozzle temperature
-        checkkey = ETemp;
-        HMI_ValueStruct.E_Temp = ui.material_preset[2].hotend_temp;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_HEATED_BED
-      case PREHEAT_CASE_BED: // Set bed temperature
-        checkkey = BedTemp;
-        HMI_ValueStruct.Bed_Temp = ui.material_preset[2].bed_temp;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_FAN
-      case PREHEAT_CASE_FAN: // Set fan speed
-        checkkey = FanSpeed;
-        HMI_ValueStruct.Fan_speed = ui.material_preset[2].fan_speed;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if ENABLED(EEPROM_SETTINGS)
-      case PREHEAT_CASE_SAVE:
-      { // Save PETG configuration
-        const bool success = settings.save();
-        HMI_AudioFeedback(success);
-      }
-      break;
-  #endif
-      default:
-        break;
-      }
-    }
-    DWIN_UpdateLCD();
-  }
-
-  /* ABS Preheat */
-  void HMI_ABSPreheatSetting()
-  {
-    ENCODER_DiffState encoder_diffState = get_encoder_state();
-    if (encoder_diffState == ENCODER_DIFF_NO)
-      return;
-
-    // Avoid flicker by updating only the previous menu
-    if (encoder_diffState == ENCODER_DIFF_CW)
-    {
-      if (select_ABS.inc(1 + PREHEAT_CASE_TOTAL))
-        Move_Highlight(1, select_ABS.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_CCW)
-    {
-      if (select_ABS.dec())
-        Move_Highlight(-1, select_ABS.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_ENTER)
-    {
-      switch (select_ABS.now)
-      {
-      case 0: // Back
-        checkkey = TemperatureID;
-        select_temp.set(TEMP_CASE_ABS);
-        index_temp = _MAX(MROWS, select_temp.now);
-        HMI_ValueStruct.show_mode = -1;
-        Draw_Temperature_Menu();
-        break;
-  #if HAS_HOTEND
-      case PREHEAT_CASE_TEMP: // Set nozzle temperature
-        checkkey = ETemp;
-        HMI_ValueStruct.E_Temp = ui.material_preset[3].hotend_temp;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_HEATED_BED
-      case PREHEAT_CASE_BED: // Set bed temperature
-        checkkey = BedTemp;
-        HMI_ValueStruct.Bed_Temp = ui.material_preset[3].bed_temp;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_FAN
-      case PREHEAT_CASE_FAN: // Set fan speed
-        checkkey = FanSpeed;
-        HMI_ValueStruct.Fan_speed = ui.material_preset[3].fan_speed;
-        Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if ENABLED(EEPROM_SETTINGS)
-      case PREHEAT_CASE_SAVE:
-      { // Save ABS configuration
-        const bool success = settings.save();
-        HMI_AudioFeedback(success);
-      }
-      break;
-  #endif
-      default:
-        break;
-      }
-    }
-    DWIN_UpdateLCD();
-  }
+  void HMI_PETGPreheatSetting() { HMI_PreheatSetting(select_PETG, 2, TEMP_CASE_PETG); }
+  void HMI_ABSPreheatSetting() { HMI_PreheatSetting(select_ABS, 3, TEMP_CASE_ABS); }
 #endif
-#endif
+#endif // HAS_PREHEAT
 
 /* Max Speed */
 void HMI_MaxSpeed()
