@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Portable resolver/eligibility regression for the current product branch (no PlatformIO needed)."""
 from pathlib import Path
+from itertools import product
 import json
 import subprocess
 import sys
@@ -67,6 +68,36 @@ class BuildProfiles(unittest.TestCase):
         macros = {'AURA': '', 'STEPS': '{80,80,400,TERN(AURA,433.57,715.12)}', 'DETAILED': 'SHORT', 'SHORT': '"branch-name"'}
         self.assertEqual(artifacts.expand(macros['STEPS'], macros), macros['STEPS'])
         self.assertEqual(artifacts.expand('DETAILED', macros), '"branch-name"')
+
+    def test_sd_workflow_defaults_and_explicit_menu_selections(self):
+        if self.model['target'] != 'c13_sd':
+            self.skipTest('Standalone C13 SD workflow defaults only')
+        names = ('dwin_custom_extrude', 'dwin_dimm_menu', 'dwin_zhome_menu', 'extra_preheat_labels')
+        defaults = {name: spec['default'] for name, spec in config.schema(self.model).items()}
+        self.assertFalse(defaults['aura'])
+        for name in names:
+            self.assertEqual(self.target['inputs'][name]['type'], 'boolean')
+            self.assertIs(defaults[name], False)
+        for aura in (False, True):
+            inputs = dict(defaults, aura=aura)
+            texts, result = config.resolve(ROOT, inputs=inputs)
+            self.assertEqual(result['resolved_options']['AURA'], aura)
+            for name in names:
+                self.assertFalse(config.state(texts, self.model['input_macros'][name][0]))
+            # Every explicit ON/OFF combination keeps its requested meaning,
+            # independently of AURA and the new checkbox defaults.
+            for values in product((False, True), repeat=len(names)):
+                selected = dict(zip(names, values))
+                texts, result = config.resolve(ROOT, inputs=dict(inputs, **selected))
+                for name, value in selected.items():
+                    macro = self.model['input_macros'][name][0]
+                    self.assertEqual(config.state(texts, macro), value)
+                    self.assertEqual(result['requested_inputs'][name], value)
+                # Existing string boolean invocation patterns remain equivalent.
+                _, legacy = config.resolve(ROOT, inputs=dict(inputs, **{
+                    name: str(value).lower() for name, value in selected.items()
+                }))
+                self.assertEqual(legacy['resolved_options'], result['resolved_options'])
 
     def test_linked_section_accounting_and_immutable_limits(self):
         usage = artifacts.linked_usage('.text 200 0\n.rodata 10 200\n.data 4 210\n.bss 8 300\n.debug_info 99999 0\n')

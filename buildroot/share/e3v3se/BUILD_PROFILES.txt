@@ -12,8 +12,8 @@ counters (only with AURA), TMC_DEBUG and DEBUG_LEVELING_FEATURE. Development
 starts without these extended diagnostics or calibration and allows explicit
 selection. No preset changes buffers, thermal protections or motion algorithms.
 
-Existing boolean workflow names/types/defaults are preserved except Pinput,
-which now defaults off as required. New choices Auto/On/Off inherit the preset
+Existing boolean workflow names/types are preserved. Pinput now defaults off
+as required; standalone C13 SD also defaults four optional menus off (below). New choices Auto/On/Off inherit the preset
 only when Auto is selected. Explicit false remains an explicit override.
 RESONANCE_TEST can be selected independently of host Pinput events. Enabling
 Pinput derives resonance, FT Motion and the emergency parser unless an explicit
@@ -63,13 +63,23 @@ Local checks:
   python test/test_build_profiles.py
   python buildroot/share/e3v3se/build_workflow.py --check
 
-SD memory selection: the preserved workflow checkbox defaults plus AURA exceed
-Flash (242992 >241172 bytes in the controlled test). I do not turn optional
-features off silently. For the matched Phase 1 SD+AURA configuration, explicitly
-uncheck dwin_custom_extrude, dwin_dimm_menu, dwin_zhome_menu and
-extra_preheat_labels; keep the other recorded Production selections. Its linked
-usage is 238308 Flash /23660 RAM after the identity correction. Sound is an
-additional explicit option (238956 /23668), still physically unvalidated.
+Standalone C13 SD workflow defaults: dwin_custom_extrude, dwin_dimm_menu,
+dwin_zhome_menu and extra_preheat_labels now default false. These remain boolean
+checkboxes with unchanged names and meanings; explicit true/false is honored.
+The change applies only to this target, with AURA either on or off. With
+Production selected, AURA explicitly on and all remaining workflow inputs at
+default, the effective configuration matches the validated SD+AURA reference
+(238308 Flash /23660 RAM). AURA remains false in source and workflow defaults.
+
+Compatibility: dispatches that omit these four inputs now receive false instead
+of true from GitHub Actions. Existing callers requiring the previous menus must
+explicitly supply true. Existing explicit true/false calls remain valid; no
+Auto/On/Off migration or additional input is introduced. The raw resolver/manual
+NAME=true|false interface is unchanged: omitted arguments retain source values.
+Pure OctoPrint, EVA01, legacy and C14 defaults are unchanged. Selecting all four
+menus with AURA on remains available and is rejected by the unchanged linked
+memory gate (242992 >241172 Flash), without silently disabling any selection.
+Sound remains selectable and physically unvalidated in SD.
 
 Manifest configuration evidence uses GCC on final MarlinConfig.h (including HAL,
 post-conditionals and sanity checks). Boolean states are separate from raw macro
