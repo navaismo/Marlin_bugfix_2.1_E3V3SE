@@ -34,7 +34,11 @@ if env.subst('$PIOENV') == target['environment']:
             import re
             parts = re.findall(r'^#define STM32_CORE_VERSION_(?:MAJOR|MINOR|PATCH)\s+\(0x([0-9A-Fa-f]+)U\)', core_header.read_text(), re.M)
             packages.append({'name': 'STM32duino core', 'version': '.'.join(str(int(v, 16)) for v in parts)})
-            return build_artifacts.collect(root, build_dir, elf, binary, mapfile, env.WhereIs(env.subst('$SIZETOOL')), env.WhereIs(env.subst('$CXX')), dict(env['MARLIN_FEATURES']), packages)
+            compiler_args = [str(arg) for arg in env.subst_list('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM')[0]]
+            compiler_args[0] = env.WhereIs(compiler_args[0])
+            compiler_environment = dict(os.environ, **{k: str(v) for k, v in env['ENV'].items()})
+            macros, defaults = build_artifacts.compiled_configuration(root, compiler_args, compiler_environment)
+            return build_artifacts.collect(root, build_dir, elf, binary, mapfile, env.WhereIs(env.subst('$SIZETOOL')), env.WhereIs(env.subst('$CXX')), macros, packages, defaults)
         except Exception as exc:
             report = root / '.e3v3se-build'; report.mkdir(exist_ok=True)
             # A failed packaging/identity check is never an eligibility pass.

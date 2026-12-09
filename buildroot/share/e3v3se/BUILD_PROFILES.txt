@@ -70,3 +70,9 @@ uncheck dwin_custom_extrude, dwin_dimm_menu, dwin_zhome_menu and
 extra_preheat_labels; keep the other recorded Production selections. Its linked
 usage is 238308 Flash /23660 RAM after the identity correction. Sound is an
 additional explicit option (238956 /23668), still physically unvalidated.
+
+Manifest configuration evidence uses GCC on final MarlinConfig.h (including HAL,
+post-conditionals and sanity checks). Boolean states are separate from raw macro
+definitions. Selected motion defaults are expanded by GCC rather than inferred
+by string substitution. Repackaged archived controls retain the original compile
+commit/BIN hash and identify the newer packaging-tools commit separately.
