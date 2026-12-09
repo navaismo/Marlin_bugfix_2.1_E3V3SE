@@ -8,9 +8,10 @@ continue to use the existing active_profile/overrides/residual architecture.
 Production is the default. It disables extended AURA and leveling diagnostics
 and resonance/Pinput calibration by default. AURA remains opt-in. Lightweight
 M9002 remains present when AURA is on. Diagnostic defaults to applicable AURA
-counters (only with AURA), TMC_DEBUG and DEBUG_LEVELING_FEATURE. Development
-starts without these extended diagnostics or calibration and allows explicit
-selection. No preset changes buffers, thermal protections or motion algorithms.
+counters (only with AURA) and TMC_DEBUG. Extended leveling debugging is OFF in
+Production, Diagnostic and Development defaults; it has no workflow input.
+Development starts without extended diagnostics or calibration and allows
+explicit selection. No preset changes buffers, thermal protections or motion algorithms.
 
 Existing boolean workflow names/types are preserved. Pinput now defaults off
 as required; standalone C13 SD also defaults four optional menus off (below). New choices Auto/On/Off inherit the preset
@@ -86,3 +87,12 @@ post-conditionals and sanity checks). Boolean states are separate from raw macro
 definitions. Selected motion defaults are expanded by GCC rather than inferred
 by string substitution. Repackaged archived controls retain the original compile
 commit/BIN hash and identify the newer packaging-tools commit separately.
+
+Leveling Debug policy: the former leveling_debug workflow input and its mapping
+are removed from all seven variants. Old dispatch payloads containing that input
+are rejected as unavailable. DEBUG_LEVELING_FEATURE and the upstream leveling
+debug implementation remain intact for manual source development; define it in
+Configuration.h and use a direct PlatformIO build when needed. Normal profile
+defaults keep it OFF. This does not disable Bed Level Visualizer or ordinary mesh
+serial output, probing, Auto Z Offset, calibration or safety code. AURA counters,
+driver debugging, native resonance and Pinput selections are unchanged.
