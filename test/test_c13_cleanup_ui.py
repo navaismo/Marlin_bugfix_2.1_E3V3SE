@@ -29,7 +29,13 @@ def host_preprocessed(text,signature='void HMI_PauseOrStop('):
                                    input=prefix+function(text,signature),text=True)
 assert host_preprocessed(s)==host_preprocessed(base), 'Host pause/stop actions changed'
 
-assert re.sub(r'\s+','',host_preprocessed(s,'void HMI_ThumbPrint(')) == re.sub(r'\s+','',host_preprocessed(base,'void HMI_ThumbPrint(')), 'Legacy thumbnail controls changed'
+# PR #97 deliberately resets the thumbnail Tune scroll window with selection.
+# Preserve the complete reviewed post-PR97 controls rather than pre-PR97 behavior.
+pr97=subprocess.check_output(['git','show','cb6350b475:Marlin/src/lcd/dwin/creality/dwin.cpp'],cwd=ROOT,text=True)
+thumb=host_preprocessed(s,'void HMI_ThumbPrint(')
+assert re.sub(r'\s+','',thumb) == re.sub(r'\s+','',host_preprocessed(pr97,'void HMI_ThumbPrint(')), 'Post-PR97 thumbnail controls changed'
+assert thumb.count('thumb_index_tune = ThumbMROWS;') == 1
+assert thumb.index('select_tune.reset()') < thumb.index('thumb_index_tune = ThumbMROWS;') < thumb.index('Draw_ThumbTune_Menu()')
 
 prefix=r'''
 #include <cassert>
@@ -121,6 +127,7 @@ void delay(int){}
 void HMI_ResetLanguage(){}void Save_Auto_PID_Value(){}
 
 '''
+prefix+='\nstruct {bool paused=false,wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return true;}bool printingIsPaused(){return paused;}} marlin;\nstruct {bool enabled=false;}EncoderRate;void Clear_Thumb_UpperArea();\n'
 code=prefix+'\n'+function(s,'inline ENCODER_DiffState get_encoder_state(')
 # Pick the no-media implementations; the first occurrence belongs to SD builds.
 for name in ('Draw_Print_File_Menu','HMI_SelectFile'):
@@ -134,7 +141,7 @@ code+='\n'+host[a:b]
 for name in ('Clear_Below_Area','Draw_Print_ProgressBar','Goto_ThumbPrint','HMI_PauseOrStop','Goto_ThumbFinish'):
     code+='\n'+function(s,'void '+name+'(')
 io=(ROOT/'Marlin/src/e3v3se/LcdDrawIO.cpp').read_text()
-code+='\nstruct {bool paused=false,wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return true;}bool printingIsPaused(){return paused;}} marlin;'
+
 code+='\nstruct {bool queued=false;bool has_blocks_queued(){return queued;}} planner;'
 code+='\nnamespace LcdDrawIO {'+function(io,'bool allowed(').replace('const bool fullscreen', 'const bool fullscreen=false')+'}'
 code+=r'''

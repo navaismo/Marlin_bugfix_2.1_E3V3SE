@@ -38,6 +38,7 @@ prefix = r'''
 #define LOW 0
 #define WRITE(P,V) pins.push_back({now,bool(V)})
 #define MBASE(R) (34+36*(R))
+bool DWIN_TransmitIdle(){return true;}
 using millis_t=uint32_t;
 uint32_t now=100;
 millis_t millis(){return now;}
@@ -47,7 +48,7 @@ ENCODER_DiffState event=ENCODER_DIFF_NO;
 ENCODER_DiffState get_encoder_state(){return event;}
 struct Selection{uint8_t now=0;bool inc(int n){if(now+1>=n)return false;++now;return true;}
  bool dec(){if(!now)return false;--now;return true;}}select_display,select_prepare;
-enum {Prepare,Display_Menu,Max_LCD_Bright,Dimm_Bright,DimmTime,MainMenu,SelectFile,ThumbPrint,M117Info,HostCanvas};
+enum {PrintProcess,Prepare,Display_Menu,Max_LCD_Bright,Dimm_Bright,DimmTime,MainMenu,SelectFile,ThumbPrint,M117Info,HostCanvas,AdvancedPause,ThumbPrint_window};
 int checkkey=Display_Menu;
 constexpr int MROWS=5,ICON_Contact=1,ICON_PrintSize=2,ICON_Hardware_version=3,ICON_PrintTime=4,
  ICON_WriteEEPROM=5,font8x16=1,font6x12=0,Color_White=1,Color_Yellow=4,Color_Bg_Black=0,Select_Color=2,VALUERANGE_X=180,
@@ -88,11 +89,11 @@ void Goto_MainMenu(){checkkey=MainMenu;}
 struct {void set_progress(int){}void set_current_layer(int){}int get_total_layer_count(){return 30;}
  void set_remaining_time(int){}void set_total_layers(int){}void set_print_time(uint32_t){} }ui;
 namespace HostPrint{uint16_t layer_height_um=0;uint32_t total_minutes=0;
- void clear_status(){}void finish_fields(){}void set_paused(bool){}void refresh(bool){}}
-struct {bool wait_for_user=false;bool printJobOngoing(){return false;}
+ void clear_status(){}void finish_fields(){}bool finish_pending(){return false;}void set_paused(bool){}void refresh(bool){}}
+struct {bool wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return false;}
  bool printingIsPaused(){return false;}}marlin;
 struct {bool has_blocks_queued(){return false;}}planner;
-namespace LcdDraw{bool busy=false;bool active(){return busy;}}
+namespace LcdDraw{bool busy=false;bool active(){return busy;}void cancel(){busy=false;}}
 void DWIN_HandleScreen(){}void EachMomentUpdate(){}void HMI_SDCardUpdate(){}
 void Remove_card_window_check(){}
 struct {bool isPrinting(){return false;}}card;
@@ -105,6 +106,8 @@ struct {char key=0;uint32_t value=0;const char *string_arg=nullptr;
 struct GcodeSuite{static void M9000();};
 '''
 code = prefix + '\n#if ENABLED(DWIN_PRINT_DONE_SOUND)\n' + sound + '\n#endif\n'
+if 'void NO_INLINE Draw_Menu_IntValue(' in source:
+    code += '\n' + function(source, 'void NO_INLINE Draw_Menu_IntValue(')
 # Compile the real save/load statements, preserving the serialized byte count.
 save = settings[settings.index('      uint8_t beep = toggle_LCDBeep & 1;'):]
 save = save[:save.index('      // uint8_t prealert')]
@@ -132,10 +135,11 @@ int main(){
    load_beeper();assert(toggle_LCDBeep==click&&PrintDoneSound::enabled==bool(done));}
  PrintDoneSound::enabled=true;reset_beeper();assert(!PrintDoneSound::enabled);
  pins.clear();PrintDoneSound::start();drain();assert(pins.empty());
- PrintDoneSound::enabled=true;now=100;PrintDoneSound::start();PrintDoneSound::tick();
+ PrintDoneSound::enabled=true;HMI_flag.done_confirm_flag=true;checkkey=M117Info;now=100;
+ PrintDoneSound::start();PrintDoneSound::tick();assert(pins.empty());++now;PrintDoneSound::tick();
  assert(pins.size()==1&&pins[0].on);PrintDoneSound::start(); // No restart while playing.
  drain();assert(pins.size()==6);
- uint32_t times[]={100,180,260,340,420,660};
+ uint32_t times[]={101,181,261,341,421,661};
  for(int i=0;i<6;++i){assert(pins[i].time==times[i]);assert(pins[i].on==!(i&1));}
  // Disabling while sounding releases the pin; clock rollover is safe.
  PrintDoneSound::start();PrintDoneSound::tick();PrintDoneSound::enabled=false;
@@ -166,8 +170,10 @@ int main(){
  // SD completion is observed even in a menu and during host drawing ownership.
  #if SDSUPPORT
  PrintDoneSound::cancel();HMI_flag.print_finish=false;DWIN_Update();pins.clear();
- checkkey=Display_Menu;LcdDraw::busy=true;HMI_flag.print_finish=true;DWIN_Update();drain();
- assert(pins.size()==6);DWIN_Update();drain();assert(pins.size()==6);
+ checkkey=Display_Menu;HMI_flag.done_confirm_flag=false;LcdDraw::busy=true;HMI_flag.print_finish=true;DWIN_Update();drain();
+ assert(pins.empty()); // No alert until SD completion actually owns a rendered screen.
+ checkkey=ThumbPrint;HMI_flag.done_confirm_flag=true;HMI_flag.print_finish=false;LcdDraw::busy=false;
+ DWIN_Update();drain();assert(pins.size()==6);DWIN_Update();drain();assert(pins.size()==6);
  HMI_flag.print_finish=false;DWIN_Update(); // Abort/no completion stays silent.
  drain();assert(pins.size()==6);HMI_flag.print_finish=true;DWIN_Update();drain();assert(pins.size()==12);
  #endif
