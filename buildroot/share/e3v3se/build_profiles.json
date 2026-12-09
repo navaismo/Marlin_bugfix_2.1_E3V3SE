@@ -10,7 +10,7 @@
     },
     "Diagnostic": {
       "AURA_DIAGNOSTICS": "if_aura",
-      "DEBUG_LEVELING_FEATURE": true,
+      "DEBUG_LEVELING_FEATURE": false,
       "TMC_DEBUG": true,
       "RESONANCE_TEST": false,
       "PINPUT_RESONANCE_EVENTS": false
@@ -93,9 +93,6 @@
     "driver_debug": [
       "TMC_DEBUG"
     ],
-    "leveling_debug": [
-      "DEBUG_LEVELING_FEATURE"
-    ],
     "resonance_test": [
       "RESONANCE_TEST"
     ]
@@ -128,16 +125,6 @@
     },
     "driver_debug": {
       "description": "TMC_DEBUG register diagnostics; Auto follows profile/hardware requirements",
-      "type": "choice",
-      "default": "Auto",
-      "options": [
-        "Auto",
-        "On",
-        "Off"
-      ]
-    },
-    "leveling_debug": {
-      "description": "DEBUG_LEVELING_FEATURE logging; Auto follows profile",
       "type": "choice",
       "default": "Auto",
       "options": [

@@ -28,6 +28,25 @@ class BuildProfiles(unittest.TestCase):
                     _, result = config.resolve(ROOT, profile, {'AURA': True, 'AURA_DIAGNOSTICS': False})
                     self.assertFalse(result['resolved_options']['AURA_DIAGNOSTICS'])
 
+    def test_leveling_debug_is_manual_not_a_workflow_option(self):
+        self.assertNotIn('leveling_debug', config.schema(self.model))
+        self.assertNotIn('leveling_debug', self.model['input_macros'])
+        for profile in self.model['profiles']:
+            self.assertFalse(self.model['profiles'][profile]['DEBUG_LEVELING_FEATURE'])
+            texts, result = config.resolve(ROOT, profile=profile)
+            self.assertFalse(config.state(texts, 'DEBUG_LEVELING_FEATURE'))
+            # Mesh visualization remains independently selectable without debug.
+            texts, result = config.resolve(ROOT, profile=profile, inputs={'bed_level_visualizer': True})
+            self.assertTrue(config.state(texts, 'BED_LEVEL_VISUALIZER'))
+            self.assertFalse(config.state(texts, 'DEBUG_LEVELING_FEATURE'))
+        for value in ('Auto', 'On', 'Off', True, False):
+            with self.assertRaises(config.ConfigurationError):
+                config.resolve(ROOT, inputs={'leveling_debug': value})
+        # The upstream source macro remains available for manual development.
+        texts = config.snapshots(ROOT)
+        config.write_state(texts, 'DEBUG_LEVELING_FEATURE', True)
+        self.assertTrue(config.state(texts, 'DEBUG_LEVELING_FEATURE'))
+
     def test_conflicts_and_atomic_rejection(self):
         before = config.config_hash(ROOT)
         invalid = [{'AURA': True, 'FT_MOTION': False}, {'AURA': True, 'LIN_ADVANCE': True}, {'AURA': True, 'MONITOR_DRIVER_STATUS': True}, {'AURA': True, 'TMC_DEBUG': False}, {'AURA_DIAGNOSTICS': True, 'AURA': False}, {'DWIN_INPUT_SHAPING_MENU': True, 'FT_MOTION': True}, {'DWIN_SKEW_MENU': True, 'SKEW_CORRECTION': False}, {'BOGUS_FEATURE': True}]
