@@ -110,7 +110,8 @@ def collect(root, build_dir, elf, binary, mapfile, size_tool, compiler, macros, 
     profile = request['profile']
     classification = {'Production': 'Release Candidate', 'Diagnostic': 'Diagnostic', 'Development': 'Development'}[profile] if gate['eligible'] else 'Blocked'
     aura = 'on' if 'AURA' in macros else 'off'
-    package_name = f'firmware-{target["board"]}-{target["variant"]}-{profile}-AURA-{aura}-{commit[:12]}'
+    aura_tag = f'-AURA-{aura}' if target['aura_supported'] else ''
+    package_name = f'firmware-{target["board"]}-{target["variant"]}-{profile}{aura_tag}-{commit[:12]}'
     name = binary.name
     if not re.fullmatch(r'[A-Za-z0-9_.-]+\.bin', name) or len(name) > 40:
         raise ValueError('Unsafe/oversized BIN filename; retain the existing bootloader-compatible firmware naming template (<=40 characters).')
