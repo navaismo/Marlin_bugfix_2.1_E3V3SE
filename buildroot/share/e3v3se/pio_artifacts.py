@@ -35,8 +35,12 @@ if env.subst('$PIOENV') == target['environment']:
             import re
             parts = re.findall(r'^#define STM32_CORE_VERSION_(?:MAJOR|MINOR|PATCH)\s+\(0x([0-9A-Fa-f]+)U\)', core_header.read_text(), re.M)
             packages.append({'name': 'STM32duino core', 'version': '.'.join(str(int(v, 16)) for v in parts)})
-            compiler_args = shlex.split(env.subst('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM'))
-            compiler_args[0] = env.WhereIs(compiler_args[0])
+            # Project objects have the final LDF library include paths/defines;
+            # the top-level SCons environment intentionally does not.
+            settings_object = env.File(str(build_dir / 'src/src/module/settings.cpp.o'))
+            project_env = settings_object.get_executor().get_build_env()
+            compiler_args = shlex.split(project_env.subst('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM'))
+            compiler_args[0] = project_env.WhereIs(compiler_args[0])
             compiler_environment = dict(os.environ, **{k: str(v) for k, v in env['ENV'].items()})
             macros, defaults = build_artifacts.compiled_configuration(root, compiler_args, compiler_environment)
             return build_artifacts.collect(root, build_dir, elf, binary, mapfile, env.WhereIs(env.subst('$SIZETOOL')), env.WhereIs(env.subst('$CXX')), macros, packages, defaults)
