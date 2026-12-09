@@ -108,14 +108,6 @@ on:
           - "Auto"
           - "On"
           - "Off"
-      leveling_debug:
-        description: "DEBUG_LEVELING_FEATURE logging; Auto follows profile"
-        type: "choice"
-        default: "Auto"
-        options:
-          - "Auto"
-          - "On"
-          - "Off"
       resonance_test:
         description: "RESONANCE_TEST calibration; Auto defaults off, Pinput requires On"
         type: "choice"
