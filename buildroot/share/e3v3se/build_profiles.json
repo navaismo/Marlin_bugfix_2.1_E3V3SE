@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "default_profile": "Production",
+  "profiles": {
+    "Production": {
+      "AURA_DIAGNOSTICS": false,
+      "DEBUG_LEVELING_FEATURE": false,
+      "RESONANCE_TEST": false,
+      "PINPUT_RESONANCE_EVENTS": false
+    },
+    "Diagnostic": {
+      "AURA_DIAGNOSTICS": "if_aura",
+      "DEBUG_LEVELING_FEATURE": true,
+      "TMC_DEBUG": true,
+      "RESONANCE_TEST": false,
+      "PINPUT_RESONANCE_EVENTS": false
+    },
+    "Development": {
+      "AURA_DIAGNOSTICS": false,
+      "DEBUG_LEVELING_FEATURE": false,
+      "RESONANCE_TEST": false,
+      "PINPUT_RESONANCE_EVENTS": false
+    }
+  },
+  "input_macros": {
+    "bed_level_visualizer": [
+      "BED_LEVEL_VISUALIZER"
+    ],
+    "d_routine_auto_offset": [
+      "D_ROUTINE_AUTO_OFFSET"
+    ],
+    "dwin_custom_extrude": [
+      "DWIN_CUSTOM_EXTRUDE"
+    ],
+    "dwin_dimm_menu": [
+      "DWIN_DIMM_MENU"
+    ],
+    "dwin_input_shaping_menu": [
+      "DWIN_INPUT_SHAPING_MENU"
+    ],
+    "dwin_render_thumbnail": [
+      "DWIN_RENDER_THUMBNAIL"
+    ],
+    "dwin_skew_menu": [
+      "DWIN_SKEW_MENU"
+    ],
+    "dwin_zhome_menu": [
+      "DWIN_ZHOME_MENU"
+    ],
+    "e3v3se_ignore_bed_mintemp": [
+      "E3V3SE_IGNORE_BED_MINTEMP"
+    ],
+    "extra_preheat_labels": [
+      "EXTRA_PREHEAT_LABELS"
+    ],
+    "ft_motion": [
+      "FT_MOTION"
+    ],
+    "meatpack": [
+      "MEATPACK_ON_SERIAL_PORT_1"
+    ],
+    "octoprint_plugin": [
+      "OCTOPRINT_PLUGIN"
+    ],
+    "one_click_print": [
+      "ONE_CLICK_PRINT"
+    ],
+    "pinput_resonance_events": [
+      "PINPUT_RESONANCE_EVENTS"
+    ],
+    "power_loss_recovery": [
+      "POWER_LOSS_RECOVERY",
+      "DWIN_PLR_MENU"
+    ],
+    "print_done_sound": [
+      "DWIN_PRINT_DONE_SOUND"
+    ],
+    "preheat_alert": [
+      "PREHEAT_ALERT"
+    ],
+    "skew_correction": [
+      "SKEW_CORRECTION"
+    ],
+    "x_routine_auto_offset": [
+      "X_ROUTINE_AUTO_OFFSET"
+    ],
+    "aura": [
+      "AURA"
+    ],
+    "aura_diagnostics": [
+      "AURA_DIAGNOSTICS"
+    ],
+    "driver_debug": [
+      "TMC_DEBUG"
+    ],
+    "leveling_debug": [
+      "DEBUG_LEVELING_FEATURE"
+    ],
+    "resonance_test": [
+      "RESONANCE_TEST"
+    ]
+  },
+  "new_inputs": {
+    "build_profile": {
+      "description": "Build preset; explicit feature choices override its defaults",
+      "type": "choice",
+      "default": "Production",
+      "options": [
+        "Production",
+        "Diagnostic",
+        "Development"
+      ]
+    },
+    "aura": {
+      "description": "AURA independent E engine (C13 supported branches only; opt-in)",
+      "type": "boolean",
+      "default": false
+    },
+    "aura_diagnostics": {
+      "description": "Extended AURA counters; Auto follows profile, requires AURA",
+      "type": "choice",
+      "default": "Auto",
+      "options": [
+        "Auto",
+        "On",
+        "Off"
+      ]
+    },
+    "driver_debug": {
+      "description": "TMC_DEBUG register diagnostics; Auto follows profile/hardware requirements",
+      "type": "choice",
+      "default": "Auto",
+      "options": [
+        "Auto",
+        "On",
+        "Off"
+      ]
+    },
+    "leveling_debug": {
+      "description": "DEBUG_LEVELING_FEATURE logging; Auto follows profile",
+      "type": "choice",
+      "default": "Auto",
+      "options": [
+        "Auto",
+        "On",
+        "Off"
+      ]
+    },
+    "resonance_test": {
+      "description": "RESONANCE_TEST calibration; Auto defaults off, Pinput requires On",
+      "type": "choice",
+      "default": "Auto",
+      "options": [
+        "Auto",
+        "On",
+        "Off"
+      ]
+    }
+  },
+  "targets": {
+    "c13_pure_octoprint": {
+      "board": "C13",
+      "motherboard": "BOARD_CREALITY_V3_GD303",
+      "environment": "STM32F103RET6_creality",
+      "variant": "Pure-OctoPrint",
+      "active_profile": "c13_pure_octoprint",
+      "aura_supported": true,
+      "host_only": true,
+      "sd": false,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F103RET6_creality",
+          "options": [
+            "STM32F103RET6_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": true
+        },
+        "pinput_resonance_events": {
+          "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": true
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {
+        "OCTOPRINT_PLUGIN": true,
+        "DWIN_RENDER_THUMBNAIL": true,
+        "M9001_DRAW_PROTOCOL": true
+      }
+    },
+    "c13_octorpint_cleanu_eva01": {
+      "board": "C13",
+      "motherboard": "BOARD_CREALITY_V3_GD303",
+      "environment": "STM32F103RET6_creality",
+      "variant": "EVA01",
+      "active_profile": "c13_pure_octoprint",
+      "aura_supported": true,
+      "host_only": true,
+      "sd": false,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F103RET6_creality",
+          "options": [
+            "STM32F103RET6_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": true
+        },
+        "pinput_resonance_events": {
+          "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": true
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {
+        "OCTOPRINT_PLUGIN": true,
+        "DWIN_RENDER_THUMBNAIL": true,
+        "M9001_DRAW_PROTOCOL": true
+      }
+    },
+    "c13_sd": {
+      "board": "C13",
+      "motherboard": "BOARD_CREALITY_V3_GD303",
+      "environment": "STM32F103RET6_creality",
+      "variant": "SD",
+      "active_profile": "c13_sd",
+      "aura_supported": true,
+      "host_only": false,
+      "sd": true,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F103RET6_creality",
+          "options": [
+            "STM32F103RET6_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_render_thumbnail": {
+          "description": "DWIN_RENDER_THUMBNAIL (render G-code thumbnail on the LCD)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": false
+        },
+        "one_click_print": {
+          "description": "ONE_CLICK_PRINT (SD card only; keep off for OctoPrint)",
+          "type": "boolean",
+          "default": true
+        },
+        "power_loss_recovery": {
+          "description": "POWER_LOSS_RECOVERY + DWIN_PLR_MENU (SD recovery and advanced LCD menu; uses memory)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {}
+    },
+    "c13_octoprint": {
+      "board": "C13",
+      "motherboard": "BOARD_CREALITY_V3_GD303",
+      "environment": "STM32F103RET6_creality",
+      "variant": "SD-OctoPrint",
+      "active_profile": "c13_octoprint",
+      "aura_supported": false,
+      "host_only": false,
+      "sd": true,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F103RET6_creality",
+          "options": [
+            "STM32F103RET6_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_render_thumbnail": {
+          "description": "DWIN_RENDER_THUMBNAIL (render G-code thumbnail on the LCD)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": true
+        },
+        "octoprint_plugin": {
+          "description": "OCTOPRINT_PLUGIN (Octoprint-LCD_E3V3SE plugin layer)",
+          "type": "boolean",
+          "default": true
+        },
+        "one_click_print": {
+          "description": "ONE_CLICK_PRINT (SD card only; off for OctoPrint)",
+          "type": "boolean",
+          "default": false
+        },
+        "pinput_resonance_events": {
+          "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "power_loss_recovery": {
+          "description": "POWER_LOSS_RECOVERY + DWIN_PLR_MENU (SD recovery and advanced LCD menu; uses memory)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": true
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {}
+    },
+    "c14_sd": {
+      "board": "C14",
+      "motherboard": "BOARD_CREALITY_F401RE",
+      "environment": "STM32F401RE_creality",
+      "variant": "SD",
+      "active_profile": "c14_sd",
+      "aura_supported": false,
+      "host_only": false,
+      "sd": true,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F401RE_creality",
+          "options": [
+            "STM32F401RE_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_render_thumbnail": {
+          "description": "DWIN_RENDER_THUMBNAIL (render G-code thumbnail on the LCD)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": false
+        },
+        "one_click_print": {
+          "description": "ONE_CLICK_PRINT (SD card only; keep off for OctoPrint)",
+          "type": "boolean",
+          "default": true
+        },
+        "power_loss_recovery": {
+          "description": "POWER_LOSS_RECOVERY + DWIN_PLR_MENU (SD recovery and advanced LCD menu; uses memory)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {}
+    },
+    "c14_octoprint": {
+      "board": "C14",
+      "motherboard": "BOARD_CREALITY_F401RE",
+      "environment": "STM32F401RE_creality",
+      "variant": "SD-OctoPrint",
+      "active_profile": "c14_octoprint",
+      "aura_supported": false,
+      "host_only": false,
+      "sd": true,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F401RE_creality",
+          "options": [
+            "STM32F401RE_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_render_thumbnail": {
+          "description": "DWIN_RENDER_THUMBNAIL (render G-code thumbnail on the LCD)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": true
+        },
+        "octoprint_plugin": {
+          "description": "OCTOPRINT_PLUGIN (Octoprint-LCD_E3V3SE plugin layer)",
+          "type": "boolean",
+          "default": true
+        },
+        "one_click_print": {
+          "description": "ONE_CLICK_PRINT (SD card only; off for OctoPrint)",
+          "type": "boolean",
+          "default": false
+        },
+        "power_loss_recovery": {
+          "description": "POWER_LOSS_RECOVERY + DWIN_PLR_MENU (SD recovery and advanced LCD menu; uses memory)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": true
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {}
+    },
+    "c14_pure_octoprint": {
+      "board": "C14",
+      "motherboard": "BOARD_CREALITY_F401RE",
+      "environment": "STM32F401RE_creality",
+      "variant": "Pure-OctoPrint",
+      "active_profile": "c14_pure_octoprint",
+      "aura_supported": false,
+      "host_only": true,
+      "sd": false,
+      "inputs": {
+        "env": {
+          "description": "PlatformIO environment to compile",
+          "required": true,
+          "type": "choice",
+          "default": "STM32F401RE_creality",
+          "options": [
+            "STM32F401RE_creality"
+          ]
+        },
+        "bed_level_visualizer": {
+          "description": "BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling)",
+          "type": "boolean",
+          "default": false
+        },
+        "d_routine_auto_offset": {
+          "description": "D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_custom_extrude": {
+          "description": "DWIN_CUSTOM_EXTRUDE (custom extrude menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_dimm_menu": {
+          "description": "DWIN_DIMM_MENU (brightness/dimmer menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "dwin_input_shaping_menu": {
+          "description": "DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_skew_menu": {
+          "description": "DWIN_SKEW_MENU (requires SKEW_CORRECTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "dwin_zhome_menu": {
+          "description": "DWIN_ZHOME_MENU (Z height after homing menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "e3v3se_ignore_bed_mintemp": {
+          "description": "E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off)",
+          "type": "boolean",
+          "default": false
+        },
+        "extra_preheat_labels": {
+          "description": "EXTRA_PREHEAT_LABELS (two extra preheat materials)",
+          "type": "boolean",
+          "default": true
+        },
+        "ft_motion": {
+          "description": "FT_MOTION (configure with M493; disables legacy shaping menu)",
+          "type": "boolean",
+          "default": true
+        },
+        "meatpack": {
+          "description": "MEATPACK_ON_SERIAL_PORT_1 (host transmission compression)",
+          "type": "boolean",
+          "default": true
+        },
+        "pinput_resonance_events": {
+          "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "print_done_sound": {
+          "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
+          "type": "boolean",
+          "default": true
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
+          "type": "boolean",
+          "default": false
+        },
+        "skew_correction": {
+          "description": "SKEW_CORRECTION",
+          "type": "boolean",
+          "default": false
+        },
+        "x_routine_auto_offset": {
+          "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fixed_macros": {
+        "OCTOPRINT_PLUGIN": true,
+        "DWIN_RENDER_THUMBNAIL": true,
+        "M9001_DRAW_PROTOCOL": true
+      }
+    }
+  },
+  "c13_limits": {
+    "flash": 241172,
+    "ram": 26214
+  },
+  "target": "c13_sd"
+}
