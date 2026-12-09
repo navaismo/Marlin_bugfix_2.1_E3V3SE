@@ -63,6 +63,11 @@ class BuildProfiles(unittest.TestCase):
         self.assertLessEqual(len(config.schema(self.model)), 25)
         subprocess.run([sys.executable, 'buildroot/share/e3v3se/build_workflow.py', '--check'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
+    def test_macro_evidence_does_not_guess_cpp_expansion(self):
+        macros = {'AURA': '', 'STEPS': '{80,80,400,TERN(AURA,433.57,715.12)}', 'DETAILED': 'SHORT', 'SHORT': '"branch-name"'}
+        self.assertEqual(artifacts.expand(macros['STEPS'], macros), macros['STEPS'])
+        self.assertEqual(artifacts.expand('DETAILED', macros), '"branch-name"')
+
     def test_linked_section_accounting_and_immutable_limits(self):
         usage = artifacts.linked_usage('.text 200 0\n.rodata 10 200\n.data 4 210\n.bss 8 300\n.debug_info 99999 0\n')
         self.assertEqual((usage['flash'], usage['ram']), (214, 12))
