@@ -116,8 +116,9 @@ def resolve(root=ROOT, profile=None, requested=None, inputs=None, environment=No
         spec = allowed[name]
         if spec['type'] == 'choice' and value not in spec['options']:
             raise ConfigurationError(f'{name}={value!r}: expected {spec["options"]}.')
+        resolved_value = boolean(value) if spec['type'] == 'boolean' else choice(value)
         for macro in m['input_macros'][name]:
-            put(macro, choice(value), 'workflow ' + name)
+            put(macro, resolved_value, 'workflow ' + name)
     aura = explicit.get('AURA', state(texts, 'AURA'))
     if aura and not target['aura_supported']:
         raise ConfigurationError(f'AURA=On is unsupported on {target_name}; use C13 Pure, EVA01 or standalone SD. No C14/legacy port is validated.')

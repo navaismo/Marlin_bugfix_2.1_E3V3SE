@@ -105,6 +105,8 @@ def collect(root, build_dir, elf, binary, mapfile, size_tool, compiler, macros, 
     summary += '\nPackage: `' + package_name + '`. BIN SHA256: `' + manifest['bin_sha256'] + '`.\nCompile and configuration checks do not establish physical acceptance or release approval.\n'
     if not gate['eligible']:
         summary += '\nBlocked: selected options exceed established project memory budgets. Choose fewer optional features; no BIN is placed in the downloadable firmware directory.\n'
+    if not gate['eligible'] and m['target'] == 'c13_sd' and aura == 'on':
+        summary += '\nFor the matched SD+AURA reference, explicitly leave custom extrude, dimmer, Z-home and extra preheat menus Off. Existing checkbox defaults are preserved, never silently disabled. Every resulting selection still passes the memory gate.\n'
     (report / 'summary.md').write_text(summary)
     if gate['eligible']:
         for p in (binary, elf, mapfile):
