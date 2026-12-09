@@ -37,8 +37,8 @@ if env.subst('$PIOENV') == target['environment']:
             packages.append({'name': 'STM32duino core', 'version': '.'.join(str(int(v, 16)) for v in parts)})
             # Project objects have the final LDF library include paths/defines;
             # the top-level SCons environment intentionally does not.
-            settings_object = env.File(str(build_dir / 'src/src/module/settings.cpp.o'))
-            project_env = settings_object.get_executor().get_build_env()
+            settings_object = next(node for node in env.Flatten(env['PIOBUILDFILES']) if str(node).replace('\\', '/').endswith('/module/settings.cpp.o'))
+            project_env = settings_object.get_env()
             compiler_args = shlex.split(project_env.subst('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM'))
             compiler_args[0] = project_env.WhereIs(compiler_args[0])
             compiler_environment = dict(os.environ, **{k: str(v) for k, v in env['ENV'].items()})
