@@ -1,6 +1,7 @@
 # E3V3SE-only PlatformIO post-link/package gate. No firmware code or compiler flags change.
 from pathlib import Path
 import json
+import shlex
 import os
 import sys
 
@@ -34,7 +35,7 @@ if env.subst('$PIOENV') == target['environment']:
             import re
             parts = re.findall(r'^#define STM32_CORE_VERSION_(?:MAJOR|MINOR|PATCH)\s+\(0x([0-9A-Fa-f]+)U\)', core_header.read_text(), re.M)
             packages.append({'name': 'STM32duino core', 'version': '.'.join(str(int(v, 16)) for v in parts)})
-            compiler_args = [str(arg) for arg in env.subst_list('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM')[0]]
+            compiler_args = shlex.split(env.subst('$CXX $CXXFLAGS $CCFLAGS $_CCCOMCOM'))
             compiler_args[0] = env.WhereIs(compiler_args[0])
             compiler_environment = dict(os.environ, **{k: str(v) for k, v in env['ENV'].items()})
             macros, defaults = build_artifacts.compiled_configuration(root, compiler_args, compiler_environment)
