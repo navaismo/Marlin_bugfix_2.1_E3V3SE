@@ -58,6 +58,8 @@ class BuildProfiles(unittest.TestCase):
             config.resolve(ROOT, inputs={'dwin_dimm_menu': True}, requested={'DWIN_DIMM_MENU': False})
         with self.assertRaises(config.ConfigurationError):
             config.resolve(ROOT, inputs={'driver_debug': 'Maybe'})
+        with self.assertRaises(config.ConfigurationError):
+            config.resolve(ROOT, inputs={'dwin_dimm_menu': 'Auto'})
         self.assertLessEqual(len(config.schema(self.model)), 25)
         subprocess.run([sys.executable, 'buildroot/share/e3v3se/build_workflow.py', '--check'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
