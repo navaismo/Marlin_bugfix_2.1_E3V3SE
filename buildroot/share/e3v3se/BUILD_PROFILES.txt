@@ -62,3 +62,11 @@ and is explicitly recorded; normal builds use the real compiler timestamp.
 Local checks:
   python test/test_build_profiles.py
   python buildroot/share/e3v3se/build_workflow.py --check
+
+SD memory selection: the preserved workflow checkbox defaults plus AURA exceed
+Flash (242992 >241172 bytes in the controlled test). I do not turn optional
+features off silently. For the matched Phase 1 SD+AURA configuration, explicitly
+uncheck dwin_custom_extrude, dwin_dimm_menu, dwin_zhome_menu and
+extra_preheat_labels; keep the other recorded Production selections. Its linked
+usage is 238308 Flash /23660 RAM after the identity correction. Sound is an
+additional explicit option (238956 /23668), still physically unvalidated.
