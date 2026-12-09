@@ -159,7 +159,6 @@ Configuration_adv.h E FTM_IS_DEFAULT_MOTION
 Configuration_adv.h E FTM_DEFAULT_SHAPER_Y ftMotionShaper_3HEI
 Configuration_adv.h E FTM_SHAPING_DEFAULT_FREQ_Y 42.0f
 Configuration_adv.h E SHAPING_FREQ_X 42.0
-Configuration_adv.h E RESONANCE_TEST
 Configuration_adv.h E DEFAULT_STEPPER_TIMEOUT_SEC 1200
 Configuration_adv.h E DISABLE_IDLE_X false
 Configuration_adv.h E DISABLE_IDLE_Y false
