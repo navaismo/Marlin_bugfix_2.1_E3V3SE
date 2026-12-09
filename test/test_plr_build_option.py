@@ -17,6 +17,29 @@ def enabled(text, macro):
 def main():
     workflow = yaml.load((ROOT/'.github/workflows/build-marlin.yml').read_text(), Loader=yaml.BaseLoader)
     inputs = workflow['on']['workflow_dispatch']['inputs']
+    config = (ROOT/'Marlin/Configuration.h').read_text()
+    committed = (ROOT/'Marlin/Configuration_adv.h').read_text()
+    if enabled(config, 'OCTOPRINT_PLUGIN') and not enabled(config, 'SDSUPPORT'):
+        # Pure OctoPrint owns no SD recovery workflow. Enforce that exclusion,
+        # and still test the helper's recovery-menu dependency in isolated files.
+        assert 'power_loss_recovery' not in inputs and 'dwin_plr_menu' not in inputs
+        apply_step = next(s['run'] for s in workflow['jobs']['build']['steps'] if s.get('name') == 'Apply firmware options')
+        assert not re.search(r'(POWER_LOSS_RECOVERY|DWIN_PLR_MENU)=', apply_step)
+        assert not enabled(committed, 'POWER_LOSS_RECOVERY')
+        assert not enabled(committed, 'DWIN_PLR_MENU')
+        with tempfile.TemporaryDirectory(prefix='pure-no-plr-') as folder:
+            root = Path(folder)
+            (root/'Marlin').mkdir()
+            for name in ('Configuration.h','Configuration_adv.h'):
+                (root/'Marlin'/name).write_bytes((ROOT/'Marlin'/name).read_bytes())
+            subprocess.run([sys.executable,str(ROOT/'.github/scripts/apply_marlin_options.py'),
+                            'POWER_LOSS_RECOVERY=false','DWIN_PLR_MENU=true'],cwd=root,check=True,capture_output=True,text=True)
+            result = (root/'Marlin/Configuration_adv.h').read_text()
+            assert not enabled(result,'POWER_LOSS_RECOVERY') and not enabled(result,'DWIN_PLR_MENU')
+            assert not enabled((root/'Marlin/Configuration.h').read_text(),'SDSUPPORT')
+            assert enabled((root/'Marlin/Configuration.h').read_text(),'OCTOPRINT_PLUGIN')
+        print('PASS pure-host workflow excludes SD/PLR options; invalid recovery-menu request remains disabled')
+        return
     assert inputs['power_loss_recovery']['type'] == 'boolean'
     assert inputs['power_loss_recovery']['default'] == 'false'
     assert 'dwin_plr_menu' not in inputs

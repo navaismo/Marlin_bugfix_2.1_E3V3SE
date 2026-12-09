@@ -135,6 +135,20 @@ int main() {
   try {
     Image image(96, Row(96, 0xF800));
     complete("solid-96x96", image, 1);
+    // Invalid or overflowing headers use the existing 96x96 fallback. Valid
+    // whitespace/separator forms retain the original scanf interpretation.
+    const std::string raw = encode(image, 96, 96);
+    const std::string pixels = raw.substr(raw.find('\n'));
+    for (const std::string &dimensions : {std::string("65536x96"), std::string("96x65536"),
+         std::string("-65536x96"), std::string("4294967296x96"),
+         std::string("18446744073709551616x96"), std::string(150, '9') + "x96",
+         std::string("nonsense"), std::string("96x"), std::string("96 x96"),
+         std::string("+96X\t96"), std::string("96 96"), std::string(" 96x96")}) {
+      check("dimension-header-" + dimensions.substr(0, 24),
+            "; E3V3SE_THUMB_RAW16_BEGIN " + dimensions + pixels
+              + "; E3V3SE_THUMB_RAW16_END\n", image, true, false, 1);
+    }
+
     for (unsigned y = 0; y < 96; ++y)
       for (unsigned x = 0; x < 96; ++x) image[y][x] = 1 + (x + y) % 2;
     complete("checkerboard-96x96-repeated-flushes", image, 96 * 96);
