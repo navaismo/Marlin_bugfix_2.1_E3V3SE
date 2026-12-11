@@ -1,0 +1,47 @@
+# Workflow options for c13_octoprint
+
+[README](../README.md#building-and-customization) · [Workflow source](../.github/workflows/build-marlin.yml) · [Canonical option model](../buildroot/share/e3v3se/build_profiles.json)
+
+These are this branch's actual dispatch inputs. Defaults below are the initial workflow selections; `Auto` follows the selected preset or mandatory dependencies. Source-only configuration can differ. Explicit selections are preserved and conflicts are reported.
+
+| Input | Type / choices | Default | Purpose |
+| --- | --- | --- | --- |
+| `env` | STM32F103RET6_creality | STM32F103RET6_creality | PlatformIO environment to compile |
+| `bed_level_visualizer` | boolean | OFF | BED_LEVEL_VISUALIZER (filled isometric bed mesh in Leveling) |
+| `d_routine_auto_offset` | boolean | ON | D_ROUTINE_AUTO_OFFSET (Z offset, Delta pattern) |
+| `dwin_custom_extrude` | boolean | ON | DWIN_CUSTOM_EXTRUDE (custom extrude menu) |
+| `dwin_dimm_menu` | boolean | ON | DWIN_DIMM_MENU (brightness/dimmer menu) |
+| `dwin_input_shaping_menu` | boolean | OFF | DWIN_INPUT_SHAPING_MENU (legacy M593 only; requires FT_MOTION off) |
+| `dwin_render_thumbnail` | boolean | ON | DWIN_RENDER_THUMBNAIL (render G-code thumbnail on the LCD) |
+| `dwin_skew_menu` | boolean | OFF | DWIN_SKEW_MENU (requires SKEW_CORRECTION) |
+| `dwin_zhome_menu` | boolean | ON | DWIN_ZHOME_MENU (Z height after homing menu) |
+| `e3v3se_ignore_bed_mintemp` | boolean | OFF | E3V3SE_IGNORE_BED_MINTEMP (skip bed MINTEMP shutdown; default off) |
+| `extra_preheat_labels` | boolean | ON | EXTRA_PREHEAT_LABELS (two extra preheat materials) |
+| `ft_motion` | boolean | ON | FT_MOTION (configure with M493; disables legacy shaping menu) |
+| `meatpack` | boolean | ON | MEATPACK_ON_SERIAL_PORT_1 (host transmission compression) |
+| `octoprint_plugin` | boolean | ON | OCTOPRINT_PLUGIN (Octoprint-LCD_E3V3SE plugin layer) |
+| `one_click_print` | boolean | OFF | ONE_CLICK_PRINT (SD card only; off for OctoPrint) |
+| `pinput_resonance_events` | boolean | OFF | RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION) |
+| `power_loss_recovery` | boolean | OFF | POWER_LOSS_RECOVERY + DWIN_PLR_MENU (SD recovery and advanced LCD menu; uses memory) |
+| `print_done_sound` | boolean | ON | DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off) |
+| `preheat_alert` | boolean | OFF | PREHEAT_ALERT (beep when LCD preheating is complete) |
+| `skew_correction` | boolean | OFF | SKEW_CORRECTION |
+| `x_routine_auto_offset` | boolean | OFF | X_ROUTINE_AUTO_OFFSET (Z offset, X pattern) |
+| `build_profile` | Production/Diagnostic/Development | Production | Build preset; explicit feature choices override its defaults |
+| `driver_debug` | Auto/On/Off | Auto | TMC_DEBUG register diagnostics; Auto follows profile/hardware requirements |
+| `resonance_test` | Auto/On/Off | Auto | RESONANCE_TEST calibration; Auto defaults off, Pinput requires On |
+
+## Fixed capabilities and exclusions
+
+- Environment `STM32F103RET6_creality`, active profile `c13_octoprint`, board `BOARD_CREALITY_V3_GD303`.
+- Print source: SD + OctoPrint host.
+- AURA: Unavailable on this combined SD/host variant because of its memory constraints.
+- PLR: selectable for SD jobs, default OFF.
+- Leveling Debug is absent from the workflow and OFF in every preset; manual upstream development support remains.
+
+## Conflicts and memory
+
+- Legacy LCD shaping requires FT Motion OFF; it cannot be combined with AURA.
+- Pinput, where offered, derives FT Motion, resonance tests and the emergency parser. Skew menu derives Skew Correction. PLR derives both recovery and its LCD menu.
+- C13 gate: 241,172 Flash / 26,214 static RAM bytes. Standard build eligibility checks remain enforced.
+- The source-specific firmware name is `v2.1.x Belaya 8.c`; the compilation timestamp is separate from distribution metadata.
