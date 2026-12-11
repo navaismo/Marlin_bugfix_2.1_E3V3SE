@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1056" viewBox="0 0 1280 1056" role="img" aria-labelledby="title description">
+<title id="title">Marginal feature cost — Flash</title>
+<desc id="description">Actual matched ARM link deltas in bytes; configuration-specific and non-additive. P: Pure C13, SD: standalone C13 SD. FT/driver/legacy controls use AURA OFF. UNKNOWN costs are not zero. Static RAM excludes runtime stack and heap.</desc>
+<style>text{fill:#24292f;font:18px system-ui,DejaVu Sans,sans-serif}.sub{fill:#57606a;font-size:14px}.grid{stroke:#d0d7de;stroke-width:1}.bar{fill:#0969da}.manual{fill:#8250df}.sd{fill:#9a6700}.free{fill:#eaeef2}.bad{fill:#cf222e}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.00" y="32.00" style="font-size:24px">Marginal feature cost — Flash</text>
+<text x="20.00" y="58.00" class="sub">P: Pure C13 AURA ON (217572 /18732 B); SD: SD AURA ON (238308 /23660 B). FT/driver/legacy: AURA OFF controls.</text>
+<text x="20.00" y="80.00" class="sub">† Includes dependencies or shared-code context. Cost varies with the selected configuration; see the exact pair in the feature matrix.</text>
+<path class="grid" d="M423.00 119 V973"/>
+<text x="423.00" y="113.00" class="sub" text-anchor="middle">0.0 KiB</text>
+<path class="grid" d="M587.25 119 V973"/>
+<text x="587.25" y="113.00" class="sub" text-anchor="middle">4.0 KiB</text>
+<path class="grid" d="M751.50 119 V973"/>
+<text x="751.50" y="113.00" class="sub" text-anchor="middle">8.0 KiB</text>
+<path class="grid" d="M915.75 119 V973"/>
+<text x="915.75" y="113.00" class="sub" text-anchor="middle">12.0 KiB</text>
+<path class="grid" d="M1080.00 119 V973"/>
+<text x="1080.00" y="113.00" class="sub" text-anchor="middle">16.0 KiB</text>
+<path class="grid" d="M423.00 119 V973"/>
+<text x="20.00" y="159.00" style="font-size:18px">Pinput resonance events [P] †</text>
+<g data-kind="feature" data-id="pinput_resonance_events" data-metric="flash_bytes" data-value="16372">
+<rect class="bar" x="423.00" y="140" width="657.00" height="20"/>
+<text x="1088.00" y="158.00" style="font-size:18px">+16,372 B</text>
+</g>
+<text x="20.00" y="193.00" style="font-size:18px">FT Motion [P] †</text>
+<g data-kind="feature" data-id="ft_motion" data-metric="flash_bytes" data-value="15772">
+<rect class="bar" x="423.00" y="174" width="632.93" height="20"/>
+<text x="1063.92" y="192.00" style="font-size:18px">+15,772 B</text>
+</g>
+<text x="20.00" y="227.00" style="font-size:18px">Leveling Debug (manual) [P]</text>
+<g data-kind="feature" data-id="manual_debug_leveling_feature" data-metric="flash_bytes" data-value="10600">
+<rect class="manual" x="423.00" y="208" width="425.38" height="20"/>
+<text x="856.37" y="226.00" style="font-size:18px">+10,600 B</text>
+</g>
+<text x="20.00" y="261.00" style="font-size:18px">AURA [P] †</text>
+<g data-kind="feature" data-id="aura" data-metric="flash_bytes" data-value="8896">
+<rect class="bar" x="423.00" y="242" width="356.99" height="20"/>
+<text x="787.99" y="260.00" style="font-size:18px">+8,896 B</text>
+</g>
+<text x="20.00" y="295.00" style="font-size:18px">Driver debugging [P] †</text>
+<g data-kind="feature" data-id="driver_debug" data-metric="flash_bytes" data-value="8200">
+<rect class="bar" x="423.00" y="276" width="329.06" height="20"/>
+<text x="760.06" y="294.00" style="font-size:18px">+8,200 B</text>
+</g>
+<text x="20.00" y="329.00" style="font-size:18px">Power Loss Recovery [SD] †</text>
+<g data-kind="feature" data-id="power_loss_recovery" data-metric="flash_bytes" data-value="6812">
+<rect class="sd" x="423.00" y="310" width="273.36" height="20"/>
+<text x="704.36" y="328.00" style="font-size:18px">+6,812 B</text>
+</g>
+<text x="20.00" y="363.00" style="font-size:18px">LCD Thumbnail rendering [SD] †</text>
+<g data-kind="feature" data-id="dwin_render_thumbnail" data-metric="flash_bytes" data-value="6116">
+<rect class="sd" x="423.00" y="344" width="245.43" height="20"/>
+<text x="676.43" y="362.00" style="font-size:18px">+6,116 B</text>
+</g>
+<text x="20.00" y="397.00" style="font-size:18px">LCD Skew menu [P] †</text>
+<g data-kind="feature" data-id="dwin_skew_menu" data-metric="flash_bytes" data-value="5488">
+<rect class="bar" x="423.00" y="378" width="220.23" height="20"/>
+<text x="651.23" y="396.00" style="font-size:18px">+5,488 B</text>
+</g>
+<text x="20.00" y="431.00" style="font-size:18px">Bed Level Visualizer [P]</text>
+<g data-kind="feature" data-id="bed_level_visualizer" data-metric="flash_bytes" data-value="5176">
+<rect class="bar" x="423.00" y="412" width="207.71" height="20"/>
+<text x="638.71" y="430.00" style="font-size:18px">+5,176 B</text>
+</g>
+<text x="20.00" y="465.00" style="font-size:18px">LCD Input Shaping menu [P] †</text>
+<g data-kind="feature" data-id="dwin_input_shaping_menu" data-metric="flash_bytes" data-value="4624">
+<rect class="bar" x="423.00" y="446" width="185.56" height="20"/>
+<text x="616.56" y="464.00" style="font-size:18px">+4,624 B</text>
+</g>
+<text x="20.00" y="499.00" style="font-size:18px">Native resonance testing [P]</text>
+<g data-kind="feature" data-id="resonance_test" data-metric="flash_bytes" data-value="4544">
+<rect class="bar" x="423.00" y="480" width="182.35" height="20"/>
+<text x="613.34" y="498.00" style="font-size:18px">+4,544 B</text>
+</g>
+<text x="20.00" y="533.00" style="font-size:18px">AURA diagnostics [P] †</text>
+<g data-kind="feature" data-id="aura_diagnostics" data-metric="flash_bytes" data-value="3740">
+<rect class="bar" x="423.00" y="514" width="150.09" height="20"/>
+<text x="581.08" y="532.00" style="font-size:18px">+3,740 B</text>
+</g>
+<text x="20.00" y="567.00" style="font-size:18px">Extra Preheat Labels [P]</text>
+<g data-kind="feature" data-id="extra_preheat_labels" data-metric="flash_bytes" data-value="1664">
+<rect class="bar" x="423.00" y="548" width="66.78" height="20"/>
+<text x="497.77" y="566.00" style="font-size:18px">+1,664 B</text>
+</g>
+<text x="20.00" y="601.00" style="font-size:18px">Custom Extrude menu [P]</text>
+<g data-kind="feature" data-id="dwin_custom_extrude" data-metric="flash_bytes" data-value="1584">
+<rect class="bar" x="423.00" y="582" width="63.57" height="20"/>
+<text x="494.56" y="600.00" style="font-size:18px">+1,584 B</text>
+</g>
+<text x="20.00" y="635.00" style="font-size:18px">Skew Correction [P]</text>
+<g data-kind="feature" data-id="skew_correction" data-metric="flash_bytes" data-value="1400">
+<rect class="bar" x="423.00" y="616" width="56.18" height="20"/>
+<text x="487.18" y="634.00" style="font-size:18px">+1,400 B</text>
+</g>
+<text x="20.00" y="669.00" style="font-size:18px">LCD Dimmer menu [P]</text>
+<g data-kind="feature" data-id="dwin_dimm_menu" data-metric="flash_bytes" data-value="816">
+<rect class="bar" x="423.00" y="650" width="32.75" height="20"/>
+<text x="463.74" y="668.00" style="font-size:18px">+816 B</text>
+</g>
+<text x="20.00" y="703.00" style="font-size:18px">MeatPack [P]</text>
+<g data-kind="feature" data-id="meatpack" data-metric="flash_bytes" data-value="816">
+<rect class="bar" x="423.00" y="684" width="32.75" height="20"/>
+<text x="463.74" y="702.00" style="font-size:18px">+816 B</text>
+</g>
+<text x="20.00" y="737.00" style="font-size:18px">Print Done Sound [SD]</text>
+<g data-kind="feature" data-id="print_done_sound" data-metric="flash_bytes" data-value="648">
+<rect class="sd" x="423.00" y="718" width="26.00" height="20"/>
+<text x="457.00" y="736.00" style="font-size:18px">+648 B</text>
+</g>
+<text x="20.00" y="771.00" style="font-size:18px">LCD Z Home menu [P]</text>
+<g data-kind="feature" data-id="dwin_zhome_menu" data-metric="flash_bytes" data-value="564">
+<rect class="bar" x="423.00" y="752" width="22.63" height="20"/>
+<text x="453.63" y="770.00" style="font-size:18px">+564 B</text>
+</g>
+<text x="20.00" y="805.00" style="font-size:18px">One Click Print [SD]</text>
+<g data-kind="feature" data-id="one_click_print" data-metric="flash_bytes" data-value="560">
+<rect class="sd" x="423.00" y="786" width="22.47" height="20"/>
+<text x="453.47" y="804.00" style="font-size:18px">+560 B</text>
+</g>
+<text x="20.00" y="839.00" style="font-size:18px">Preheat Alert [P]</text>
+<g data-kind="feature" data-id="preheat_alert" data-metric="flash_bytes" data-value="472">
+<rect class="bar" x="423.00" y="820" width="18.94" height="20"/>
+<text x="449.94" y="838.00" style="font-size:18px">+472 B</text>
+</g>
+<text x="20.00" y="873.00" style="font-size:18px">Auto Z Offset — X [P]</text>
+<g data-kind="feature" data-id="x_routine_auto_offset" data-metric="flash_bytes" data-value="16">
+<rect class="bar" x="423.00" y="854" width="0.64" height="20"/>
+<text x="431.64" y="872.00" style="font-size:18px">+16 B</text>
+</g>
+<text x="20.00" y="907.00" style="font-size:18px">Auto Z Offset — Delta [P] †</text>
+<g data-kind="feature" data-id="d_routine_auto_offset" data-metric="flash_bytes" data-value="0">
+<rect class="bar" x="423.00" y="888" width="0.00" height="20"/>
+<text x="431.00" y="906.00" style="font-size:18px">+0 B</text>
+</g>
+<text x="20.00" y="941.00" style="font-size:18px">Bed MINTEMP override [P]</text>
+<g data-kind="feature" data-id="e3v3se_ignore_bed_mintemp" data-metric="flash_bytes" data-value="-24">
+<rect class="bar" x="422.03" y="922" width="0.96" height="20"/>
+<text x="431.00" y="940.00" style="font-size:18px">-24 B</text>
+</g>
+<text x="20.00" y="980.00" class="sub">Purple/manual: Leveling Debug has no workflow input.</text>
+<text x="20.00" y="1002.00" class="sub">OctoPrint plugin: UNMEASURED — OFF control fails.</text>
+<text x="20.00" y="1025.00" class="sub">Environment/profile selectors excluded. No runtime RAM claim.</text>
+<text x="20.00" y="1046.00" class="sub">Bed MINTEMP bypass: inventory only; default OFF.</text>
+</svg>
