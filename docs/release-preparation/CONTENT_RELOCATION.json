@@ -1,0 +1,228 @@
+{
+  "distribution": "c13_octoprint",
+  "base": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95",
+  "snapshot_sha256": "872ad707a05c3e4061a909cfa0d2381f3ef368c624c131b5283647f76ca5af2f",
+  "source": "README.md at accepted integration HEAD",
+  "sections": [
+    {
+      "line": 1,
+      "heading": "# Marlin for the Creality Ender-3 V3 SE - OctoPrint (C13)",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 16,
+      "heading": "## Table of Contents",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 35,
+      "heading": "## Why this architecture",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 43,
+      "heading": "### How the pieces fit together",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 90,
+      "heading": "## Branches",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 106,
+      "heading": "## Project structure",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 130,
+      "heading": "## Configuration profiles",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 155,
+      "heading": "## Enabling and disabling features by hand",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 176,
+      "heading": "### Common switches",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 229,
+      "heading": "## Input shaping with FT_Motion (`M493`)",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 255,
+      "heading": "### Resonance tests with Pinput_Shaping (`M495` / `M496`)",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 277,
+      "heading": "## Linear Advance: legacy vs FT_Motion",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 297,
+      "heading": "## Guardrails",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 309,
+      "heading": "## Merging upstream",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 320,
+      "heading": "## Host (OctoPrint) integration",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 329,
+      "heading": "## Bed minimum-temperature safety override",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 333,
+      "heading": "## Building",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 343,
+      "heading": "### Building with GitHub Actions",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 355,
+      "heading": "## Memory budget",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 361,
+      "heading": "## Further documentation",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 397,
+      "heading": "### \ud83c\udf0d Translations",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 453,
+      "heading": "## Marlin 2.1 Bugfix Branch",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 463,
+      "heading": "## Example Configurations",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 467,
+      "heading": "## Building Marlin 2.1",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 476,
+      "heading": "## 32-bit ARM boards",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 480,
+      "heading": "## 8-Bit AVR Boards",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 484,
+      "heading": "## Hardware Abstraction Layer (HAL)",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 492,
+      "heading": "### Supported Platforms",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 521,
+      "heading": "## Marlin Discord",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 531,
+      "heading": "## Other Marlin Support",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 541,
+      "heading": "## Contributing Patches",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 566,
+      "heading": "## Contributors",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 572,
+      "heading": "## Project Leadership",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 586,
+      "heading": "## Star History",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    },
+    {
+      "line": 596,
+      "heading": "## License",
+      "preserved_copy": "../readme-history/README.before-phase4a.txt",
+      "current_destination": "README.md; see DOCUMENTATION_BACKLOG.md content map"
+    }
+  ],
+  "active_corrections": [
+    "seven branches; obsolete legacy availability removed",
+    "final Phase 3 data and manual Leveling Debug",
+    "correct branch hardware/environment/profile",
+    "AURA/conventional PA distinction",
+    "current unified plugin main; historical main_cleanup context",
+    "ZIP assets also contain historical C13 BINs",
+    "source and workflow defaults/preset conflicts",
+    "accepted M117 header behavior and B3 sound ordering"
+  ]
+}

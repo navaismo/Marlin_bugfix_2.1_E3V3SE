@@ -1,0 +1,50 @@
+{
+  "pure": {
+    "documentation_branch": "docs/aura-phase4a-pure",
+    "distribution_branch": "c13_pure_octoprint",
+    "accepted_integration_head": "4497d1056315317f6f32569303e503f84303e591",
+    "active_profile": "c13_pure_octoprint"
+  },
+  "eva": {
+    "documentation_branch": "docs/aura-phase4a-eva",
+    "distribution_branch": "c13_octorpint_cleanu_eva01",
+    "accepted_integration_head": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a",
+    "active_profile": "c13_pure_octoprint"
+  },
+  "sd": {
+    "documentation_branch": "docs/aura-phase4a-sd",
+    "distribution_branch": "c13_sd",
+    "accepted_integration_head": "b7b328d32caac3bb988e8e623568f015b14eee5c",
+    "active_profile": "c13_sd"
+  },
+  "legacy": {
+    "documentation_branch": "docs/aura-phase4a-combined",
+    "distribution_branch": "c13_octoprint",
+    "accepted_integration_head": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95",
+    "active_profile": "c13_octoprint"
+  },
+  "c14_sd": {
+    "documentation_branch": "docs/aura-phase4a-c14-sd",
+    "distribution_branch": "c14_sd",
+    "accepted_integration_head": "e94d631604cc5a739e090c8c59d4da8bfaadc17b",
+    "active_profile": "c14_sd"
+  },
+  "c14_host": {
+    "documentation_branch": "docs/aura-phase4a-c14-host",
+    "distribution_branch": "c14_octoprint",
+    "accepted_integration_head": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac",
+    "active_profile": "c14_octoprint"
+  },
+  "c14_pure": {
+    "documentation_branch": "docs/aura-phase4a-c14-pure",
+    "distribution_branch": "c14_pure_octoprint",
+    "accepted_integration_head": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4",
+    "active_profile": "c14_pure_octoprint"
+  },
+  "phase3": {
+    "source_commit": "d61035ff95167cf3b1ab0b06a8c5bb16d18bf571",
+    "dataset_sha256": "ec1aff05540ea1b29756172c87df0f4e26d3ff9e1d6854cf0bf4636582a556be",
+    "evidence": "FINAL_LEVELING_DEBUG_POLICY",
+    "no_benchmarks_generated": true
+  }
+}
