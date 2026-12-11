@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="505" viewBox="0 0 1280 505" role="img" aria-labelledby="title description">
+<title id="title">Historical optimization savings</title>
+<desc id="description">Matched historical LCD and SD-parser savings, not current optional-feature costs. Rows overlap and must not be summed.</desc>
+<style>text{fill:#24292f;font:18px system-ui,DejaVu Sans,sans-serif}.sub{fill:#57606a;font-size:14px}.grid{stroke:#d0d7de;stroke-width:1}.bar{fill:#0969da}.manual{fill:#8250df}.sd{fill:#9a6700}.free{fill:#eaeef2}.bad{fill:#cf222e}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.00" y="32.00" style="font-size:24px">Historical optimization savings</text>
+<text x="20.00" y="62.00" class="sub">Historical matched links · horizontal bars: Flash saved · right column: static RAM saved · overlapping contexts, not additive</text>
+<text x="20.00" y="120.00">LCD Pure rich</text>
+<g data-kind="historical" data-id="LCD Pure rich" data-metric="flash_saved" data-value="2592">
+<rect class="bar" x="360" y="100" width="173.83" height="25"/>
+<text x="541.83" y="120.00" style="font-size:17px">2,592 B</text>
+<text x="1150.00" y="120.00" style="font-size:16px">0 B RAM</text>
+</g>
+<text x="20.00" y="170.00">LCD Pure matched</text>
+<g data-kind="historical" data-id="LCD Pure matched" data-metric="flash_saved" data-value="1400">
+<rect class="bar" x="360" y="150" width="93.89" height="25"/>
+<text x="461.89" y="170.00" style="font-size:17px">1,400 B</text>
+<text x="1150.00" y="170.00" style="font-size:16px">0 B RAM</text>
+</g>
+<text x="20.00" y="220.00">LCD standalone SD</text>
+<g data-kind="historical" data-id="LCD standalone SD" data-metric="flash_saved" data-value="1400">
+<rect class="bar" x="360" y="200" width="93.89" height="25"/>
+<text x="461.89" y="220.00" style="font-size:17px">1,400 B</text>
+<text x="1150.00" y="220.00" style="font-size:16px">0 B RAM</text>
+</g>
+<text x="20.00" y="270.00">SD dimensions parser</text>
+<g data-kind="historical" data-id="SD dimensions parser" data-metric="flash_saved" data-value="2036">
+<rect class="bar" x="360" y="250" width="136.55" height="25"/>
+<text x="504.55" y="270.00" style="font-size:17px">2,036 B</text>
+<text x="1150.00" y="270.00" style="font-size:16px">0 B RAM</text>
+</g>
+<text x="20.00" y="320.00">SD metadata parser</text>
+<g data-kind="historical" data-id="SD metadata parser" data-metric="flash_saved" data-value="7640">
+<rect class="bar" x="360" y="300" width="512.38" height="25"/>
+<text x="880.38" y="320.00" style="font-size:17px">7,640 B</text>
+<text x="1150.00" y="320.00" style="font-size:16px">364 B RAM</text>
+</g>
+<text x="20.00" y="370.00">SD combined parsers</text>
+<g data-kind="historical" data-id="SD combined parsers" data-metric="flash_saved" data-value="9676">
+<rect class="bar" x="360" y="350" width="648.93" height="25"/>
+<text x="1016.93" y="370.00" style="font-size:17px">9,676 B</text>
+<text x="1150.00" y="370.00" style="font-size:16px">364 B RAM</text>
+</g>
+<text x="20.00" y="420.00">Legacy combined parsers</text>
+<g data-kind="historical" data-id="Legacy combined parsers" data-metric="flash_saved" data-value="9692">
+<rect class="bar" x="360" y="400" width="650.00" height="25"/>
+<text x="1018.00" y="420.00" style="font-size:17px">9,692 B</text>
+<text x="1150.00" y="420.00" style="font-size:16px">364 B RAM</text>
+</g>
+<text x="20.00" y="483.00" class="sub">LCD refactoring and production-compatible parsers were accepted earlier. Phase 3 performs no new optimization.</text>
+</svg>
