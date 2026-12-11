@@ -1,5 +1,7 @@
 # README consolidation map and documentation backlog
 
+**Status (2026-12-11): Phase 4A is accepted and finalized on isolated documentation branches.** See the [roadmap](PROJECT_ROADMAP.md) and [maintainer handoff](PHASE4A_HANDOFF.md). Phase 4B and later work remain deferred.
+
 Phase 4A consolidates the main README only. The per-candidate README.before-phase4a.txt is a byte-preserved historical snapshot, not a second set of current instructions. The upstream README suffix is retained verbatim in the main README. No Wiki or Pages page was edited.
 
 ## Content map
