@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="777" viewBox="0 0 1440 777" role="img" aria-labelledby="title description">
+<title id="title">Build profile comparison — explicit selections</title>
+<desc id="description">Linked Flash and static RAM versus C13 project guardrails; these are not physical capacities or runtime free-memory measurements.</desc>
+<style>text{fill:#24292f;font:18px system-ui,DejaVu Sans,sans-serif}.sub{fill:#57606a;font-size:14px}.grid{stroke:#d0d7de;stroke-width:1}.bar{fill:#0969da}.manual{fill:#8250df}.sd{fill:#9a6700}.free{fill:#eaeef2}.bad{fill:#cf222e}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.00" y="32.00" style="font-size:24px">Build profile comparison — explicit selections</text>
+<text x="20.00" y="61.00" class="sub">Used: blue · remaining project headroom: gray · budget exceeded: red. Exact byte totals and margins at right.</text>
+<text x="20.00" y="105.00" style="font-size:21px">Flash (KiB axis; exact bytes at right)</text>
+<path class="grid" d="M340.00 130 V365"/>
+<text x="340.00" y="125.00" class="sub" text-anchor="middle">0</text>
+<path class="grid" d="M520.00 130 V365"/>
+<text x="520.00" y="125.00" class="sub" text-anchor="middle">64</text>
+<path class="grid" d="M700.00 130 V365"/>
+<text x="700.00" y="125.00" class="sub" text-anchor="middle">128</text>
+<path class="grid" d="M880.00 130 V365"/>
+<text x="880.00" y="125.00" class="sub" text-anchor="middle">192</text>
+<path class="grid" d="M1060.00 130 V365"/>
+<text x="1060.00" y="125.00" class="sub" text-anchor="middle">256</text>
+<path d="M1002.40 130 V365" stroke="#9a6700" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="20.00" y="170.00">Pure · Production · AURA ON</text>
+<g data-kind="footprint" data-id="pure-production-on" data-metric="flash" data-value="217572">
+<rect class="free" x="340" y="150" width="662.40" height="25"/>
+<rect class="bar" x="340" y="150" width="597.58" height="25"/>
+<text x="1078.00" y="170.00" style="font-size:17px">217,572 B · +23,600 B headroom</text>
+</g>
+<text x="20.00" y="213.00">Pure · Diagnostic · AURA ON</text>
+<g data-kind="footprint" data-id="pure-diagnostic-on" data-metric="flash" data-value="221312">
+<rect class="free" x="340" y="193" width="662.40" height="25"/>
+<rect class="bar" x="340" y="193" width="607.85" height="25"/>
+<text x="1078.00" y="213.00" style="font-size:17px">221,312 B · +19,860 B headroom</text>
+</g>
+<text x="20.00" y="256.00">Pure · Development / Pinput</text>
+<g data-kind="footprint" data-id="pure-development-pinput" data-metric="flash" data-value="237972">
+<rect class="free" x="340" y="236" width="662.40" height="25"/>
+<rect class="bar" x="340" y="236" width="653.61" height="25"/>
+<text x="1078.00" y="256.00" style="font-size:17px">237,972 B · +3,200 B headroom</text>
+</g>
+<text x="20.00" y="299.00">SD · Production · AURA ON</text>
+<g data-kind="footprint" data-id="sd-production-on" data-metric="flash" data-value="238308">
+<rect class="free" x="340" y="279" width="662.40" height="25"/>
+<rect class="bar" x="340" y="279" width="654.53" height="25"/>
+<text x="1078.00" y="299.00" style="font-size:17px">238,308 B · +2,864 B headroom</text>
+</g>
+<text x="20.00" y="342.00">SD · Diagnostic · Blocked</text>
+<g data-kind="footprint" data-id="sd-diagnostic-on" data-metric="flash" data-value="242048">
+<rect class="free" x="340" y="322" width="662.40" height="25"/>
+<rect class="bar" x="340" y="322" width="662.40" height="25"/>
+<rect class="bad" x="1002.40" y="322" width="2.41" height="25"/>
+<text x="1078.00" y="342.00" style="font-size:17px">242,048 B · -876 B headroom</text>
+</g>
+<text x="340.00" y="387.00" class="sub">C13 guardrail: 241,172 B (235.52 KiB)</text>
+<text x="20.00" y="435.00" style="font-size:21px">Static RAM (KiB axis; exact bytes at right)</text>
+<path class="grid" d="M340.00 460 V695"/>
+<text x="340.00" y="455.00" class="sub" text-anchor="middle">0</text>
+<path class="grid" d="M520.00 460 V695"/>
+<text x="520.00" y="455.00" class="sub" text-anchor="middle">8</text>
+<path class="grid" d="M700.00 460 V695"/>
+<text x="700.00" y="455.00" class="sub" text-anchor="middle">16</text>
+<path class="grid" d="M880.00 460 V695"/>
+<text x="880.00" y="455.00" class="sub" text-anchor="middle">24</text>
+<path class="grid" d="M1060.00 460 V695"/>
+<text x="1060.00" y="455.00" class="sub" text-anchor="middle">32</text>
+<path d="M915.99 460 V695" stroke="#9a6700" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="20.00" y="500.00">Pure · Production · AURA ON</text>
+<g data-kind="footprint" data-id="pure-production-on" data-metric="ram" data-value="18732">
+<rect class="free" x="340" y="480" width="575.99" height="25"/>
+<rect class="bar" x="340" y="480" width="411.59" height="25"/>
+<text x="1078.00" y="500.00" style="font-size:17px">18,732 B · +7,482 B headroom</text>
+</g>
+<text x="20.00" y="543.00">Pure · Diagnostic · AURA ON</text>
+<g data-kind="footprint" data-id="pure-diagnostic-on" data-metric="ram" data-value="19096">
+<rect class="free" x="340" y="523" width="575.99" height="25"/>
+<rect class="bar" x="340" y="523" width="419.59" height="25"/>
+<text x="1078.00" y="543.00" style="font-size:17px">19,096 B · +7,118 B headroom</text>
+</g>
+<text x="20.00" y="586.00">Pure · Development / Pinput</text>
+<g data-kind="footprint" data-id="pure-development-pinput" data-metric="ram" data-value="19668">
+<rect class="free" x="340" y="566" width="575.99" height="25"/>
+<rect class="bar" x="340" y="566" width="432.16" height="25"/>
+<text x="1078.00" y="586.00" style="font-size:17px">19,668 B · +6,546 B headroom</text>
+</g>
+<text x="20.00" y="629.00">SD · Production · AURA ON</text>
+<g data-kind="footprint" data-id="sd-production-on" data-metric="ram" data-value="23660">
+<rect class="free" x="340" y="609" width="575.99" height="25"/>
+<rect class="bar" x="340" y="609" width="519.87" height="25"/>
+<text x="1078.00" y="629.00" style="font-size:17px">23,660 B · +2,554 B headroom</text>
+</g>
+<text x="20.00" y="672.00">SD · Diagnostic · Blocked</text>
+<g data-kind="footprint" data-id="sd-diagnostic-on" data-metric="ram" data-value="24024">
+<rect class="free" x="340" y="652" width="575.99" height="25"/>
+<rect class="bar" x="340" y="652" width="527.87" height="25"/>
+<text x="1078.00" y="672.00" style="font-size:17px">24,024 B · +2,190 B headroom</text>
+</g>
+<text x="340.00" y="717.00" class="sub">C13 guardrail: 26,214 B (25.60 KiB)</text>
+<text x="20.00" y="755.00" class="sub">C14/legacy AURA: unsupported, never plotted as zero. No new physical validation is claimed.</text>
+</svg>
