@@ -57,7 +57,8 @@ struct Selection {int now=0;void reset(){now=0;}void set(int v){now=v;}bool inc(
  bool dec(){if(!now)return false;--now;return true;}} select_print,select_tune,select_page;
 void Goto_MainMenu(){Clear_Main_Window();checkkey=MainMenu;hasThumbnail=OctoRefresh=isPaused=HMI_flag.pause_flag=false;}
 struct {int show_mode=0;} HMI_ValueStruct;
-int index_tune=0,MROWS=5;
+int index_tune=0,MROWS=5,thumb_index_tune=0;
+constexpr int ThumbMROWS=5;
 enum ENCODER_DiffState {ENCODER_DIFF_NO,ENCODER_DIFF_CW,ENCODER_DIFF_CCW,ENCODER_DIFF_ENTER};
 ENCODER_DiffState event=ENCODER_DIFF_NO;
 ENCODER_DiffState get_encoder_state(){return event;}

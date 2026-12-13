@@ -1,0 +1,32 @@
+#pragma once
+
+#include <stdint.h>
+
+// Used only by the host-only C13 menu and M9000/M9001 handlers.
+namespace HostBrowser {
+  void open();
+  void tick(int8_t input); // -1 / +1 rotate, 2 click, 0 idle
+  bool receive(const char *args);
+  void connection_changed();
+  bool preview_drawing(uint32_t sid);
+  void preview_activity(uint32_t sid);
+  void leave_if_hidden();
+  bool owns_screen();
+  bool blocks_legacy_start();
+
+  namespace UI {
+    bool visible();
+    bool ready_to_start();
+    void back();
+    void list();
+    void row(uint8_t row, uint8_t icon, const char *label, bool selected);
+    void cursor(uint8_t from, uint8_t to);
+    void preview();
+    void thumbnail_placeholder();
+    void details(uint32_t seconds, uint32_t filament_mm);
+    void filename(uint8_t row, char *text);
+    void buttons(bool print, bool enabled);
+    void status(const char *text);
+    void started();
+  }
+}

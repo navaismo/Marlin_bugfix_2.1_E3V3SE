@@ -153,7 +153,7 @@ python3 buildroot/share/e3v3se/config_profile.py --profile c13_pure_octoprint st
 
 Without `--profile`, the tools use the name stored in `buildroot/share/e3v3se/active_profile`.
 
-This host-only branch is `c13_pure_octoprint`, using the `c13_pure_octoprint` profile with SD printing disabled. Native MAIN, encoder menus, OctoPrint ThumbTune and print controls remain. Print opens an upload-to-host message. M9001 v2 renders a bounded host print card; see [implementation and measurements](docs/c13-cleanup.md). Firmware updates still use the existing SD bootloader procedure.
+This host-only branch is `c13_pure_octoprint`, using the `c13_pure_octoprint` profile with SD printing disabled. Native MAIN, encoder menus, OctoPrint ThumbTune and print controls remain. Print opens the [native OctoPrint file browser](docs/octoprint-file-browser.md) on the stock LCD. M9001 v2 renders a bounded host print card; see [implementation and measurements](docs/c13-cleanup.md). Firmware updates still use the existing SD bootloader procedure.
 
 ## Enabling and disabling features by hand
 
@@ -459,7 +459,7 @@ Each toggle overrides the matching feature and its documented dependencies for t
 
 ## Memory budget
 
-Current `c13_pure_octoprint` build (2026-11-20, stock fan PWM): **18,104 bytes static RAM** / **225,856 bytes application Flash**. The [six-variant memory and validation report](docs/releases/2026-11-15.md) records the earlier 2026-11-15 builds.
+The default C13 browser build uses **18,824 bytes static RAM** and **231,704 bytes application flash**. See the [browser measurements](docs/octoprint-file-browser.md#build-and-verification) for the comparison. The [six-variant memory and validation report](docs/releases/2026-11-15.md) records the earlier 2026-11-15 builds.
 
 The STM32F103RE has 64 KiB RAM. PlatformIO allows 495,616 bytes of application
 Flash after the bootloader reservation. The cleanup removes SD printing,

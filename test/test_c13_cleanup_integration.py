@@ -125,6 +125,9 @@ using serial_index_t=int;
         source.write_text(prefix+header+decoder+main)
         subprocess.run(['clang++','-std=c++17','-O1','-fsanitize=address,undefined','-I',str(ROOT),str(source),'-o',str(exe)],check=True)
         commands=['M105','M115','M108','M410','M876 S0','M9001 Q']
+        commands += ['M9000 B N1234ABCD 00000000 ' + 'E120' * 13,
+                     'M9000 B I00000002 00000000 304120422E67636F6465',
+                     'M9000 B J00000008 FEDCBA98']
         commands += [drawing.packet('D',123,bytes((0,1))+bytes((i+j)%256 for j in range(42))) for i in range(256)]
         for cmd in commands[6:]:self.assertNotIn('G',cmd)
         lines=[]

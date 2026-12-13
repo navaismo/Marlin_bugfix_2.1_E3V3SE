@@ -72,6 +72,16 @@ class ProtocolTests(unittest.TestCase):
         self.assertNotIn("runtime error:", result.stderr)
         return result.stdout
 
+    def test_browser_preview_requires_its_own_sid_and_print_card_bounds(self):
+        begin = packet("B", 2, b"\2")
+        wrong_sid = packet("B", 1, b"\2")
+        out = self.run_script(["V 2", wrong_sid, begin,
+                               packet("D", 2, b"\0\0\0\x07\xe0" + bytes((1, 0, 0, 239, 31)))])
+        self.assertIn("BUSY 00000001", out)
+        self.assertIn("ACK 00000002", out)
+        self.assertIn("BOUNDS 00000002", out)
+        self.assertNotIn("F ", out)
+
     def test_strip_bounds_truncation_and_palette_order(self):
         for strip in (bytes((2,239,24,2,1,2,3,4)),bytes((2,12,25,0,0,0)),
                       bytes((2,12,25,20))+bytes(40),bytes((2,12,25,2,0,1))):
@@ -215,7 +225,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertNotIn("F ", output)
 
     def test_fullscreen_begin_mode_and_idempotence(self):
-        for body in (b"\0", b"\2", b"\1\0"):
+        for body in (b"\0", b"\3", b"\1\0"):
             output = self.run_script([packet("B", body=body), "T 100"])
             self.assertIn("FORMAT", output)
             self.assertNotIn("ACK", output)

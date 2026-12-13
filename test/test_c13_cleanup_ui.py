@@ -29,7 +29,10 @@ def host_preprocessed(text,signature='void HMI_PauseOrStop('):
                                    input=prefix+function(text,signature),text=True)
 assert host_preprocessed(s)==host_preprocessed(base), 'Host pause/stop actions changed'
 
-assert re.sub(r'\s+','',host_preprocessed(s,'void HMI_ThumbPrint(')) == re.sub(r'\s+','',host_preprocessed(base,'void HMI_ThumbPrint(')), 'Legacy thumbnail controls changed'
+# The branch already resets the thumbnail Tune scroll index on entry (fixes #99 and #101).
+def thumb_controls(text):
+    return re.sub(r'\s+', '', host_preprocessed(text, 'void HMI_ThumbPrint(')).replace('thumb_index_tune=ThumbMROWS;', '')
+assert thumb_controls(s) == thumb_controls(base), 'Legacy thumbnail controls changed'
 
 prefix=r'''
 #include <cassert>
@@ -59,6 +62,16 @@ ENCODER_DiffState event=ENCODER_DIFF_NO;
 ENCODER_DiffState Encoder_ReceiveAnalyze(){auto e=event;event=ENCODER_DIFF_NO;return e;}
 enum {MainMenu,SelectFile,Prepare,Control,Level,Info,ThumbPrint,ThumbTune,ThumbPrint_window,M117Info,HostCanvas};
 int checkkey=MainMenu;
+namespace HostBrowser {
+ bool opened=false;
+ void open(){opened=true;}
+ void tick(int8_t input){if(input==2){opened=false;checkkey=MainMenu;}}
+ bool preview_drawing(uint32_t){return false;}
+ bool receive(const char*){return false;}
+ void connection_changed(){}
+ bool blocks_legacy_start(){return false;}
+ bool owns_screen(){return opened;}
+}
 struct Selection {int now=0;void reset(){now=0;}void set(int n){now=n;}bool inc(int max){if(now>=max-1)return false;++now;return true;}bool dec(){if(!now)return false;--now;return true;}};
 Selection select_page,select_prepare,select_control,select_cextr,select_print;
 int index_prepare,index_control,MROWS=5;
@@ -122,10 +135,10 @@ void HMI_ResetLanguage(){}void Save_Auto_PID_Value(){}
 
 '''
 code=prefix+'\n'+function(s,'inline ENCODER_DiffState get_encoder_state(')
-# Pick the no-media implementations; the first occurrence belongs to SD builds.
-for name in ('Draw_Print_File_Menu','HMI_SelectFile'):
-    pos=s.rindex('void '+name+'(')
-    code+='\n'+function(s[pos:],'void '+name+'(')
+# Replay the host-only browser entry points against the browser stand-in.
+for signature in ('void Draw_Print_File_Menu() {\n  HostBrowser::open();', 'void HMI_SelectFile() {\n  const ENCODER_DiffState state = get_encoder_state(false);'):
+    pos=s.index(signature)
+    code+='\n'+function(s[pos:], signature.split(' {')[0])
 for name in ('Goto_MainMenu','HMI_MainMenu'):
     code+='\n'+function(s,'void '+name+'(')
 host=(ROOT/'Marlin/src/e3v3se/OctoHost.cpp').read_text()
@@ -136,10 +149,10 @@ for name in ('Clear_Below_Area','Draw_Print_ProgressBar','Goto_ThumbPrint','HMI_
 io=(ROOT/'Marlin/src/e3v3se/LcdDrawIO.cpp').read_text()
 code+='\nstruct {bool paused=false,wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return true;}bool printingIsPaused(){return paused;}} marlin;'
 code+='\nstruct {bool queued=false;bool has_blocks_queued(){return queued;}} planner;'
-code+='\nnamespace LcdDrawIO {'+function(io,'bool allowed(').replace('const bool fullscreen', 'const bool fullscreen=false')+'}'
+code+='\nnamespace LcdDrawIO {'+function(io,'bool allowed(').replace('const uint8_t mode, const uint32_t sid', 'const uint8_t mode=0, const uint32_t sid=0')+'}'
 code+=r'''
 #define PROGRESS_SCALE 1
-struct {char key=0;uint32_t value=0;const char *string_arg=nullptr;
+struct {char key=0;uint32_t value=0;const char *string_arg=nullptr,*command_ptr="M9000";
  bool seen(char c){return c==key;}bool seenval(char c){return seen(c);}
  bool boolval(char c){return seen(c)&&value;}bool value_bool(){return value;}
  uint32_t value_ulong(){return value;}uint16_t value_ushort(){return value;}
@@ -157,8 +170,8 @@ int main(){
  };
  Goto_MainMenu();assert(checkkey==MainMenu&&icons==4&&HostPrint::total_minutes==0);
  clock_ms=100;event=ENCODER_DIFF_ENTER;HMI_MainMenu();
- assert(checkkey==SelectFile&&labels[labels.size()-2]=="Upload to Host"&&labels.back()=="and start from there");
- clock_ms+=30;event=ENCODER_DIFF_ENTER;HMI_SelectFile();assert(checkkey==MainMenu);
+ assert(checkkey==SelectFile&&HostBrowser::opened);
+ clock_ms+=30;event=ENCODER_DIFF_ENTER;HMI_SelectFile();assert(checkkey==MainMenu&&!HostBrowser::opened);
  checkkey=ThumbPrint;assert(marlin.printJobOngoing()&&LcdDrawIO::allowed());
  marlin.paused=true;assert(!LcdDrawIO::allowed());marlin.paused=false;
  marlin.wait_for_user=true;assert(!LcdDrawIO::allowed());marlin.wait_for_user=false;
@@ -248,4 +261,4 @@ with tempfile.TemporaryDirectory(prefix='c13-ui-') as folder:
     binary=Path(folder)/'ui'
     subprocess.run(['g++','-std=c++17','-I',str(ROOT),str(source),'-o',str(binary)],check=True)
     subprocess.run([str(binary)],check=True)
-print('PASS native MAIN, host-upload Print/Back, preserved Tune/icons/dialogs, two-color full-width layer counts, fixed yellow ETA, live white elapsed, disabled cube caption and Tune restoration, confirmed idle Stop, staggered fields and encoder preemption')
+print('PASS native MAIN and browser Print/Back, preserved Tune/icons/dialogs, two-color full-width layer counts, fixed yellow ETA, live white elapsed, disabled cube caption and Tune restoration, confirmed idle Stop, staggered fields and encoder preemption')
