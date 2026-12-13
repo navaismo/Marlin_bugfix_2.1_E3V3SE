@@ -6106,10 +6106,13 @@ namespace HostBrowser { namespace UI {
       DWIN_ICON_Show(HMI_flag.language, LANGUAGE_SelectFile, TITLE_X, TITLE_Y);
   }
   void connecting() {
-    const char *const lines[] = { "Please use", "OctoPrint to start", "your print or", "instal it's plugin" };
+    const char *const lines[] = {
+      "Please use OctoPrint", "to start the print or",
+      "install the plugin to", "start prints from here"
+    };
     for (uint8_t i = 0; i < COUNT(lines); ++i) {
-      const uint16_t x = (DWIN_WIDTH - 12 * strlen(lines[i])) / 2;
-      DWIN_Draw_String(false, false, font12x24, Color_White, Color_Bg_Black, x, 65 + 32 * i, (char *)lines[i]);
+      const uint16_t x = (DWIN_WIDTH - MENU_CHR_W * strlen(lines[i])) / 2;
+      DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, x, 84 + 24 * i, (char *)lines[i]);
     }
     constexpr uint16_t center = DWIN_WIDTH / 2;
     DWIN_Draw_Rectangle(0, Button_Select_Color, center - 43, 207, center + 43, 241);
