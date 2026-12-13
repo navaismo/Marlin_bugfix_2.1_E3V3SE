@@ -37,8 +37,9 @@ namespace HostBrowser::UI {
   bool visible() { return ::visible; }
   bool ready_to_start() { return true; }
   void back() { std::cout << "BACK\n"; }
-  void list() {}
-  void row(uint8_t row, uint8_t icon, const char *label, bool selected) {
+  void list() { std::cout << "DRAW_LIST\n"; }
+  void connecting() { std::cout << "CONNECTING_CANCEL\n"; }
+  void row(uint8_t row, RowIcon icon, const char *label, bool selected) {
     std::cout << "ROW " << unsigned(row) << " " << unsigned(icon) << " " << selected
               << " " << (label ? label : "BACK") << '\n';
   }
@@ -218,9 +219,29 @@ class FirmwareBrowserTests(unittest.TestCase):
         self.assertTrue(self.requests(out, "X"))
         self.assertIn("STATUS OctoPrint link changed", self.step("A"))
 
+    def test_connecting_uses_cancel_and_list_uses_back(self):
+        back_row = "ROW 0 3 1 BACK"
+        connecting = self.step("O")
+        self.assertNotIn(back_row, connecting)
+        self.assertIn("CONNECTING_CANCEL", connecting)
+        self.assertIn("BACK", self.step(2))
+        self.assertEqual(self.open(0), [])
+        self.assertIn(back_row, self.step(80))
+
+    def test_first_page_preserves_the_hint_and_cancel_until_ready(self):
+        self.assertEqual(len(self.open(1)), 1)
+        self.assertNotIn("DRAW_LIST", self.step(80))
+        out = self.step(2)
+        self.assertIn("BACK", out)
+        self.assertTrue(self.requests(out, "X"))
+        first, = self.open(1)
+        self.assertIn("DRAW_LIST", self.fill(first, 1))
+
     def test_missing_plugin_and_dropped_link(self):
         self.step("O")
-        self.assertIn("STATUS Browser plugin required", self.step(6010))
+        error = self.step(6010)
+        self.assertIn("STATUS Browser plugin required", error)
+        self.assertIn("ROW 0 3 1 BACK", error)
         self.assertIn("BACK", self.step(2))
         self.assertEqual(self.open(0), [])
         self.assertTrue(self.requests(self.step(3010), "K"))

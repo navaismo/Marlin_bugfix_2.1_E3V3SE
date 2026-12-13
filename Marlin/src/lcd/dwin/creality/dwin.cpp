@@ -6078,12 +6078,22 @@ namespace HostBrowser { namespace UI {
     if (HMI_flag.language < Language_Max)
       DWIN_ICON_Show(HMI_flag.language, LANGUAGE_SelectFile, TITLE_X, TITLE_Y);
   }
-  void row(const uint8_t line, const uint8_t icon, const char *label, const bool selected) {
+  void connecting() {
+    const char *const lines[] = { "Please use", "OctoPrint to start", "your print or", "instal it's plugin" };
+    for (uint8_t i = 0; i < COUNT(lines); ++i) {
+      const uint16_t x = (DWIN_WIDTH - 12 * strlen(lines[i])) / 2;
+      DWIN_Draw_String(false, false, font12x24, Color_White, Color_Bg_Black, x, 65 + 32 * i, (char *)lines[i]);
+    }
+    constexpr uint16_t center = DWIN_WIDTH / 2;
+    DWIN_Draw_Rectangle(0, Button_Select_Color, center - 43, 207, center + 43, 241);
+    DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, center - 24, 216, F("Cancel"));
+  }
+  void row(const uint8_t line, const RowIcon icon, const char *label, const bool selected) {
     // Limit erasure to the menu's native row. The status text has its own area.
     DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, MBASE(line) - 8, 239, MBASE(line) + 26);
-    if (icon == 3) Draw_Back_First(selected);
+    if (icon == BACK_ICON) Draw_Back_First(selected);
     else {
-      Draw_Menu_Line(line, icon == 1 ? ICON_File : icon == 2 ? ICON_Folder : 0, label);
+      Draw_Menu_Line(line, icon == FILE_ICON ? ICON_File : icon == FOLDER_ICON ? ICON_Folder : 0, label);
       if (selected) Draw_Menu_Cursor(line);
     }
   }

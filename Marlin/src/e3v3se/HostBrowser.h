@@ -15,11 +15,13 @@ namespace HostBrowser {
   bool blocks_legacy_start();
 
   namespace UI {
+    enum RowIcon : uint8_t { NO_ICON, FILE_ICON, FOLDER_ICON, BACK_ICON };
     bool visible();
     bool ready_to_start();
     void back();
     void list();
-    void row(uint8_t row, uint8_t icon, const char *label, bool selected);
+    void connecting();
+    void row(uint8_t row, RowIcon icon, const char *label, bool selected);
     void cursor(uint8_t from, uint8_t to);
     void preview();
     void thumbnail_placeholder();

@@ -76,7 +76,7 @@ namespace HostBrowser {
     pending = NONE;
     screen = ERROR;
     UI::list();
-    UI::row(0, 0, "Back", true);
+    UI::row(0, UI::BACK_ICON, nullptr, true);
     UI::status(message);
   }
 
@@ -103,7 +103,7 @@ namespace HostBrowser {
     start_id = 0;
     screen = CONNECTING;
     UI::list();
-    UI::row(0, 0, "Back", true);
+    UI::connecting();
     UI::status("Connecting...");
     // Probe even without M9000 A1, so a connected older host can time out cleanly.
     request(CAPS, 'Q');
@@ -144,16 +144,21 @@ namespace HostBrowser {
     request(PAGE, 'L', first, BATCH);
   }
 
+  static void show_list() {
+    screen = LIST;
+    dirty = 0x3F;
+    UI::list();
+    if (!count) UI::status("No G-code files");
+  }
+
   static void show_directory(const uint32_t total, const bool has_parent) {
     for (Page &p : cache) p.count = 0;
     selected = top = 0;
     count = total;
     parent = has_parent;
     moved = forward = false;
-    screen = LIST;
-    dirty = 0x3F;
-    UI::list();
-    UI::status(count ? "" : "No G-code files");
+    // Keep the connection hint visible until the initial root page is complete.
+    if (screen != CONNECTING || !count) show_list();
     if (count) fetch(0);
   }
 
@@ -207,8 +212,8 @@ namespace HostBrowser {
       CBI(dirty, row);
       const uint32_t item = top + row;
       const Entry *p = item && item <= count ? entry(item - 1) : nullptr;
-      if (!item) UI::row(row, parent ? 2 : 3, parent ? ".." : nullptr, !selected);
-      else UI::row(row, p ? (p->folder ? 2 : 1) : 0,
+      if (!item) UI::row(row, parent ? UI::FOLDER_ICON : UI::BACK_ICON, parent ? ".." : nullptr, !selected);
+      else UI::row(row, p ? (p->folder ? UI::FOLDER_ICON : UI::FILE_ICON) : UI::NO_ICON,
                    p ? p->name : item <= count ? "..." : "", selected == item);
       next_row = millis() + 8;
     }
@@ -392,7 +397,8 @@ namespace HostBrowser {
         if (pending == PAGE && !*p && received == _MIN(uint32_t(BATCH), count - first)) {
           cache[slot].count = received;
           pending = NONE;
-          repaint_page(first, received);
+          if (screen == CONNECTING) show_list();
+          else repaint_page(first, received);
         }
         break;
       case 'M':
