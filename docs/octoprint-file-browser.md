@@ -2,7 +2,7 @@
 
 On the C13 host-only build, **Print** opens OctoPrint's local uploads on the original TJC LCD. Press **Cancel** to return to MAIN while waiting for the first page. Rotate to move through the list and press to enter a folder or preview a file. Select **..** to go up or **Back** to return to MAIN.
 
-The preview shows the Creality astronaut when a thumbnail is unavailable and starts with **Cancel** selected. Turn left to select **Bed leveling** and press to toggle it for that file. Turn right to select the confirm button, then press to print. If enabled, the firmware completes its native homing and bed mesh routine before asking OctoPrint to start. A homing or probe failure prevents that request. The native progress screen opens after OctoPrint emits `PrintStarted`.
+The preview shows the TJC print graphic when a thumbnail is unavailable and starts with **Cancel** selected. Turn left to select **Bed leveling** and press to toggle it for that file. Turn right to select the confirm button, then press to print. If enabled, the firmware completes its native homing and bed mesh routine before asking OctoPrint to start. A homing or probe failure prevents that request. The native progress screen opens after OctoPrint emits `PrintStarted`.
 
 ## Installation
 
@@ -50,10 +50,10 @@ Run `python3 test/test_c13_host_browser.py` for the host-serial and encoder simu
 
 ## Physical validation
 
-The C13 owner confirmed browsing and print initiation on the earlier build. The updated waiting screen, astronaut fallback and optional bed leveling need a physical check.
+The C13 owner confirmed browsing and print initiation on the earlier build. The updated waiting screen, TJC print graphic fallback and optional bed leveling need a physical check.
 
 1. Cold-boot with the stock LCD. Check Print, Back, nested and empty folders, and more than 30 files. Scroll in both directions. Include files with the same basename in different folders and long names with spaces and non-ASCII characters.
-2. Select files with complete, absent and invalid thumbnails. Check that the astronaut appears when a thumbnail is unavailable. Verify estimate and filament against the host file, then cancel from the LCD. Confirm that browsing and previewing leave the printer idle.
+2. Select files with complete, absent and invalid thumbnails. Check that the native TJC print graphic appears when a thumbnail is unavailable. Verify estimate and filament against the host file, then cancel from the LCD. Confirm that browsing and previewing leave the printer idle.
 3. Start a known small job by confirming from the LCD. Repeat with **Bed leveling** enabled and verify that probing finishes before the job starts. Check that the progress screen appears after the host starts the correct file. Exercise Tune, pause, resume, cancel, and a separate M600 job. Verify heater targets and finished behavior during attended tests.
 4. Remove a selected file and repeat. Test browsing with the plugin disabled, unplug during listing and during a preview, then reconnect. Confirm that a fresh confirmation is required for a new job.
 5. Check sustained printing, USB serial resend counts and display pacing on the actual C13 and Alpine host. Try with the installed MeatPack setting if applicable.

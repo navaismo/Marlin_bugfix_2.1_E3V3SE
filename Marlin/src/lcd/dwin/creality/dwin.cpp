@@ -6141,9 +6141,8 @@ namespace HostBrowser { namespace UI {
     thumbnail_placeholder();
   }
   void thumbnail_placeholder() {
-    DWIN_Draw_Rectangle(1, Color_Bg_Black, 10, 25, 109, 122);
-    DWIN_Draw_Rectangle(0, Line_Color, 10, 25, 109, 122);
-    DWIN_ICON_Show(ICON, ICON_Defaut_Image, 12, 26);
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 10, 25, 123, 122);
+    DWIN_ICON_Not_Filter_Show(Background_ICON, BG_PRINTING_CIRCLE_MIN, 10, 27);
   }
   void details(const uint32_t seconds, const uint32_t filament_mm) {
     char value[16];
