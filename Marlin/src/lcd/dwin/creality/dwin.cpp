@@ -6105,6 +6105,12 @@ namespace HostBrowser { namespace UI {
     if (HMI_flag.language < Language_Max)
       DWIN_ICON_Show(HMI_flag.language, LANGUAGE_SelectFile, TITLE_X, TITLE_Y);
   }
+  static void draw_button(const uint8_t icon, const uint16_t x, const uint16_t y, const bool selected) {
+    const uint8_t language = HMI_flag.language < Language_Max ? HMI_flag.language : uint8_t(English);
+    DWIN_ICON_Not_Filter_Show(language, icon, x, y);
+    DWIN_Draw_Rectangle(0, selected ? Button_Select_Color : Color_Bg_Black,
+                        x - 2, y - 2, x + BUTTON_W + 2, y + BUTTON_H + 1);
+  }
   void connecting() {
     const char *const lines[] = {
       "Please use OctoPrint", "to start the print or",
@@ -6114,9 +6120,7 @@ namespace HostBrowser { namespace UI {
       const uint16_t x = (DWIN_WIDTH - MENU_CHR_W * strlen(lines[i])) / 2;
       DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, x, 84 + 24 * i, (char *)lines[i]);
     }
-    constexpr uint16_t center = DWIN_WIDTH / 2;
-    DWIN_Draw_Rectangle(0, Button_Select_Color, center - 43, 207, center + 43, 241);
-    DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, center - 24, 216, F("Cancel"));
+    draw_button(LANGUAGE_Cancel, (DWIN_WIDTH - BUTTON_W) / 2, 209, true);
   }
   void row(const uint8_t line, const RowIcon icon, const char *label, const bool selected) {
     // Limit erasure to the menu's native row. The status text has its own area.
@@ -6169,17 +6173,8 @@ namespace HostBrowser { namespace UI {
       DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 30, 184, F("Bed leveling"));
       DWIN_ICON_Show(ICON, level_before_print ? ICON_LEVEL_CALIBRATION_ON : ICON_LEVEL_CALIBRATION_OFF, 173, 182);
     }
-    if (HMI_flag.language < Language_Max) {
-      DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Cancel, 24, y);
-      if (ready) DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, 132, y);
-    }
-    else {
-      DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 41, y + 7, F("Cancel"));
-      if (ready) DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 150, y + 7, F("Print"));
-    }
-    DWIN_Draw_Rectangle(0, choice == PreviewChoice::CANCEL ? Button_Select_Color : Color_Bg_Black, 22, y - 2, 108, y + 33);
-    if (ready)
-      DWIN_Draw_Rectangle(0, choice == PreviewChoice::PRINT ? Button_Select_Color : Color_Bg_Black, 130, y - 2, 216, y + 33);
+    draw_button(LANGUAGE_Cancel, 24, y, choice == PreviewChoice::CANCEL);
+    if (ready) draw_button(LANGUAGE_Confirm, 132, y, choice == PreviewChoice::PRINT);
   }
   void status(const char *text) {
     DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, 244, 239, 265);
