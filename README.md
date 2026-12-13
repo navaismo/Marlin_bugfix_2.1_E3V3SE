@@ -459,7 +459,7 @@ Each toggle overrides the matching feature and its documented dependencies for t
 
 ## Memory budget
 
-The default C13 browser build uses **18,824 bytes static RAM** and **231,704 bytes application flash**. See the [browser measurements](docs/octoprint-file-browser.md#build-and-verification) for the comparison. The [six-variant memory and validation report](docs/releases/2026-11-15.md) records the earlier 2026-11-15 builds.
+The default C13 browser build uses **18,824 bytes static RAM** and **232,384 bytes application flash**. See the [browser measurements](docs/octoprint-file-browser.md#build-and-verification) for the comparison. The [six-variant memory and validation report](docs/releases/2026-11-15.md) records the earlier 2026-11-15 builds.
 
 The STM32F103RE has 64 KiB RAM. PlatformIO allows 495,616 bytes of application
 Flash after the bootloader reservation. The cleanup removes SD printing,

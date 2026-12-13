@@ -18,7 +18,7 @@ namespace HostBrowser {
   constexpr uint8_t BATCH = OCTOPRINT_BROWSER_BATCH_SIZE, CACHE = 15, ROWS = 6;
   static_assert(BATCH >= 1 && BATCH <= 5, "OctoPrint browser batch size must be 1..5");
 
-  enum Screen : uint8_t { CLOSED, CONNECTING, LIST, PREVIEW, STARTING, ERROR };
+  enum Screen : uint8_t { CLOSED, CONNECTING, LIST, PREVIEW, LEVELING, STARTING, ERROR };
   enum Request : uint8_t { NONE, CAPS, DIRECTORY, PAGE, METADATA, THUMBNAIL, START, PING };
   struct Entry {
     char name[23];
@@ -38,7 +38,9 @@ namespace HostBrowser {
   static uint32_t seconds, filament;
   static millis_t deadline, next_ping, next_name, next_row;
   static uint8_t slot, received, dirty, name_length, name_offset;
-  static bool parent, forward, moved, confirm, metadata, thumb_done;
+  static bool parent, forward, moved, metadata, thumb_done, level_before_print;
+  using UI::PreviewChoice;
+  static PreviewChoice choice;
   static char name[255];
 
   static void send(const char kind, const uint32_t id, const uint32_t a=0, const uint32_t b=0) {
@@ -192,12 +194,13 @@ namespace HostBrowser {
           UI::status("Opening folder...");
         }
         else {
-          confirm = metadata = thumb_done = false;
+          metadata = thumb_done = level_before_print = false;
+          choice = PreviewChoice::CANCEL;
           name_length = name_offset = 0;
           name[0] = '\0';
           screen = PREVIEW;
           UI::preview();
-          UI::buttons(false, false);
+          UI::preview_controls(choice, false, level_before_print);
           UI::status("Reading file...");
           request(METADATA, 'P', selected);
           preview_id = waiting;
@@ -256,24 +259,44 @@ namespace HostBrowser {
       if (name_length > 78) filename_page();
     }
     if ((input == -1 || input == 1) && thumb_done) {
-      confirm = input > 0;
-      UI::buttons(confirm, true);
+      const PreviewChoice next = input > 0
+        ? (choice == PreviewChoice::LEVEL_BED ? PreviewChoice::CANCEL : PreviewChoice::PRINT)
+        : (choice == PreviewChoice::PRINT || !UI::supports_leveling() ? PreviewChoice::CANCEL : PreviewChoice::LEVEL_BED);
+      if (next != choice) {
+        choice = next;
+        UI::preview_controls(choice, true, level_before_print);
+      }
     }
     if (input != 2) return;
-    if (!confirm) {
+    if (choice == PreviewChoice::CANCEL) {
       dismiss(false);
       screen = LIST;
       dirty = 0x3F;
       UI::list();
       UI::status("");
     }
+    else if (choice == PreviewChoice::LEVEL_BED) {
+      level_before_print = !level_before_print;
+      UI::preview_controls(choice, true, level_before_print);
+    }
     else if (metadata && thumb_done && UI::ready_to_start()) {
+      if (level_before_print) {
+        // The native probe routine calls idle(). Keep it from re-entering the preview.
+        pending = NONE;
+        screen = LEVELING;
+        const bool leveled = UI::level_bed();
+        if (!owns_screen() || screen != LEVELING) return;
+        if (!leveled || !UI::ready_to_start()) {
+          fail("Bed leveling failed");
+          return;
+        }
+      }
       screen = STARTING;
       UI::status("Starting on OctoPrint...");
       request(START, 'S', preview_id);
       start_id = waiting;
     }
-    else if (confirm)
+    else
       UI::status("Printer busy");
   }
 
@@ -292,8 +315,8 @@ namespace HostBrowser {
         pending = NONE;
         thumb_done = true;
         UI::thumbnail_placeholder();
-        UI::buttons(false, true);
-        UI::status("Thumbnail unavailable");
+        UI::preview_controls(choice, true, level_before_print);
+        UI::status("");
       }
       else
         fail(pending == CAPS ? (HOST_LINK_UP() ? "Browser plugin required" : "Connect OctoPrint")
@@ -428,8 +451,8 @@ namespace HostBrowser {
           pending = NONE;
           thumb_done = true;
           if (a != 1) UI::thumbnail_placeholder();
-          UI::buttons(false, true);
-          UI::status(a == 1 ? "" : "Thumbnail unavailable");
+          UI::preview_controls(choice, true, level_before_print);
+          UI::status("");
         }
         break;
       case 'K':

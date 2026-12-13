@@ -28,6 +28,7 @@ ADAPTER = r"""
 using millis_t = uint32_t;
 static millis_t clock_ms;
 static bool visible = true;
+static bool leveling_ok = true;
 static millis_t millis() { return clock_ms; }
 namespace LcdDraw {
   bool active() { return false; }
@@ -36,6 +37,8 @@ namespace LcdDraw {
 namespace HostBrowser::UI {
   bool visible() { return ::visible; }
   bool ready_to_start() { return true; }
+  bool supports_leveling() { return true; }
+  bool level_bed() { std::cout << "BED_LEVEL\n"; return leveling_ok; }
   void back() { std::cout << "BACK\n"; }
   void list() { std::cout << "DRAW_LIST\n"; }
   void connecting() { std::cout << "CONNECTING_CANCEL\n"; }
@@ -45,10 +48,12 @@ namespace HostBrowser::UI {
   }
   void cursor(uint8_t from, uint8_t to) { std::cout << "CURSOR " << unsigned(to) << '\n'; }
   void preview() { std::cout << "PREVIEW\n"; }
-  void thumbnail_placeholder() {}
+  void thumbnail_placeholder() { std::cout << "PLACEHOLDER\n"; }
   void details(uint32_t seconds, uint32_t mm) { std::cout << "DETAILS " << seconds << " " << mm << '\n'; }
   void filename(uint8_t, char *) {}
-  void buttons(bool selected, bool enabled) { std::cout << "BUTTONS " << selected << enabled << '\n'; }
+  void preview_controls(PreviewChoice choice, bool ready, bool level_before_print) {
+    std::cout << "BUTTONS " << unsigned(choice) << ready << level_before_print << '\n';
+  }
   void status(const char *text) { std::cout << "STATUS " << text << '\n'; }
   void started() { std::cout << "STARTED\n"; }
 }
@@ -61,6 +66,7 @@ int main() {
     if (line == "O") HostBrowser::open();
     else if (line == "X") { visible = false; HostBrowser::leave_if_hidden(); }
     else if (line == "A") HostBrowser::connection_changed();
+    else if (line == "F") leveling_ok = false;
     else if (line[0] == 'B') HostBrowser::receive(line.c_str());
     else if (line[0] == '?') {
       std::cout << HostBrowser::preview_drawing(std::stoul(line.substr(1))) << '\n';
@@ -202,7 +208,9 @@ class FirmwareBrowserTests(unittest.TestCase):
     def test_explicit_confirm_then_matching_job_started(self):
         preview, thumbnail = self.preview()
         self.assertEqual(self.step("?%d" % thumbnail, "?%d" % (thumbnail + 1)), ["1", "0"])
-        self.assertIn("BUTTONS 01", self.step("B T%08X 00000002" % thumbnail))
+        out = self.step("B T%08X 00000002" % thumbnail)
+        self.assertIn("BUTTONS 110", out)
+        self.assertIn("PLACEHOLDER", out)
         self.assertFalse(self.requests(self.step(1), "S"))
         (_, request, _, token), = self.requests(self.step(2), "S")
         self.assertEqual(token, preview)
@@ -210,6 +218,29 @@ class FirmwareBrowserTests(unittest.TestCase):
         self.assertNotIn("STARTED", self.step("B J%08X 00ABCDEE" % request, "B J%08X 00ABCDEF" % preview))
         self.assertIn("STARTED", self.step("B J%08X 00ABCDEF" % request))
         self.assertNotIn("STARTED", self.step("B J%08X 00ABCDEF" % request))
+
+    def test_selected_leveling_runs_on_print_confirmation_only(self):
+        preview, thumbnail = self.preview()
+        self.step("B T%08X 00000001" % thumbnail)
+        toggle = self.step(-1, 2)
+        self.assertIn("BUTTONS 011", toggle)
+        self.assertNotIn("BED_LEVEL", toggle)
+        out = self.step(1, 1, 2)
+        self.assertEqual(self.requests(out, "S")[0][-1], preview)
+        self.assertLess(out.index("BED_LEVEL"), next(i for i, line in enumerate(out) if line.startswith("M9000 browser S ")))
+
+    def test_failed_leveling_suppresses_print_and_requires_new_confirmation(self):
+        _, thumbnail = self.preview()
+        out = self.step("B T%08X 00000001" % thumbnail, -1, 2, 1, 1, "F", 2)
+        self.assertIn("BED_LEVEL", out)
+        self.assertIn("STATUS Bed leveling failed", out)
+        self.assertFalse(self.requests(out, "S"))
+
+    def test_cancel_does_not_run_selected_leveling(self):
+        _, thumbnail = self.preview()
+        out = self.step("B T%08X 00000001" % thumbnail, -1, 2, 1, 2)
+        self.assertNotIn("BED_LEVEL", out)
+        self.assertFalse(self.requests(out, "S"))
 
     def test_cancel_disconnect_and_heartbeat_timeout(self):
         _, thumbnail = self.preview()

@@ -6067,6 +6067,33 @@ namespace HostBrowser { namespace UI {
     return marlin.isRunning() && !marlin.printJobOngoing() && !marlin.wait_for_user
         && !planner.has_blocks_queued();
   }
+  bool supports_leveling() {
+    return ALL(USER_LEVEL_CHECK, AUTO_BED_LEVELING_BILINEAR) && DISABLED(PROBE_MANUALLY);
+  }
+  bool level_bed() {
+    #if ALL(USER_LEVEL_CHECK, AUTO_BED_LEVELING_BILINEAR) && DISABLED(PROBE_MANUALLY)
+      Popup_Window_Home();
+      RUN_AND_WAIT_GCODE_CMD(G28_STR, true);
+      if (!visible()) return false;
+      if (!marlin.isRunning() || !motion.all_axes_trusted()) {
+        DWIN_CalibrationFailed(true);
+        return false;
+      }
+
+      HMI_flag.G29_finish_flag = false;
+      HMI_flag.G29_level_not_normal = true;
+      Popup_Window_Leveling();
+      RUN_AND_WAIT_GCODE_CMD("G29", true);
+      if (!visible()) return false;
+      const bool complete = marlin.isRunning() && motion.all_axes_trusted() && planner.leveling_active
+                         && !HMI_flag.G29_level_not_normal && TERN1(SHOW_GRID_VALUES, HMI_flag.G29_finish_flag);
+      HMI_flag.G29_finish_flag = false;
+      if (!complete) DWIN_CalibrationFailed();
+      return complete;
+    #else
+      return false;
+    #endif
+  }
   void back() { Goto_MainMenu(); }
   static void clear_menu() {
     Clear_Title_Bar();
@@ -6109,7 +6136,7 @@ namespace HostBrowser { namespace UI {
   void thumbnail_placeholder() {
     DWIN_Draw_Rectangle(1, Color_Bg_Black, 10, 25, 109, 122);
     DWIN_Draw_Rectangle(0, Line_Color, 10, 25, 109, 122);
-    DWIN_Draw_String(false, false, font6x12, Color_White, Color_Bg_Black, 27, 67, F("Preview"));
+    DWIN_ICON_Show(ICON, ICON_Defaut_Image, 12, 26);
   }
   void details(const uint32_t seconds, const uint32_t filament_mm) {
     char value[16];
@@ -6127,23 +6154,29 @@ namespace HostBrowser { namespace UI {
     DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 124, 95, value);
   }
   void filename(const uint8_t line, char *text) {
-    const uint16_t y = 135 + 18 * line;
+    const uint16_t y = 126 + 18 * line;
     DWIN_Draw_Rectangle(1, Color_Bg_Black, 8, y, 231, y + 16);
     DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 12, y, text);
   }
-  void buttons(const bool print, const bool enabled) {
+  void preview_controls(const PreviewChoice choice, const bool ready, const bool level_before_print) {
     constexpr uint8_t y = 209;
+    if (ready && supports_leveling()) {
+      DWIN_Draw_Rectangle(0, choice == PreviewChoice::LEVEL_BED ? Button_Select_Color : Color_Bg_Black,
+                          22, 179, 216, 205);
+      DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 30, 184, F("Bed leveling"));
+      DWIN_ICON_Show(ICON, level_before_print ? ICON_LEVEL_CALIBRATION_ON : ICON_LEVEL_CALIBRATION_OFF, 173, 182);
+    }
     if (HMI_flag.language < Language_Max) {
       DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Cancel, 24, y);
-      if (enabled) DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, 132, y);
+      if (ready) DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, 132, y);
     }
     else {
       DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 41, y + 7, F("Cancel"));
-      if (enabled) DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 150, y + 7, F("Print"));
+      if (ready) DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 150, y + 7, F("Print"));
     }
-    DWIN_Draw_Rectangle(0, print ? Color_Bg_Black : Button_Select_Color, 22, y - 2, 108, y + 33);
-    if (enabled)
-      DWIN_Draw_Rectangle(0, print ? Button_Select_Color : Color_Bg_Black, 130, y - 2, 216, y + 33);
+    DWIN_Draw_Rectangle(0, choice == PreviewChoice::CANCEL ? Button_Select_Color : Color_Bg_Black, 22, y - 2, 108, y + 33);
+    if (ready)
+      DWIN_Draw_Rectangle(0, choice == PreviewChoice::PRINT ? Button_Select_Color : Color_Bg_Black, 130, y - 2, 216, y + 33);
   }
   void status(const char *text) {
     DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, 244, 239, 265);

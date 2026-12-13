@@ -1,6 +1,8 @@
 # Native OctoPrint file browser
 
-On the C13 host-only build, **Print** opens OctoPrint's local uploads on the original TJC LCD. Rotate to move through the list and press to enter a folder or preview a file. Select **..** to go up or **Back** to return to MAIN. The preview starts on **Cancel**. Rotate clockwise to select the confirm button, then press to ask OctoPrint to start that file from the beginning. The native progress screen opens after OctoPrint emits `PrintStarted`.
+On the C13 host-only build, **Print** opens OctoPrint's local uploads on the original TJC LCD. Press **Cancel** to return to MAIN while waiting for the first page. Rotate to move through the list and press to enter a folder or preview a file. Select **..** to go up or **Back** to return to MAIN.
+
+The preview shows the Creality astronaut when a thumbnail is unavailable and starts with **Cancel** selected. Turn left to select **Bed leveling** and press to toggle it for that file. Turn right to select the confirm button, then press to print. If enabled, the firmware completes its native homing and bed mesh routine before asking OctoPrint to start. A homing or probe failure prevents that request. The native progress screen opens after OctoPrint emits `PrintStarted`.
 
 ## Installation
 
@@ -41,16 +43,18 @@ PlatformIO `STM32F103RET6_creality` uses an application flash limit of 495,616 b
 | Build | Application flash | Static RAM |
 | --- | ---: | ---: |
 | `c13_pure_octoprint` at `cf277dc424` | 225,888 B | 18,104 B |
-| With browser, default batch | 231,704 B | 18,824 B |
-| Increase | 5,816 B | 720 B |
+| With browser, default batch | 232,384 B | 18,824 B |
+| Increase | 6,496 B | 720 B |
 
 Run `python3 test/test_c13_host_browser.py` for the host-serial and encoder simulation, `python3 test/test_c13_cleanup_protocol.py` for the existing M9001 native harness, and `python3 buildroot/share/e3v3se/check_profile.py config` and `build` for the committed profile and memory guard. The plugin suite uses OctoPrint's local storage implementation with simulated printer commands, events and drawing replies.
 
-## Physical validation pending
+## Physical validation
+
+The C13 owner confirmed browsing and print initiation on the earlier build. The updated waiting screen, astronaut fallback and optional bed leveling need a physical check.
 
 1. Cold-boot with the stock LCD. Check Print, Back, nested and empty folders, and more than 30 files. Scroll in both directions. Include files with the same basename in different folders and long names with spaces and non-ASCII characters.
-2. Select files with complete, absent and invalid thumbnails. Verify estimate and filament against the host file, then cancel from the LCD. Confirm that browsing and previewing leave the printer idle.
-3. Start a known small job by confirming from the LCD. Check that the progress screen appears after the host starts the correct file. Exercise Tune, pause, resume, cancel, and a separate M600 job. Verify heater targets and finished behavior during attended tests.
+2. Select files with complete, absent and invalid thumbnails. Check that the astronaut appears when a thumbnail is unavailable. Verify estimate and filament against the host file, then cancel from the LCD. Confirm that browsing and previewing leave the printer idle.
+3. Start a known small job by confirming from the LCD. Repeat with **Bed leveling** enabled and verify that probing finishes before the job starts. Check that the progress screen appears after the host starts the correct file. Exercise Tune, pause, resume, cancel, and a separate M600 job. Verify heater targets and finished behavior during attended tests.
 4. Remove a selected file and repeat. Test browsing with the plugin disabled, unplug during listing and during a preview, then reconnect. Confirm that a fresh confirmation is required for a new job.
 5. Check sustained printing, USB serial resend counts and display pacing on the actual C13 and Alpine host. Try with the installed MeatPack setting if applicable.
 

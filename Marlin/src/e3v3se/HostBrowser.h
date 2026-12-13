@@ -16,8 +16,11 @@ namespace HostBrowser {
 
   namespace UI {
     enum RowIcon : uint8_t { NO_ICON, FILE_ICON, FOLDER_ICON, BACK_ICON };
+    enum class PreviewChoice : uint8_t { LEVEL_BED, CANCEL, PRINT };
     bool visible();
     bool ready_to_start();
+    bool supports_leveling();
+    bool level_bed();
     void back();
     void list();
     void connecting();
@@ -27,7 +30,7 @@ namespace HostBrowser {
     void thumbnail_placeholder();
     void details(uint32_t seconds, uint32_t filament_mm);
     void filename(uint8_t row, char *text);
-    void buttons(bool print, bool enabled);
+    void preview_controls(PreviewChoice choice, bool ready, bool level_before_print);
     void status(const char *text);
     void started();
   }
