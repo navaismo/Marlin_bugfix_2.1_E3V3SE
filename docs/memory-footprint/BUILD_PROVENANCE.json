@@ -3,37 +3,37 @@
     "pure": {
       "before_head": "5fe032c34698317bdad311eebbc01fd6280d8199",
       "updated_policy_head": "4497d1056315317f6f32569303e503f84303e591",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure"
     },
     "eva": {
       "before_head": "a2e3cb3cefa522228ac8e4fa7cbdc8eede0ac49b",
       "updated_policy_head": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva"
     },
     "sd": {
       "before_head": "a708589dbab2ab62c10ac03553cffc290d8f8762",
       "updated_policy_head": "b7b328d32caac3bb988e8e623568f015b14eee5c",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd"
     },
     "legacy": {
       "before_head": "429ffe7a895d09415eeda7fa53e4e916dff5214b",
       "updated_policy_head": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/legacy"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/legacy"
     },
     "c14_sd": {
       "before_head": "89ff2ab22ea3626883c0d89679d1150af91ed2ea",
       "updated_policy_head": "e94d631604cc5a739e090c8c59d4da8bfaadc17b",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_sd"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_sd"
     },
     "c14_host": {
       "before_head": "2b8c6a1cd6566aafec011e98d51d97f699acaeb8",
       "updated_policy_head": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_host"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_host"
     },
     "c14_pure": {
       "before_head": "f234756188771d02ed9de4d555e587ac74b2c639",
       "updated_policy_head": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4",
-      "worktree": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_pure"
+      "worktree": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_pure"
     }
   },
   "builds": {
@@ -258,17 +258,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -409,7 +409,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -573,17 +573,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -720,7 +720,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -947,17 +947,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -1098,7 +1098,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -1262,17 +1262,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -1409,7 +1409,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -1612,17 +1612,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -1761,7 +1761,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -1900,17 +1900,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -2045,7 +2045,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -2255,17 +2255,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -2405,7 +2405,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -2633,17 +2633,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -2752,7 +2752,7 @@
       "provenance": {
         "source_commit": "4497d1056315317f6f32569303e503f84303e591",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -2761,7 +2761,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/requested-inputs.json"
@@ -2779,7 +2779,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -3006,17 +3006,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -3125,7 +3125,7 @@
       "provenance": {
         "source_commit": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -3134,7 +3134,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/requested-inputs.json"
@@ -3152,7 +3152,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -3398,17 +3398,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -3550,7 +3550,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -3754,17 +3754,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -3871,7 +3871,7 @@
       "provenance": {
         "source_commit": "b7b328d32caac3bb988e8e623568f015b14eee5c",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -3880,7 +3880,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/requested-inputs.json"
@@ -3898,7 +3898,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -4048,17 +4048,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -4194,7 +4194,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -4335,17 +4335,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -4471,7 +4471,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       },
@@ -4621,17 +4621,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -4758,7 +4758,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       },
@@ -4924,17 +4924,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -5062,7 +5062,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       },
@@ -5278,17 +5278,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -5428,7 +5428,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -5635,17 +5635,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -5784,7 +5784,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -6015,17 +6015,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -6166,7 +6166,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -6393,17 +6393,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -6512,7 +6512,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -6521,7 +6521,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-aura_diagnostics/requested-inputs.json"
@@ -6532,8 +6532,8 @@
           "firmware.map": "5cc0c9281a644943ba8df5f107799c0b96ba0a28312028e089f10e67f861ab5d"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-aura_diagnostics",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-aura_diagnostics",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -6543,7 +6543,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -6771,17 +6771,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -6890,7 +6890,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -6899,7 +6899,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/requested-inputs.json"
@@ -6910,8 +6910,8 @@
           "firmware.map": "3d13ef4e81513ef4649d32b5cb087332d77725efcd0d3c17f461659596701196"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-leveling_debug",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-leveling_debug",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -6921,7 +6921,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -7149,17 +7149,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -7268,7 +7268,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -7277,7 +7277,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-resonance_test/requested-inputs.json"
@@ -7288,8 +7288,8 @@
           "firmware.map": "8f746200d660bcd92be83bc885942fb1a03b42b15ed97ecc8600a52a48e7e673"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-resonance_test",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-resonance_test",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -7299,7 +7299,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -7545,17 +7545,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -7665,7 +7665,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -7674,7 +7674,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-pinput_resonance_events/requested-inputs.json"
@@ -7685,8 +7685,8 @@
           "firmware.map": "4b3cf294b19b68b4c0a52e245bc6b29b26f64c484cbb74f30f87722f6cdce6cc"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-pinput_resonance_events",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-pinput_resonance_events",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -7696,7 +7696,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -7923,17 +7923,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -8042,7 +8042,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -8051,7 +8051,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-bed_level_visualizer/requested-inputs.json"
@@ -8062,8 +8062,8 @@
           "firmware.map": "dd6da32e9392670bc3943273325fcfc1fbac2df01017772ef67d49a18445465b"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-bed_level_visualizer",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-bed_level_visualizer",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -8073,7 +8073,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -8300,17 +8300,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -8419,7 +8419,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -8428,7 +8428,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_custom_extrude/requested-inputs.json"
@@ -8439,8 +8439,8 @@
           "firmware.map": "d34b072e105a5ec3eaebfc855c846566b9b219b03329d14b9fd83dd680aed016"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-dwin_custom_extrude",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-dwin_custom_extrude",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -8450,7 +8450,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -8677,17 +8677,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -8796,7 +8796,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -8805,7 +8805,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_dimm_menu/requested-inputs.json"
@@ -8816,8 +8816,8 @@
           "firmware.map": "f9e43b9abc27283be2ed91ba4c236dfa64afb45a215a58b5b7dd0ef3fbc29a7e"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-dwin_dimm_menu",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-dwin_dimm_menu",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -8827,7 +8827,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -9054,17 +9054,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -9173,7 +9173,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -9182,7 +9182,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_zhome_menu/requested-inputs.json"
@@ -9193,8 +9193,8 @@
           "firmware.map": "a4ead3e30e814c141d897c86df8f498c737f614b2892f3c094743b83016486c0"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-dwin_zhome_menu",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-dwin_zhome_menu",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -9204,7 +9204,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -9431,17 +9431,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -9550,7 +9550,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -9559,7 +9559,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-extra_preheat_labels/requested-inputs.json"
@@ -9570,8 +9570,8 @@
           "firmware.map": "afadd867a68025d6d98148230b1de84a0ca5a25a033972fbae52dfefee74dbfd"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-extra_preheat_labels",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-extra_preheat_labels",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -9581,7 +9581,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -9808,17 +9808,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -9927,7 +9927,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -9936,7 +9936,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-meatpack/requested-inputs.json"
@@ -9947,8 +9947,8 @@
           "firmware.map": "ef5b4acd109196091b73d9b051ac146e27371d5ca863a3f99aeefa422d6f55ae"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-meatpack",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-meatpack",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -9958,7 +9958,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -10185,17 +10185,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -10304,7 +10304,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -10313,7 +10313,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-preheat_alert/requested-inputs.json"
@@ -10324,8 +10324,8 @@
           "firmware.map": "788c1bdcf7f62465e5fc5710a1ade498b45e7a93a9dd84a73600522fc0d2b54d"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-preheat_alert",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-preheat_alert",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -10335,7 +10335,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -10562,17 +10562,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -10681,7 +10681,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -10690,7 +10690,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-skew_correction/requested-inputs.json"
@@ -10701,8 +10701,8 @@
           "firmware.map": "9b6fd0f376e35913642a4964a879915f598e5b93711d15472ec036fd7afdc699"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-skew_correction",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-skew_correction",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -10712,7 +10712,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -10945,17 +10945,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -11064,7 +11064,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -11073,7 +11073,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_skew_menu-with-correction/requested-inputs.json"
@@ -11084,8 +11084,8 @@
           "firmware.map": "d6867c94664cda0d869b4c2896ab1b8e35db25c18e8969d6f051dd90f6740e03"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-dwin_skew_menu-with-correction",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-dwin_skew_menu-with-correction",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -11095,7 +11095,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -11322,17 +11322,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -11441,7 +11441,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -11450,7 +11450,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-d_routine_auto_offset/requested-inputs.json"
@@ -11461,8 +11461,8 @@
           "firmware.map": "93130f2062b955c362ae2249aead32b8db7e726a7a78e418d2af41ce31e5fb6b"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-d_routine_auto_offset",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-d_routine_auto_offset",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -11472,7 +11472,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -11699,17 +11699,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -11818,7 +11818,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -11827,7 +11827,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-x_routine_auto_offset/requested-inputs.json"
@@ -11838,8 +11838,8 @@
           "firmware.map": "47228d7dfb5258910fa7417442d781e8d4a48fcb9685aafc517d91e3a65365a6"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-x_routine_auto_offset",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-x_routine_auto_offset",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -11849,7 +11849,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -12076,17 +12076,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -12195,7 +12195,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -12204,7 +12204,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-e3v3se_ignore_bed_mintemp/requested-inputs.json"
@@ -12215,8 +12215,8 @@
           "firmware.map": "5ce8bc47c441b7f978a58eacc62a6d7c0fcdfc198b63f4e12a094fedc8851f83"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-e3v3se_ignore_bed_mintemp",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-cost-e3v3se_ignore_bed_mintemp",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -12226,7 +12226,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -12391,17 +12391,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -12506,7 +12506,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -12515,7 +12515,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-driver_debug/requested-inputs.json"
@@ -12526,8 +12526,8 @@
           "firmware.map": "2ae210e929afe50748d7298c02585ad3c529b1f27956b92dd3ec6f03c3189911"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-driver_debug",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-cost-driver_debug",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -12537,7 +12537,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -12701,17 +12701,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -12816,7 +12816,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -12825,7 +12825,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-ft-off/requested-inputs.json"
@@ -12836,8 +12836,8 @@
           "firmware.map": "895b081fe3da051a6f6c7b75f9718e5c67bf468de06ba69e2c171c0ee63cbe8d"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-ft-off",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-ft-off",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -12847,7 +12847,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -13011,17 +13011,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -13126,7 +13126,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -13135,7 +13135,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-legacy-shaping/requested-inputs.json"
@@ -13146,8 +13146,8 @@
           "firmware.map": "6003f417f2bba5661c66459b382387b041326db458cf952a49259c8eb21cc378"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-legacy-shaping",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure_extra/.experimental/build/pure-legacy-shaping",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -13157,7 +13157,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -13325,17 +13325,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -13440,7 +13440,7 @@
       "provenance": {
         "source_commit": "5fe032c34698317bdad311eebbc01fd6280d8199",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -13449,7 +13449,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/requested-inputs.json"
@@ -13460,8 +13460,8 @@
           "firmware.map": "6899b6a7ac6c2e6191f101c428bc0fc30b59f69059ca1c4acf622f2df19ff0ed"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-workflow-defaults-off",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/pure/.experimental/build/pure-workflow-defaults-off",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -13471,7 +13471,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -13674,17 +13674,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -13791,7 +13791,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -13800,7 +13800,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_render_thumbnail/requested-inputs.json"
@@ -13811,8 +13811,8 @@
           "firmware.map": "4ea8b56da294b6abe0d6da9b592c0b2cd13d515bb59889bae5455e603b03e806"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_render_thumbnail",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_render_thumbnail",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -13822,7 +13822,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -14025,17 +14025,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -14142,7 +14142,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -14151,7 +14151,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-one_click_print/requested-inputs.json"
@@ -14162,8 +14162,8 @@
           "firmware.map": "2fb41b47e35e0367ffafbb40ae57474c15eb43880e374190a63449aededd7032"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-one_click_print",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-one_click_print",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -14173,7 +14173,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -14382,17 +14382,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -14499,7 +14499,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -14508,7 +14508,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-power_loss_recovery/requested-inputs.json"
@@ -14519,8 +14519,8 @@
           "firmware.map": "417edf65858999bcec6725ec8890fece1227b0991ec522df5de6c0f937acc96f"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-power_loss_recovery",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-power_loss_recovery",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -14530,7 +14530,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -14733,17 +14733,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -14850,7 +14850,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -14859,7 +14859,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_custom_extrude/requested-inputs.json"
@@ -14870,8 +14870,8 @@
           "firmware.map": "d4046680e8f4746cb31cc460069598cdf721e075873a9e3319e399368d706d66"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_custom_extrude",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_custom_extrude",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -14881,7 +14881,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -15084,17 +15084,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -15201,7 +15201,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -15210,7 +15210,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_dimm_menu/requested-inputs.json"
@@ -15221,8 +15221,8 @@
           "firmware.map": "233f9ff5735c569028709c25e387f82bed5cfc6ebde60e6bd80a62fc7aef835e"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_dimm_menu",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_dimm_menu",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -15232,7 +15232,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -15435,17 +15435,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -15552,7 +15552,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -15561,7 +15561,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_zhome_menu/requested-inputs.json"
@@ -15572,8 +15572,8 @@
           "firmware.map": "285f07e6632a47df689c395c9c83f94afa823330cada08c87d3849f52dd451a4"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_zhome_menu",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-dwin_zhome_menu",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -15583,7 +15583,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -15786,17 +15786,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -15903,7 +15903,7 @@
       "provenance": {
         "source_commit": "a708589dbab2ab62c10ac03553cffc290d8f8762",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -15912,7 +15912,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-extra_preheat_labels/requested-inputs.json"
@@ -15923,8 +15923,8 @@
           "firmware.map": "823b67605cfa29f0fcbdf9383926d840c1e205aac0cbf4a4f0985e92e79e6ef6"
         },
         "environment_values": {
-          "PLATFORMIO_CORE_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core",
-          "PLATFORMIO_BUILD_DIR": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-extra_preheat_labels",
+          "PLATFORMIO_CORE_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core",
+          "PLATFORMIO_BUILD_DIR": "archived-workspaces/ExperimentalPatches/aura_production_phase3/sd/.experimental/build/sd-cost-extra_preheat_labels",
           "TZ": "UTC",
           "SOURCE_DATE_EPOCH": "1796256000"
         }
@@ -15934,7 +15934,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       },
@@ -16125,17 +16125,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -16239,7 +16239,7 @@
       "provenance": {
         "source_commit": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F103RET6_creality",
@@ -16248,7 +16248,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/requested-inputs.json"
@@ -16266,7 +16266,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -16406,17 +16406,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -16510,7 +16510,7 @@
       "provenance": {
         "source_commit": "e94d631604cc5a739e090c8c59d4da8bfaadc17b",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F401RE_creality",
@@ -16519,7 +16519,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/requested-inputs.json"
@@ -16537,7 +16537,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       }
@@ -16686,17 +16686,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -16791,7 +16791,7 @@
       "provenance": {
         "source_commit": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F401RE_creality",
@@ -16800,7 +16800,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/requested-inputs.json"
@@ -16818,7 +16818,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       }
@@ -16983,17 +16983,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -17089,7 +17089,7 @@
       "provenance": {
         "source_commit": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4",
         "build_command": [
-          "/home/shaka/.platformio/penv/bin/pio",
+          "developer-home/.platformio/penv/bin/pio",
           "run",
           "-e",
           "STM32F401RE_creality",
@@ -17098,7 +17098,7 @@
           "-v"
         ],
         "configuration_command": [
-          "/home/shaka/.platformio/penv/bin/python3",
+          "developer-home/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
           "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/requested-inputs.json"
@@ -17116,7 +17116,7 @@
         "mcu_compilation_target": "stm32f401ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 98304,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F401RE.json",
         "board_definition_sha256": "c7c38b2167799cd5a2ba98b809a3857e4d36a143669b4d5a015f52025e52e55b",
         "physical_identification_scope": "STM32F401 C14 target; representative AURA test hardware unavailable"
       }
@@ -17417,17 +17417,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -17568,7 +17568,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -17795,17 +17795,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -17946,7 +17946,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -18149,17 +18149,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -18298,7 +18298,7 @@
         "mcu_compilation_target": "stm32f103ret6",
         "physical_flash_bytes": 524288,
         "physical_ram_bytes": 65536,
-        "board_definition": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
+        "board_definition": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/boards/genericSTM32F103RE.json",
         "board_definition_sha256": "ac894420eec3eb167af96d467bfc6c5894ad2ccf20c1efd9aac8651287b8def4",
         "physical_identification_scope": "GD32F303RET6 is confirmed on the photographed C13 sample, not every lot"
       }
@@ -18522,17 +18522,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/pure/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -18862,17 +18862,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/eva/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -19178,17 +19178,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/sd/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -19440,17 +19440,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_leveling_debug_policy/before_legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_leveling_debug_policy/before_legacy/.pio/libdeps/_marlin/STM32F103RET6_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -19687,17 +19687,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_leveling_debug_policy/before_c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_leveling_debug_policy/before_c14_sd/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -19933,17 +19933,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_leveling_debug_policy/before_c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_leveling_debug_policy/before_c14_host/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
@@ -20196,17 +20196,17 @@
           {
             "name": "ststm32",
             "version": "17.1.0",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/platforms/ststm32/platform.json"
           },
           {
             "name": "TMCStepper",
             "version": "0.8.10",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_leveling_debug_policy/before_c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_leveling_debug_policy/before_c14_pure/.pio/libdeps/_marlin/STM32F401RE_creality/TMCStepper/library.json"
           },
           {
             "name": "framework-arduinoststm32",
             "version": "4.20600.231001",
-            "metadata": "/home/shaka/Projects/Marlin/Marlin_bugfix_2.1_E3V3SE/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
+            "metadata": "archived-workspaces/ExperimentalPatches/aura_production_phase2/core/packages/framework-arduinoststm32/package.json"
           },
           {
             "name": "STM32duino core",
