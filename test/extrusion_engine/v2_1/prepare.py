@@ -2,10 +2,10 @@
 """Preserve evidence and preprocess the exact C13 implementation for native replay."""
 from pathlib import Path
 import hashlib,json,shutil,re,shlex,subprocess,tarfile,io
-R=Path(__file__).resolve().parents[3]; D=R/'.experimental/v2_1-package'; B=Path('/home/shaka/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2')
+R=Path(__file__).resolve().parents[3]; D=R/'.experimental/v2_1-package'; B=Path((str(Path.home()) + '/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2'))
 for sub in ['evidence','source','replay','logs','data','figures','candidate']: (D/sub).mkdir(parents=True,exist_ok=True)
 manifest=json.loads((D/'evidence/manifest.json').read_text()) if (D/'evidence/manifest.json').exists() else []
-paths=[Path('/home/shaka/serial_bg2.log'),Path('/home/shaka/Downloads/bagclipstronger_ori.gcode'),Path('/home/shaka/Downloads/bagclipstronger.gcode'),Path('/home/shaka/Downloads/fgtr5.gcode'),Path('/run/media/shaka/01DAF03FE7FB4160/Users/navai/Documents/3DPrint/Gcode/pa_pattern_98_1000_PETG_11m55s.gcode')]
+paths=[Path((str(Path.home()) + '/serial_bg2.log')),Path((str(Path.home()) + '/Downloads/bagclipstronger_ori.gcode')),Path((str(Path.home()) + '/Downloads/bagclipstronger.gcode')),Path((str(Path.home()) + '/Downloads/fgtr5.gcode')),Path(str(Path.home() / 'Downloads' / 'pa_pattern_98_1000_PETG_11m55s.gcode'))]
 paths+=list((B/'historical').glob('*'))
 for p in paths:
  if not p.is_file():continue

@@ -181,7 +181,7 @@ for decl in fields.split(';'):
 staticdefs='\n'.join(defs)+'\nPlanner::Planner(){}\nPlanner planner;\n'
 steppersrc=(R/'Marlin/src/module/stepper.cpp').read_text()
 if os.getenv('R89_BASELINE'):
- steppersrc=Path('/home/shaka/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1/source/changed-files/Marlin/src/module/stepper.cpp').read_text().replace('hal_timer_t Stepper::isr_events()', 'hal_timer_t Stepper::isr_events(const hal_timer_t max_interval)')
+ steppersrc=Path((str(Path.home()) + '/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1/source/changed-files/Marlin/src/module/stepper.cpp')).read_text().replace('hal_timer_t Stepper::isr_events()', 'hal_timer_t Stepper::isr_events(const hal_timer_t max_interval)')
 irq='\n'.join(fn(steppersrc,s)for s in ['hal_timer_t Stepper::isr_events(', '  void Stepper::pulse_phase_isr()', '  void Stepper::ftMotion_stepper()'])
 # Real arc expansion, with actual C13 1mm arc segments and helical motion.
 arcbody=fn(arc,'void plan_arc(')

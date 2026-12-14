@@ -9,7 +9,7 @@ def fn(s,sig):
  a=s.index(sig);b=s.index('{',a)+1;n=1
  while n:n+=(s[b]=='{')-(s[b]=='}');b+=1
  return s[a:b]+'\n'
-base=Path('/home/shaka/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1/source/changed-files/Marlin/src/module/stepper.cpp')
+base=Path((str(Path.home()) + '/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1/source/changed-files/Marlin/src/module/stepper.cpp'))
 for label,src in [('baseline',base.read_text()),('candidate',(R/'Marlin/src/module/stepper.cpp').read_text())]:
  head=(R/'test/extrusion_engine/shim.h').read_text().replace('../../Marlin/src/e3v3se/aura/PulseExecutor.h',str(R/'Marlin/src/e3v3se/aura/PulseExecutor.h'))
  head=head.replace('#define BABYSTEPPING 0','#define BABYSTEPPING 1\n#define BABYSTEP_TICKS 2000u')

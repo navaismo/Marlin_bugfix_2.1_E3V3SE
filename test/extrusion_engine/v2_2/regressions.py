@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import subprocess,json,shutil,sys
-R=Path(__file__).resolve().parents[3];D=R/'.experimental/v2_2-package';B=Path('/home/shaka/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1');T=D/'tests';T.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[3];D=R/'.experimental/v2_2-package';B=Path((str(Path.home()) + '/Projects/Marlin/Artifacts/TMC_Research/Experimental_Extrusion/V2_1'));T=D/'tests';T.mkdir(exist_ok=True)
 shutil.copytree(B/'oracle',D/'oracle',dirs_exist_ok=True)
 shutil.copytree(B/'tests/uart-lifecycle',T/'uart-lifecycle',dirs_exist_ok=True)
 results=[]
@@ -13,7 +13,7 @@ for name in ['executor','delay']:
  if run(name+'-compile',['g++','-O2','-std=c++17',str(R/'test/extrusion_engine'/(name+'.cpp')),'-o',str(T/name)]):run(name,[str(T/name)])
 run('legacy-isr',['python3','test/extrusion_engine/run.py'])
 for name in ['high_rate','none_shaper']:run(name,['python3','test/extrusion_engine/'+name+'.py'])
-run('pressure-history',['python3','test/extrusion_engine/v2_2/pressure_history.py','/home/shaka/Projects/Marlin/Artifacts/TMC_Research/Marlin_vs_Klipper_Extrusion',str(D/'evidence'),str(T/'pressure-history')])
+run('pressure-history',['python3','test/extrusion_engine/v2_2/pressure_history.py',(str(Path.home()) + '/Projects/Marlin/Artifacts/TMC_Research/Marlin_vs_Klipper_Extrusion'),str(D/'evidence'),str(T/'pressure-history')])
 run('kernel-compile',['g++','-O2','-std=c++17','test/extrusion_engine/v2/native.cpp','-o',str(T/'kernel')]);run('kernel',[str(T/'kernel')]);run('kernel-shared',['g++','-O2','-std=c++17','-shared','-fPIC','test/extrusion_engine/v2/native.cpp','-o',str(T/'libv2.so')])
 shutil.copytree(R/'.experimental/results/native',T/'native',dirs_exist_ok=True)
 run('kernel-differential',['python3','test/extrusion_engine/v2/differential.py',str(D)])
