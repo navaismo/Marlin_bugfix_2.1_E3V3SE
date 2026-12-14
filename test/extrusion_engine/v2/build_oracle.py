@@ -4,7 +4,7 @@ import argparse,ast,hashlib,json,subprocess
 from pathlib import Path
 R=Path(__file__).resolve().parents[3]
 p=argparse.ArgumentParser();p.add_argument('output',type=Path);a=p.parse_args();D=a.output.resolve();K=D/'klipper';K.mkdir(parents=True,exist_ok=True)
-repo=Path('/home/shaka/Projects/Klipper/klipper');rev='bfa207399193e5c72bed284e351177eff3b8961c'
+repo=Path((str(Path.home()) + '/Projects/Klipper/klipper'));rev='bfa207399193e5c72bed284e351177eff3b8961c'
 files=subprocess.check_output(['git','ls-tree','-r','--name-only',rev,'klippy/chelper','klippy/toolhead.py','klippy/kinematics/extruder.py','src/stepper.c','docs/TMC_Drivers.md','COPYING'],cwd=repo,text=True).splitlines()
 for f in files:
  path=K/f;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(subprocess.check_output(['git','show',f'{rev}:{f}'],cwd=repo))
