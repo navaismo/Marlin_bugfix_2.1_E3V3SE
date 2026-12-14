@@ -12,7 +12,7 @@
     "bin_sha256": "151a4c4a2b2914294b913dda432f8a57c1d8756b66aceb6cd0c84baae7e514ed",
     "flash": 217572,
     "ram": 18732,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-on/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-on/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -28,7 +28,7 @@
     "bin_sha256": "d3f613fba358f6f508b2476368b7057e9be58bb299b13b2b6bed4b016c7db520",
     "flash": 208676,
     "ram": 17536,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-off/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-off/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -44,7 +44,7 @@
     "bin_sha256": "6ac954a82e56d692833173af31fbbb6fa60b086851b281bc83e522c20dead1b3",
     "flash": 217564,
     "ram": 18732,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-on/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-on/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -60,7 +60,7 @@
     "bin_sha256": "843b0fc95b9c6d2005a989cb049cdcfb7b2a36a71b64871858f7b27ae420e65d",
     "flash": 208676,
     "ram": 17536,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-off/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-off/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -76,7 +76,7 @@
     "bin_sha256": "64cd2f464d5ea5ba526d6e98b4f0eeaf99d7ec60d82258d6f65f8646913b2934",
     "flash": 238308,
     "ram": 23660,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-on/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-on/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -92,7 +92,7 @@
     "bin_sha256": "9929e69f1b0d1840d5f493e750d1c5dde6c6a32c2165a04c72e219d2286b51f5",
     "flash": 229428,
     "ram": 22464,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-off/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-off/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -108,7 +108,7 @@
     "bin_sha256": "dd04b6a7df24db31957d75612b95de52da19b222bf02a1c383e70b588fd2143c",
     "flash": 238956,
     "ram": 23668,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-sound/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-sound/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -124,7 +124,7 @@
     "bin_sha256": "1761aeb88338a6c1c631e0728a46d384647c21762b0475cb362d0cf665b3db55",
     "flash": 252260,
     "ram": 28284,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/legacy-workflow-defaults/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/legacy-workflow-defaults/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -140,7 +140,7 @@
     "bin_sha256": "889ca0d6240310ffee7395e7c707587c178c085136055986df5e4e3014826907",
     "flash": 242688,
     "ram": 22836,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-sd-production/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-sd-production/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -156,7 +156,7 @@
     "bin_sha256": "df24bf85fc23cb4586058f8e299ce5e5e4db418997cf6a20cc2f4663a00ef1ef",
     "flash": 246960,
     "ram": 23188,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-host-production/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-host-production/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -172,7 +172,7 @@
     "bin_sha256": "4b190b6a023b74b2e62840f11cee1fd1cab92c641c78cdb160e32f1bc09aff8e",
     "flash": 210888,
     "ram": 17548,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-pure-production/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-pure-production/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -188,7 +188,7 @@
     "bin_sha256": "8f79eca83fd7039a9444500e833c3a47b042408f1688a73f450c97c99d7ff33b",
     "flash": 222296,
     "ram": 18752,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-workflow-defaults-on/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-workflow-defaults-on/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -204,7 +204,7 @@
     "bin_sha256": "ed93b7dddb81fea3eb3b73aaa25a092efdd79689f28fc6c364003f6084767cd7",
     "flash": 213396,
     "ram": 17552,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/report/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/report/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -220,7 +220,7 @@
     "bin_sha256": "ec328ee3a7ead1d0f535cf2be9508be68f54675acfe06ef9d205a026e6f28bbe",
     "flash": 237972,
     "ram": 19668,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-development-pinput/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-development-pinput/manifest.json",
     "manual_leveling_source_define": false
   },
   {
@@ -236,7 +236,7 @@
     "bin_sha256": "df6a52c8eb3ea6ee8fe4a19a39964153f53a9be5766c73fd0dfaad182cd03ff4",
     "flash": 228172,
     "ram": 18756,
-    "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/report/manifest.json",
+    "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/report/manifest.json",
     "manual_leveling_source_define": true
   }
 ]
