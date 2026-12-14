@@ -12,7 +12,7 @@ A deliberate unmatched or failed compile provides no numeric cost. Unsupported o
 
 Measurements establish linked/static footprints. They do not establish peak stack, heap, ISR nesting, timing overhead, power-loss behavior, physical print quality or runtime stability. Optional EEPROM differences belong to those existing feature selections, not a Phase 3 schema change. No printer is flashed and no new physical test is claimed.
 
-Reproduction: scripts/reproduce_measurements.py accepts explicit repository, workspace, output, PlatformIO core, dependency and Phase 2 evidence paths; --dry-run validates inputs without building. Exact executed build/configuration commands are also retained per build. Run dataset.py, documents.py and charts.py to regenerate artifacts from recorded measurements. The original live workspace is preserved under ExperimentalPatches/aura_production_phase3. Original artifact directories must never be overwritten.
+Reproduction: scripts/reproduce_measurements.py accepts explicit repository, workspace, output, PlatformIO core, dependency and Phase 2 evidence paths; --dry-run validates inputs without building. Exact executed build/configuration commands are also retained per build. Run dataset.py, documents.py and charts.py to regenerate artifacts from recorded measurements. The original measurement workspace and commands are preserved in the engineering archive. Original artifact directories must never be overwritten.
 
 ## Final Leveling Debug policy adjustment
 

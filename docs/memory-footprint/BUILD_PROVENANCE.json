@@ -40,7 +40,7 @@
     "pure-production-on": {
       "id": "pure-production-on",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-on/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -388,18 +388,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware-20261209-173251.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware-20261209-173251.elf",
           "sha256": "01a0816ae77f5b33abaff2401966e7a8392519a699d97f0681631869219b9980"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware.map",
           "sha256": "7ae60dfa7f576a9ead06f6dc05670382e70db1afca243fe8bdf5c6d12b934c85"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware-20261209-173251.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-on/firmware-20261209-173251.bin",
           "sha256": "151a4c4a2b2914294b913dda432f8a57c1d8756b66aceb6cd0c84baae7e514ed"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-production-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-production-on/manifest.json",
         "flash": 217572,
         "ram": 18732,
         "eligible": true
@@ -418,7 +418,7 @@
     "pure-production-off": {
       "id": "pure-production-off",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-off/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-production-off/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -699,18 +699,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware-20261209-173451.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware-20261209-173451.elf",
           "sha256": "3a6158d65f61afd69b527c6491488d6cbbc98cc5b685183336de1c12f7c3f9c0"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware.map",
           "sha256": "f5853aaf77ea6cbff44692898545f7a58882a4a58ef57f254d8071f7ffbdca17"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware-20261209-173451.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-production-off/firmware-20261209-173451.bin",
           "sha256": "d3f613fba358f6f508b2476368b7057e9be58bb299b13b2b6bed4b016c7db520"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-production-off/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-production-off/manifest.json",
         "flash": 208676,
         "ram": 17536,
         "eligible": true
@@ -729,7 +729,7 @@
     "eva-production-on": {
       "id": "eva-production-on",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-on/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -1077,18 +1077,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware-20261209-173251.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware-20261209-173251.elf",
           "sha256": "637d5b983f61655f367e0f00ccdfb53acd678f8fa5f40b90f3b98e9ce6e3d23a"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware.map",
           "sha256": "168f36f8b03c0f7a3892e42a933e1a0188b4ec5fb9d2b73abb7b0f328fecd8c8"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware-20261209-173251.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-on/firmware-20261209-173251.bin",
           "sha256": "6ac954a82e56d692833173af31fbbb6fa60b086851b281bc83e522c20dead1b3"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-production-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-production-on/manifest.json",
         "flash": 217564,
         "ram": 18732,
         "eligible": true
@@ -1107,7 +1107,7 @@
     "eva-production-off": {
       "id": "eva-production-off",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-off/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-production-off/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -1388,18 +1388,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware-20261209-173452.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware-20261209-173452.elf",
           "sha256": "a847f2c72c09deb548656a9766178ecaab136af906b7791b4e49e757c856f437"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware.map",
           "sha256": "450a4b05522facf3d6db7458997bd314d943fbbc80f4e1806768588ee5620783"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware-20261209-173452.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-production-off/firmware-20261209-173452.bin",
           "sha256": "843b0fc95b9c6d2005a989cb049cdcfb7b2a36a71b64871858f7b27ae420e65d"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-production-off/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-production-off/manifest.json",
         "flash": 208676,
         "ram": 17536,
         "eligible": true
@@ -1418,7 +1418,7 @@
     "sd-production-on": {
       "id": "sd-production-on",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-on/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -1740,18 +1740,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware-20261209-173256.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware-20261209-173256.elf",
           "sha256": "7f42ef9398918aea84fc597990164ab6d5cec175e12e41da4a33b9426d3d2b83"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware.map",
           "sha256": "4ee994f5b548df159a39ae319a804ddfa8b260cca9c253b13b6647fc0c2936e9"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware-20261209-173256.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-on/firmware-20261209-173256.bin",
           "sha256": "64cd2f464d5ea5ba526d6e98b4f0eeaf99d7ec60d82258d6f65f8646913b2934"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-on/manifest.json",
         "flash": 238308,
         "ram": 23660,
         "eligible": true
@@ -1770,7 +1770,7 @@
     "sd-production-off": {
       "id": "sd-production-off",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-off/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-off/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -2024,18 +2024,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware-20261209-173509.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware-20261209-173509.elf",
           "sha256": "f0d62b4648a5dd6ed6dc2c7589e3e691bf8881c2db1558587d73e75846a570b4"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware.map",
           "sha256": "7191a77ad2b8a4f826f010da2072dd7a2370e14c2e236e79abf828f1843cc828"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware-20261209-173509.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-off/firmware-20261209-173509.bin",
           "sha256": "9929e69f1b0d1840d5f493e750d1c5dde6c6a32c2165a04c72e219d2286b51f5"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-off/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-off/manifest.json",
         "flash": 229428,
         "ram": 22464,
         "eligible": true
@@ -2054,7 +2054,7 @@
     "sd-production-sound": {
       "id": "sd-production-sound",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-sound/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-production-sound/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -2384,18 +2384,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware-20261209-173727.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware-20261209-173727.elf",
           "sha256": "0c2bc410466b1814731e3f41a0abd3fced13c78188b9c8012cfa6639c696aa09"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware.map",
           "sha256": "f15fff88c118325d731496ae65fbebae47e0edab2ec9e44814d9887929e4688b"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware-20261209-173727.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-production-sound/firmware-20261209-173727.bin",
           "sha256": "dd04b6a7df24db31957d75612b95de52da19b222bf02a1c383e70b588fd2143c"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-sound/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-production-sound/manifest.json",
         "flash": 238956,
         "ram": 23668,
         "eligible": true
@@ -2764,14 +2764,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225220.bin": "b3a2ad9a0776561307a12edcf9a9f88fc449c5ffcf24baf2b1ded17d268c4606",
           "firmware-20261209-225220.elf": "9f05e9478489ffd1135638aae62427ba942ac608212d1824d5150f547fd65a4e",
           "firmware.map": "7293de01a8ecc03d778b88b8ec37d5d13f71ad75a09faf9cdb825787cc49d463"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -3137,14 +3137,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225220.bin": "ffdeda29f0c0af159783fa43443b64c55615ebdcf6e49af63d8e330ea2bd5c06",
           "firmware-20261209-225220.elf": "d26245905cea4e16c28b4da19b54fea0023d23f561c14f6c33e548587ab54064",
           "firmware.map": "5e71426a69ce5de9985c7d350be1997a02519a8429d2683e8980d25b1bdd91df"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -3160,7 +3160,7 @@
     "pure-development-pinput": {
       "id": "pure-development-pinput",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-development-pinput/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-development-pinput/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -3529,18 +3529,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware-20261209-173915.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware-20261209-173915.elf",
           "sha256": "862ed7b19401749303d38f7d5619be9b2ed8a97c9cb7933964a9c778e484a93f"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware.map",
           "sha256": "30162dca3fd9bff7d17f5bdb79b0e5f28e0b7be87d3a6a81bb8530d4b17c2ed8"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware-20261209-173915.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-development-pinput/firmware-20261209-173915.bin",
           "sha256": "ec328ee3a7ead1d0f535cf2be9508be68f54675acfe06ef9d205a026e6f28bbe"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-development-pinput/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-development-pinput/manifest.json",
         "flash": 237972,
         "ram": 19668,
         "eligible": true
@@ -3883,14 +3883,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225230.bin": "28e3fe874f94416c23db0606603e9db378034b80b6c9ac502e38af069afc1d2a",
           "firmware-20261209-225230.elf": "b9d95b1198019d3d40d03ff9bdf9846234da7ff15007bf2ee1ec1425c8244ad5",
           "firmware.map": "74de0f5496d3a1e8224d60eff13e96a73d68d4c5cd6516537a4e57c15578d862"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -3906,7 +3906,7 @@
     "legacy-workflow-defaults": {
       "id": "legacy-workflow-defaults",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/legacy-workflow-defaults/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/legacy-workflow-defaults/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -4173,18 +4173,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware-20261209-173920.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware-20261209-173920.elf",
           "sha256": "b67e35514cbf855e3beb3be96d2b75cc280366e4731bd773171ce533612818f2"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware.map",
           "sha256": "bc33775e7e8f29fd0207b435a87d15b3897634796554afab0af5283fac07dcd0"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware-20261209-173920.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/legacy-workflow-defaults/firmware-20261209-173920.bin",
           "sha256": "1761aeb88338a6c1c631e0728a46d384647c21762b0475cb362d0cf665b3db55"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/legacy-workflow-defaults/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/legacy-workflow-defaults/manifest.json",
         "flash": 252260,
         "ram": 28284,
         "eligible": false
@@ -4203,7 +4203,7 @@
     "c14-sd-production": {
       "id": "c14-sd-production",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-sd-production/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-sd-production/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -4450,18 +4450,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware-20261209-174146.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware-20261209-174146.elf",
           "sha256": "570b61b0ea459787ecfd888191408d92178d85de62f964437b3bdea3f0773cec"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware.map",
           "sha256": "07711566d2c0e4a30df87892f15f1e7df22e095d294361fcf0ac89b15dfbf956"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware-20261209-174146.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-sd-production/firmware-20261209-174146.bin",
           "sha256": "889ca0d6240310ffee7395e7c707587c178c085136055986df5e4e3014826907"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-sd-production/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-sd-production/manifest.json",
         "flash": 242688,
         "ram": 22836,
         "eligible": true
@@ -4480,7 +4480,7 @@
     "c14-host-production": {
       "id": "c14-host-production",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-host-production/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-host-production/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -4737,18 +4737,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware-20261209-174355.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware-20261209-174355.elf",
           "sha256": "af7020bfa6c0857c64b031fe5b5ae5ddb8960e12442498a5c13600d4058411be"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware.map",
           "sha256": "501d41158813c26cb9fd71fd9a63cdfefce23a35898bf3f9b75b0db8251875b7"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware-20261209-174355.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-host-production/firmware-20261209-174355.bin",
           "sha256": "df24bf85fc23cb4586058f8e299ce5e5e4db418997cf6a20cc2f4663a00ef1ef"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-host-production/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-host-production/manifest.json",
         "flash": 246960,
         "ram": 23188,
         "eligible": true
@@ -4767,7 +4767,7 @@
     "c14-pure-production": {
       "id": "c14-pure-production",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-pure-production/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/c14-pure-production/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -5041,18 +5041,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware-20261209-174359.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware-20261209-174359.elf",
           "sha256": "a5d9233f4d7675ff6b3812343d76fac7be633aed73c8094627ea3e57d5a6f859"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware.map",
           "sha256": "75f02751eff7b06bfcb5d79483c8117903efd9484097d1dbce1863edad029e86"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware-20261209-174359.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/c14-pure-production/firmware-20261209-174359.bin",
           "sha256": "4b190b6a023b74b2e62840f11cee1fd1cab92c641c78cdb160e32f1bc09aff8e"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-pure-production/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/c14-pure-production/manifest.json",
         "flash": 210888,
         "ram": 17548,
         "eligible": true
@@ -5071,7 +5071,7 @@
     "sd-overbudget-options": {
       "id": "sd-overbudget-options",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-overbudget-options/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-overbudget-options/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -5407,18 +5407,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware-20261209-174226.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware-20261209-174226.elf",
           "sha256": "2fbf6b0d66e1a358ad6258398e0f4e9897df6dddd398f870e75ca500dd220fcf"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware.map",
           "sha256": "8d8c801d07bc7aebf6a355c9648dfc4a184576bbf5a8ac57d3a2486687fed357"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware-20261209-174226.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-overbudget-options/firmware-20261209-174226.bin",
           "sha256": "b131bf5eb9f0e817f5a296454a20f88bc76c5c29a36324dc67b6c851f63f3893"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-overbudget-options/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-overbudget-options/manifest.json",
         "flash": 254928,
         "ram": 24664,
         "eligible": false
@@ -5437,7 +5437,7 @@
     "sd-workflow-defaults-on": {
       "id": "sd-workflow-defaults-on",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-workflow-defaults-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-workflow-defaults-on/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -5763,18 +5763,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware-20261209-174429.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware-20261209-174429.elf",
           "sha256": "b01d1dfd08dadfb5e850e6ae0c48f2960ead2547be4a284d260f1b51acaef360"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware.map",
           "sha256": "fc86942c72b1c13cb036422e82c9d03e2053d0bee727eb6afbdb549d90e63ee3"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware-20261209-174429.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-workflow-defaults-on/firmware-20261209-174429.bin",
           "sha256": "08bfd2b64d81b9f32b7105fc59865e49855f5304cd71d1336d259cf84d2ccf3e"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-workflow-defaults-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-workflow-defaults-on/manifest.json",
         "flash": 242992,
         "ram": 23680,
         "eligible": false
@@ -5793,7 +5793,7 @@
     "pure-workflow-defaults-on": {
       "id": "pure-workflow-defaults-on",
       "kind": "VERIFIED_REUSE",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-workflow-defaults-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-workflow-defaults-on/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -6145,18 +6145,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware-20261209-174128.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware-20261209-174128.elf",
           "sha256": "a0e2f5a1366ebe56ff9c78dc8aaceab8ef5aef41c55689e2ca0ce87951ab287a"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware.map",
           "sha256": "eea0586f036fa195bb8e7b995995367fa850e34aaa980281c542b76a48b471ed"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware-20261209-174128.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-workflow-defaults-on/firmware-20261209-174128.bin",
           "sha256": "8f79eca83fd7039a9444500e833c3a47b042408f1688a73f450c97c99d7ff33b"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-workflow-defaults-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-workflow-defaults-on/manifest.json",
         "flash": 222296,
         "ram": 18752,
         "eligible": true
@@ -6175,7 +6175,7 @@
     "pure-cost-aura_diagnostics": {
       "id": "pure-cost-aura_diagnostics",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-aura_diagnostics/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-aura_diagnostics/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -6524,7 +6524,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-aura_diagnostics/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-aura_diagnostics/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214345.bin": "b3a2ad9a0776561307a12edcf9a9f88fc449c5ffcf24baf2b1ded17d268c4606",
@@ -6552,7 +6552,7 @@
     "pure-cost-leveling_debug": {
       "id": "pure-cost-leveling_debug",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -6902,7 +6902,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-leveling_debug/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214343.bin": "df6a52c8eb3ea6ee8fe4a19a39964153f53a9be5766c73fd0dfaad182cd03ff4",
@@ -6930,7 +6930,7 @@
     "pure-cost-resonance_test": {
       "id": "pure-cost-resonance_test",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-resonance_test/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-resonance_test/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -7280,7 +7280,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-resonance_test/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-resonance_test/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214553.bin": "aac2c9cd68aa5bfe38daddd4fba8adf0a3c4116e3ecdfa15514ad8d87e09e812",
@@ -7308,7 +7308,7 @@
     "pure-cost-pinput_resonance_events": {
       "id": "pure-cost-pinput_resonance_events",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-pinput_resonance_events/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-pinput_resonance_events/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -7677,7 +7677,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-pinput_resonance_events/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-pinput_resonance_events/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214552.bin": "6b26bc49ff93b2558a23079be9b969cceb081edd1bf19cea10a7abb28a3e7aab",
@@ -7705,7 +7705,7 @@
     "pure-cost-bed_level_visualizer": {
       "id": "pure-cost-bed_level_visualizer",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-bed_level_visualizer/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-bed_level_visualizer/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -8054,7 +8054,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-bed_level_visualizer/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-bed_level_visualizer/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214813.bin": "d0047424c494a353b7abb50637491bb3bbf0e533d316414873d2b697cac8ff0b",
@@ -8082,7 +8082,7 @@
     "pure-cost-dwin_custom_extrude": {
       "id": "pure-cost-dwin_custom_extrude",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_custom_extrude/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_custom_extrude/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -8431,7 +8431,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_custom_extrude/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_custom_extrude/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214811.bin": "a7091e7d7cabe5a78b864ffa8d8e8cd6c3cdb92d0b79b4bb7c5ba436b2c13c6b",
@@ -8459,7 +8459,7 @@
     "pure-cost-dwin_dimm_menu": {
       "id": "pure-cost-dwin_dimm_menu",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_dimm_menu/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_dimm_menu/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -8808,7 +8808,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_dimm_menu/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_dimm_menu/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215027.bin": "980d86437e125fe0e860d8f1678be2e52c3f336ad2053f6a2a730fd827029d0e",
@@ -8836,7 +8836,7 @@
     "pure-cost-dwin_zhome_menu": {
       "id": "pure-cost-dwin_zhome_menu",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_zhome_menu/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_zhome_menu/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -9185,7 +9185,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_zhome_menu/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_zhome_menu/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215023.bin": "1853ac4f4cef7dff01d2747e1f96ad82da25f872ba02f1c9fa6b83f2ed312305",
@@ -9213,7 +9213,7 @@
     "pure-cost-extra_preheat_labels": {
       "id": "pure-cost-extra_preheat_labels",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-extra_preheat_labels/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-extra_preheat_labels/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -9562,7 +9562,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-extra_preheat_labels/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-extra_preheat_labels/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215245.bin": "470e511e0de9d20337761d1cb3f5630e02fe5fc6b30ebab4b96aaea784fed1f5",
@@ -9590,7 +9590,7 @@
     "pure-cost-meatpack": {
       "id": "pure-cost-meatpack",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-meatpack/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-meatpack/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -9939,7 +9939,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-meatpack/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-meatpack/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215243.bin": "42f00c47c89dc29c0f36eec6be50ddf5266b9fdbe690dfa116574c2f7f686f5d",
@@ -9967,7 +9967,7 @@
     "pure-cost-preheat_alert": {
       "id": "pure-cost-preheat_alert",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-preheat_alert/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-preheat_alert/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -10316,7 +10316,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-preheat_alert/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-preheat_alert/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215456.bin": "8d0e62d38b44d5427be2101f7d2a3b845677f6e89c952c15b153a4c9cf8e19d6",
@@ -10344,7 +10344,7 @@
     "pure-cost-skew_correction": {
       "id": "pure-cost-skew_correction",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-skew_correction/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-skew_correction/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -10693,7 +10693,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-skew_correction/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-skew_correction/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215456.bin": "bd5061ebc324d6e12aa11f22ae204561366822d03dc48968ef48c195f67b6bb5",
@@ -10721,7 +10721,7 @@
     "pure-cost-dwin_skew_menu-with-correction": {
       "id": "pure-cost-dwin_skew_menu-with-correction",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_skew_menu-with-correction/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_skew_menu-with-correction/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -11076,7 +11076,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_skew_menu-with-correction/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-dwin_skew_menu-with-correction/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-220045.bin": "3b6d24ca81d79282c11c313341f368c4abbd04e6eeaf1bc80b5a19611dea4fea",
@@ -11104,7 +11104,7 @@
     "pure-cost-d_routine_auto_offset": {
       "id": "pure-cost-d_routine_auto_offset",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-d_routine_auto_offset/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-d_routine_auto_offset/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -11453,7 +11453,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-d_routine_auto_offset/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-d_routine_auto_offset/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215709.bin": "151a4c4a2b2914294b913dda432f8a57c1d8756b66aceb6cd0c84baae7e514ed",
@@ -11481,7 +11481,7 @@
     "pure-cost-x_routine_auto_offset": {
       "id": "pure-cost-x_routine_auto_offset",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-x_routine_auto_offset/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-x_routine_auto_offset/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -11830,7 +11830,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-x_routine_auto_offset/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-x_routine_auto_offset/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215707.bin": "6db68601667d115c134e10c625bf8159841aa74c6cc4dbbbdf39404b78886e36",
@@ -11858,7 +11858,7 @@
     "pure-cost-e3v3se_ignore_bed_mintemp": {
       "id": "pure-cost-e3v3se_ignore_bed_mintemp",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-e3v3se_ignore_bed_mintemp/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-e3v3se_ignore_bed_mintemp/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -12207,7 +12207,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-e3v3se_ignore_bed_mintemp/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-e3v3se_ignore_bed_mintemp/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215906.bin": "4d61198b3ba204a5e6812c33d6aa4457dee7f23282ef94d8be5410c162ebe721",
@@ -12235,7 +12235,7 @@
     "pure-cost-driver_debug": {
       "id": "pure-cost-driver_debug",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-driver_debug/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-driver_debug/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -12518,7 +12518,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-driver_debug/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-cost-driver_debug/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215906.bin": "a2485d304c8572964e70762a3d359a372c01d2b2999cf2514f177e94b6b7f8e4",
@@ -12546,7 +12546,7 @@
     "pure-ft-off": {
       "id": "pure-ft-off",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-ft-off/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-ft-off/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -12828,7 +12828,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-ft-off/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-ft-off/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-220043.bin": "4f79b27602a2ed441001351eb59744ae42a9875d3980da94efe470ffacc97abd",
@@ -12856,7 +12856,7 @@
     "pure-legacy-shaping": {
       "id": "pure-legacy-shaping",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-legacy-shaping/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-legacy-shaping/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -13138,7 +13138,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-legacy-shaping/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-legacy-shaping/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-220219.bin": "406ce7e774790b14e6bd46c4881aeddd9a15246c25f2fed1f1e16e903ca5064e",
@@ -13166,7 +13166,7 @@
     "pure-workflow-defaults-off": {
       "id": "pure-workflow-defaults-off",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -13452,7 +13452,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/pure-workflow-defaults-off/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-220228.bin": "ed93b7dddb81fea3eb3b73aaa25a092efdd79689f28fc6c364003f6084767cd7",
@@ -13480,7 +13480,7 @@
     "sd-cost-dwin_render_thumbnail": {
       "id": "sd-cost-dwin_render_thumbnail",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_render_thumbnail/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_render_thumbnail/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -13803,7 +13803,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_render_thumbnail/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_render_thumbnail/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214356.bin": "931ff4d30378bab5fcbf663c30aa94984d57e49fbb2942964939e0c40b5a9fdc",
@@ -13831,7 +13831,7 @@
     "sd-cost-one_click_print": {
       "id": "sd-cost-one_click_print",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-one_click_print/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-one_click_print/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -14154,7 +14154,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-one_click_print/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-one_click_print/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214617.bin": "81848784a2475d4eeb29b2f0b9c9644e8e1db0614ccf834ae67f851c6db3e719",
@@ -14182,7 +14182,7 @@
     "sd-cost-power_loss_recovery": {
       "id": "sd-cost-power_loss_recovery",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-power_loss_recovery/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-power_loss_recovery/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -14511,7 +14511,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-power_loss_recovery/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-power_loss_recovery/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-214850.bin": "35fcc25b3292a36dfee1a303681e07ad3bce33272fc7d0b77f453cc4be7c8755",
@@ -14539,7 +14539,7 @@
     "sd-cost-dwin_custom_extrude": {
       "id": "sd-cost-dwin_custom_extrude",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_custom_extrude/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_custom_extrude/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -14862,7 +14862,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_custom_extrude/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_custom_extrude/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215122.bin": "821cc4918277d891ef3c2532542d82b44225a8863e408fbd78cf531d34d904fd",
@@ -14890,7 +14890,7 @@
     "sd-cost-dwin_dimm_menu": {
       "id": "sd-cost-dwin_dimm_menu",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_dimm_menu/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_dimm_menu/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -15213,7 +15213,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_dimm_menu/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_dimm_menu/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215350.bin": "9e7f2e498f3d17ba7a83535210df8d8b19e887653fc7faca8a35ba0a2c14ad13",
@@ -15241,7 +15241,7 @@
     "sd-cost-dwin_zhome_menu": {
       "id": "sd-cost-dwin_zhome_menu",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_zhome_menu/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_zhome_menu/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -15564,7 +15564,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_zhome_menu/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-dwin_zhome_menu/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215620.bin": "b4f0f8088f17255b9e17a7f251965d53646d075cb767d02e405df316e809f4d9",
@@ -15592,7 +15592,7 @@
     "sd-cost-extra_preheat_labels": {
       "id": "sd-cost-extra_preheat_labels",
       "kind": "CURRENT_MEASUREMENT",
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-extra_preheat_labels/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-extra_preheat_labels/report/manifest.json",
       "data": {
         "schema_version": 1,
         "repository": "https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE.git",
@@ -15915,7 +15915,7 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-extra_preheat_labels/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/builds/sd-cost-extra_preheat_labels/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-215838.bin": "0f105e922dc88405a292b77fdd6c2242eec0cc6b858558f071a3e5b742a04991",
@@ -16251,14 +16251,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225515.bin": "ca7a5d1d265ab57ce3b9e6fd318ee24d5daf64bd82d55bab3d916f91543c550b",
           "firmware-20261209-225515.elf": "44200ae29d76cc5df3bda9b3e36ce01f8ce4755b7fde1b5504a87aa5e5d5404c",
           "firmware.map": "5462c29b9e672b1785d645b5f3b09071817b1c924b9e280169d68e1cdff9a249"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -16522,14 +16522,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225531.bin": "a11d07e5e03c8a1d196c5ef2f77a81d1260ef2eedb3d3843b6179f46f75e3a2b",
           "firmware-20261209-225531.elf": "a702a82a6a472affd771fb51d97b66d5f36fda85fee30abe3ff6bcddb076d10d",
           "firmware.map": "f97200be1940e30cb17bb96e1c414a8fc7c21fa5e0f141bff87edb41b2c41d82"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -16803,14 +16803,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225739.bin": "75df075eefced3b227162defba05a5e0ae0dcc8028f8085f7a3e6b1f65af409f",
           "firmware-20261209-225739.elf": "687e1713fc6af2dca25a0461fdabd1aacd355f9dd6c45992aafe05e031855d87",
           "firmware.map": "820289ec90eb212749fca16076db2d3f5fe13e6ccb6d0264a94e238013815ea2"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -17101,14 +17101,14 @@
           "/home/shaka/.platformio/penv/bin/python3",
           ".github/scripts/apply_marlin_options.py",
           "--inputs-json",
-          "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/requested-inputs.json"
+          "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/requested-inputs.json"
         ],
         "sha256": {
           "firmware-20261209-225742.bin": "513f5bf61f4119947a8a5070e11c5a2dfba09502be45a6c5a10fa3b1b8dd5b1f",
           "firmware-20261209-225742.elf": "138ab2be986ec1103a82c2309a5cc298b1dc9ff025a612daa55de6114fe02fe4",
           "firmware.map": "ee9c78bcd7300bfa1758e2ee8c58cf61e7b3f1aceb3ae5cbd3819c22cb8317c2"
         },
-        "before_policy_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
+        "before_policy_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
         "policy_only_change": true
       },
       "hardware": {
@@ -17124,72 +17124,72 @@
   },
   "source_references": [
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_PRODUCTION/README.md",
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/README.md",
       "sha256": "7883745ac39e2f5369bbfa44ebfcb2376d7a46b87e699fdcb667c24113f0c1e1",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_PRODUCTION/resources/all-builds.json",
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/resources/all-builds.json",
       "sha256": "144637f823b60f43d1b00e96a00d1bbc15d51319a51ccc93207ed36ea892c234",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/OPTIONAL_FEATURE_COSTS.md",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/OPTIONAL_FEATURE_COSTS.md",
       "sha256": "93dd972c4035af72ee2aed6b3bdd56386e1f0b444fd476ff9f20768765530693",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/feature-costs.json",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/feature-costs.json",
       "sha256": "ee507f936f37c0ebac6f5abf983331780fd43abd97b6c20ef1dcf1b368076e97",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/build-matrix.csv",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/build-matrix.csv",
       "sha256": "e373aa168ab03177e012b917ab075409b97cd6413c8f597cf832abdeff2446b4",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/REPORT.md",
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/REPORT.md",
       "sha256": "798b6732a0f1149f888ac579be6383ace1bda0ee24b040a1f83086507e49bead",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
       "sha256": "ee57d2e185326befd60d10d92979104930033dd83fd035c657986d0a7a75bb2f",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_FOOTPRINT_AUDIT/EXECUTIVE_SUMMARY.md",
+      "path": "archived-research/AURA_Integration/SD_FOOTPRINT_AUDIT/EXECUTIVE_SUMMARY.md",
       "sha256": "a1936d2bb4985265817e70c78fde79cbc29950b52986ab3b94b7bd1133bcc010",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/ARM_MEMORY_COMPARISON.md",
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/ARM_MEMORY_COMPARISON.md",
       "sha256": "0ba283628222ce2cc131d5edaaf321cccfce3c35725bff5219937409fa82faee",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "sha256": "0432219c2a1abed03c4a009f271e1e894cdb8be75c0df9be78d5d7d4de650504",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_M117_REGRESSION/REPORT.txt",
+      "path": "archived-research/AURA_Integration/SD_M117_REGRESSION/REPORT.txt",
       "sha256": "1ce054cd8d9a1fa0944dd149dd5ebf6bae59646a767d1ab1e9de3bc3922ffcab",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_01_INTEGRATION/EXECUTIVE_SUMMARY.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_01_INTEGRATION/EXECUTIVE_SUMMARY.txt",
       "sha256": "328114ea3db63b6faa6643c9abf6cd512853059c36c1041baf5d7a94214b005b",
       "classification": "Accepted integration evidence"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/VALIDATION_REPORT.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/VALIDATION_REPORT.txt",
       "sha256": "a0dc8dd242212ab46994a9254cdc69d9879d7d655c27e51d0888b398f2895e62",
       "classification": "Accepted integration evidence"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/FINAL_SD_DEFAULTS/ACCEPTANCE_REPORT.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/FINAL_SD_DEFAULTS/ACCEPTANCE_REPORT.txt",
       "sha256": "d7ef65ea3d831553e3a9b599ba4f3482507b44a5128d6ad9a6bc1b9c95a27f85",
       "classification": "Accepted integration evidence"
     }
@@ -17547,18 +17547,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware-20261209-173656.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware-20261209-173656.elf",
           "sha256": "f012a9e6690d090cfc29a8bcbb5e56adaee1527699f03780ac8fba9285aaaf67"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware.map",
           "sha256": "3d84107f26b2776f6693ca10806953b3a90c3ee612425da805268e13fe664476"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware-20261209-173656.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/pure-diagnostic-on/firmware-20261209-173656.bin",
           "sha256": "18a2db310ffa44a04e62825a01585a1010caed606772031e9210e8c2026d4764"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-diagnostic-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/pure-diagnostic-on/manifest.json",
         "flash": 231876,
         "ram": 19124,
         "eligible": true
@@ -17925,18 +17925,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware-20261209-174821.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware-20261209-174821.elf",
           "sha256": "a07b68f9df11dc54a211aa0c138893b531ec25ef043a25c56670105d253f5a3e"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware.map",
           "sha256": "b942db471f8be06a02af1dee6abf01f5d75cd8390c5a4861e7d32cdacab23435"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware-20261209-174821.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/eva-diagnostic-on/firmware-20261209-174821.bin",
           "sha256": "68288638b0a80e94badfd30aa7d376a2f7d64042e1c78a3bfac3f7df39f11e37"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-diagnostic-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/eva-diagnostic-on/manifest.json",
         "flash": 231876,
         "ram": 19124,
         "eligible": true
@@ -18277,18 +18277,18 @@
         "final_gcc_macros_identical": true,
         "linked_sections_remeasured": true,
         "elf": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware-20261209-173959.elf",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware-20261209-173959.elf",
           "sha256": "3f881def804a1b11cf733b28a59753da2aa1678b36d7b2f4b4b47f60397977dc"
         },
         "map": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware.map",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware.map",
           "sha256": "2f54e9aca79618b11b291ce9ad2d30bc17b8a78f6987b48ab1f85344121f50db"
         },
         "bin": {
-          "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware-20261209-173959.bin",
+          "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/builds/sd-diagnostic-on/firmware-20261209-173959.bin",
           "sha256": "207dd90ece848b5fa162bbc296a2cd7d3378e18685e643dd23b180cb04d532df"
         },
-        "original_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-diagnostic-on/manifest.json",
+        "original_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/validated/sd-diagnostic-on/manifest.json",
         "flash": 252504,
         "ram": 24048,
         "eligible": false
@@ -18640,7 +18640,7 @@
         "repackaged_from_exact_compiled_artifact": true,
         "original_bin_sha256": "18a2db310ffa44a04e62825a01585a1010caed606772031e9210e8c2026d4764"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "eva-before-current-adjustment": {
@@ -18980,7 +18980,7 @@
         "repackaged_from_exact_compiled_artifact": true,
         "original_bin_sha256": "68288638b0a80e94badfd30aa7d376a2f7d64042e1c78a3bfac3f7df39f11e37"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "sd-before-current-adjustment": {
@@ -19294,7 +19294,7 @@
         "repackaged_from_exact_compiled_artifact": true,
         "original_bin_sha256": "207dd90ece848b5fa162bbc296a2cd7d3378e18685e643dd23b180cb04d532df"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "legacy-before-current-adjustment": {
@@ -19551,7 +19551,7 @@
         "configuration_evidence": "GCC final MarlinConfig.h, including HAL, post-conditionals and sanity checks; raw definitions plus compiler-expanded selected defaults.",
         "packaging_tools_source_commit": "429ffe7a895d09415eeda7fa53e4e916dff5214b"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "c14_sd-before-current-adjustment": {
@@ -19788,7 +19788,7 @@
         "configuration_evidence": "GCC final MarlinConfig.h, including HAL, post-conditionals and sanity checks; raw definitions plus compiler-expanded selected defaults.",
         "packaging_tools_source_commit": "89ff2ab22ea3626883c0d89679d1150af91ed2ea"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "c14_host-before-current-adjustment": {
@@ -20035,7 +20035,7 @@
         "configuration_evidence": "GCC final MarlinConfig.h, including HAL, post-conditionals and sanity checks; raw definitions plus compiler-expanded selected defaults.",
         "packaging_tools_source_commit": "2b8c6a1cd6566aafec011e98d51d97f699acaeb8"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     },
     "c14_pure-before-current-adjustment": {
@@ -20299,12 +20299,12 @@
         "configuration_evidence": "GCC final MarlinConfig.h, including HAL, post-conditionals and sanity checks; raw definitions plus compiler-expanded selected defaults.",
         "packaging_tools_source_commit": "f234756188771d02ed9de4d555e587ac74b2c639"
       },
-      "manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
+      "manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
       "classification": "HISTORICAL_PROFILE_LEVELING_DEBUG_ENABLED"
     }
   },
   "policy_adjustment": {
-    "original_phase3_provenance": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/BUILD_PROVENANCE.json",
+    "original_phase3_provenance": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/BUILD_PROVENANCE.json",
     "runtime_source_changed": false,
     "production_ref_changed": false,
     "manual_leveling_debug_preserved": true
