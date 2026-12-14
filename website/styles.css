@@ -113,3 +113,14 @@
  from{clip-path:circle(0 at var(--theme-wave-x) var(--theme-wave-y))}
  to{clip-path:circle(var(--theme-wave-radius) at var(--theme-wave-x) var(--theme-wave-y))}
 }
+
+/* Existing intro: board/source details share the current theme tokens. */
+.variant-selection{margin-top:-24px;margin-bottom:24px;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:14px}
+.variant-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:1.6}
+.variant-table caption{text-align:left;font-weight:800;font-size:13px;padding-bottom:10px;color:var(--ink)}
+.variant-table th,.variant-table td{vertical-align:top;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.variant-table thead th{color:var(--muted);font-size:10px}.variant-table tbody tr:last-child>*{border-bottom:0}
+.variant-table a{color:var(--teal);text-decoration:underline}.variant-table code,.published-packages code{font:inherit;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.variant-selection+.simple-note{margin-top:0}.published-packages p,.release-feature p{margin:8px 0 0}
+.published-packages ul{padding-left:18px}.visual-explainer .linkbar+h3{margin-top:23px}
+@media(max-width:425px){.variant-selection{padding:8px}.variant-table th,.variant-table td{padding:8px 4px;font-size:10.5px}}
