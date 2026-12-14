@@ -12,8 +12,8 @@ import types
 import unittest
 from test_c13_cleanup_protocol import ROOT, framebuffer
 
-PLUGIN=Path(os.environ.get('M9001_PLUGIN_ROOT','/home/shaka/Projects/Python/OctoPrint-LCD_E3V3SE'))
-MP=Path(os.environ.get('M9001_MEATPACK_PATH','/home/shaka/Projects/Python/OctoPrint-MeatPack/OctoPrint_MeatPack/meatpack.py'))
+PLUGIN=Path(os.environ.get('M9001_PLUGIN_ROOT',(str(Path.home()) + '/Projects/Python/OctoPrint-LCD_E3V3SE')))
+MP=Path(os.environ.get('M9001_MEATPACK_PATH',(str(Path.home()) + '/Projects/Python/OctoPrint-MeatPack/OctoPrint_MeatPack/meatpack.py')))
 package=types.ModuleType('cleanup_integration');package.__path__=[str(PLUGIN/'octoprint_LCD_E3V3SE')]
 sys.modules[package.__name__]=package
 drawing=importlib.import_module(package.__name__+'.drawing')
