@@ -3,144 +3,144 @@
     "name": "test_c13_cleanup_protocol",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_c13_cleanup_protocol.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_c13_cleanup_protocol.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_c13_cleanup_protocol.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_c13_cleanup_protocol.log"
   },
   {
     "name": "test_c13_cleanup_integration",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_c13_cleanup_integration.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_c13_cleanup_integration.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_c13_cleanup_integration.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_c13_cleanup_integration.log"
   },
   {
     "name": "test_c13_cleanup_ui",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_c13_cleanup_ui.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_c13_cleanup_ui.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_c13_cleanup_ui.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_c13_cleanup_ui.log"
   },
   {
     "name": "test_dwin_host_status",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_host_status.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_host_status.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_host_status.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_host_status.log"
   },
   {
     "name": "test_dwin_advanced_pause",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_advanced_pause.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_advanced_pause.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_advanced_pause.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_advanced_pause.log"
   },
   {
     "name": "test_dwin_pause_purge",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_pause_purge.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_pause_purge.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_pause_purge.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_pause_purge.log"
   },
   {
     "name": "test_dwin_thumbnail_progress",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_thumbnail_progress.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_thumbnail_progress.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_thumbnail_progress.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_thumbnail_progress.log"
   },
   {
     "name": "test_dwin_runout_owner",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_runout_owner.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_runout_owner.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_runout_owner.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_runout_owner.log"
   },
   {
     "name": "test_dwin_calibration_error",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_calibration_error.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_calibration_error.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_calibration_error.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_calibration_error.log"
   },
   {
     "name": "test_dwin_move_exit",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_dwin_move_exit.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_dwin_move_exit.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_dwin_move_exit.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_dwin_move_exit.log"
   },
   {
     "name": "test_autooffset_safety",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
-      "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/test/test_autooffset_safety.py"
+      "developer-home/.platformio/penv/bin/python3",
+      "archived-workspaces/c13-cleanup/test/test_autooffset_safety.py"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/test_autooffset_safety.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/test_autooffset_safety.log"
   },
   {
     "name": "profile",
     "returncode": 1,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
+      "developer-home/.platformio/penv/bin/python3",
       "buildroot/share/e3v3se/config_profile.py",
       "--profile",
       "c13_octoprint",
       "check"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/profile.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/profile.log"
   },
   {
     "name": "eeprom",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
+      "developer-home/.platformio/penv/bin/python3",
       "buildroot/share/e3v3se/check_eeprom_upgrade.py",
       "--ref",
       "244be9d8012cca3c4eb1efbfa084f1f9df0fa1d4",
       "--output",
       "docs/c13-cleanup/eeprom.json"
     ],
-    "cwd": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/eeprom.log"
+    "cwd": "developer-home/Projects/Marlin/Marlin_c13_octoprint",
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/eeprom.log"
   },
   {
     "name": "plugin_host",
     "returncode": 0,
     "command": [
-      "/home/shaka/.platformio/penv/bin/python3",
+      "developer-home/.platformio/penv/bin/python3",
       "-m",
       "unittest",
       "discover",
@@ -148,7 +148,7 @@
       "tests"
     ],
     "cwd": "/tmp/c13-pause-status/plugin-current",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/plugin_host.log"
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/plugin_host.log"
   },
   {
     "name": "plugin_frontend",
@@ -158,6 +158,6 @@
       "tests/test_purge_frontend.js"
     ],
     "cwd": "/tmp/c13-pause-status/plugin-current",
-    "log": "/home/shaka/Projects/Marlin/Marlin_c13_octoprint/.pio/c13-cleanup/logs/plugin_frontend.log"
+    "log": "archived-workspaces/c13-cleanup/.pio/c13-cleanup/logs/plugin_frontend.log"
   }
 ]
