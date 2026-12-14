@@ -4983,10 +4983,10 @@
       "ram_saved": 0,
       "before": "pure-before",
       "after": "pure-preheat",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-before/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-before/build.json",
         "sha256": "68ca02c97a12717156f5d11383bdefb1f99c067888969fa49b1283cc69a79358",
         "source_commit": "49732e6b9f95a0e6265501f5d50b4ada01ef62d2",
         "artifacts": {
@@ -4996,7 +4996,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-preheat/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-preheat/build.json",
         "sha256": "a0761b079fefa6277e8adc4de2ec67d7fc72bf5491a3db6427162cbacf2d1aed",
         "source_commit": "d1a6d4ef807426993c891ccfd84b502d66785ee1",
         "artifacts": {
@@ -5012,10 +5012,10 @@
       "ram_saved": 0,
       "before": "validated-before",
       "after": "validated-after",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-before/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-before/build.json",
         "sha256": "1a015588aad8519a14dec0b1a0b91ac73ba28c6a49ae6095d6ce0e13f6dcfe7b",
         "source_commit": "34d7606caefbde9b18133c0815fdc0aafa260e16",
         "artifacts": {
@@ -5025,7 +5025,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-after/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-after/build.json",
         "sha256": "98181802e0300d1d06bb6b66b4cbe1a07fbaa280eff41549f6ab58b6ecfde0f1",
         "source_commit": "34d7606caefbde9b18133c0815fdc0aafa260e16",
         "artifacts": {
@@ -5041,10 +5041,10 @@
       "ram_saved": 0,
       "before": "sd-before",
       "after": "sd-after",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-before/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-before/build.json",
         "sha256": "99a03479a67687d5a2006ac417c4f17c0412560d0abdff83b218b8ba32539a10",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5054,7 +5054,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-after/build.json",
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-after/build.json",
         "sha256": "5dc8ddc08c47fac7d8e23956fee6722464c2fc336e409e79954515de95fbe6f4",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5072,10 +5072,10 @@
       "after": "sd-dimensions-only",
       "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
       "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
         "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5086,7 +5086,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-dimensions-only/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-dimensions-only/build.json",
         "sha256": "0e6be653c351a7fc845e11e891ce389c63f197441ed2172964ce597874aea95d",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5105,10 +5105,10 @@
       "after": "sd-metadata-only",
       "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
       "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
         "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5119,7 +5119,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-metadata-only/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-metadata-only/build.json",
         "sha256": "af7363bfceb4a353d9a2921d492fdf1ae09c41c43162ad1e0c313afe091309d5",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5138,10 +5138,10 @@
       "after": "sd-aura-final",
       "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
       "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
         "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5152,7 +5152,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-final/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-final/build.json",
         "sha256": "58a1624cf8c892738ac5f066ffb38dfe6159f7b273fd5176283935cfe3cca98a",
         "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
         "artifacts": {
@@ -5171,10 +5171,10 @@
       "after": "legacy-aura-final",
       "before_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
       "after_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
-      "source": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "classification": "HISTORICAL_OPTIMIZATION",
       "before_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-original/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-original/build.json",
         "sha256": "af28ff27c19e8c9127b2db1d00d1c8a2cdde72bdb0e435664578f3a901a9a6ef",
         "source_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
         "artifacts": {
@@ -5185,7 +5185,7 @@
         }
       },
       "after_record": {
-        "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-final/build.json",
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-final/build.json",
         "sha256": "aafa1c29574772857e7ca821466aea4f3bb14c8a47842d36c8a352f4760c788e",
         "source_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
         "artifacts": {
@@ -5199,72 +5199,72 @@
   ],
   "source_references": [
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_PRODUCTION/README.md",
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/README.md",
       "sha256": "7883745ac39e2f5369bbfa44ebfcb2376d7a46b87e699fdcb667c24113f0c1e1",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_PRODUCTION/resources/all-builds.json",
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/resources/all-builds.json",
       "sha256": "144637f823b60f43d1b00e96a00d1bbc15d51319a51ccc93207ed36ea892c234",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/OPTIONAL_FEATURE_COSTS.md",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/OPTIONAL_FEATURE_COSTS.md",
       "sha256": "93dd972c4035af72ee2aed6b3bdd56386e1f0b444fd476ff9f20768765530693",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/feature-costs.json",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/feature-costs.json",
       "sha256": "ee507f936f37c0ebac6f5abf983331780fd43abd97b6c20ef1dcf1b368076e97",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/build-matrix.csv",
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/build-matrix.csv",
       "sha256": "e373aa168ab03177e012b917ab075409b97cd6413c8f597cf832abdeff2446b4",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/REPORT.md",
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/REPORT.md",
       "sha256": "798b6732a0f1149f888ac579be6383ace1bda0ee24b040a1f83086507e49bead",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
       "sha256": "ee57d2e185326befd60d10d92979104930033dd83fd035c657986d0a7a75bb2f",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_FOOTPRINT_AUDIT/EXECUTIVE_SUMMARY.md",
+      "path": "archived-research/AURA_Integration/SD_FOOTPRINT_AUDIT/EXECUTIVE_SUMMARY.md",
       "sha256": "a1936d2bb4985265817e70c78fde79cbc29950b52986ab3b94b7bd1133bcc010",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/ARM_MEMORY_COMPARISON.md",
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/ARM_MEMORY_COMPARISON.md",
       "sha256": "0ba283628222ce2cc131d5edaaf321cccfce3c35725bff5219937409fa82faee",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
       "sha256": "0432219c2a1abed03c4a009f271e1e894cdb8be75c0df9be78d5d7d4de650504",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/SD_M117_REGRESSION/REPORT.txt",
+      "path": "archived-research/AURA_Integration/SD_M117_REGRESSION/REPORT.txt",
       "sha256": "1ce054cd8d9a1fa0944dd149dd5ebf6bae59646a767d1ab1e9de3bc3922ffcab",
       "classification": "Historical research"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_01_INTEGRATION/EXECUTIVE_SUMMARY.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_01_INTEGRATION/EXECUTIVE_SUMMARY.txt",
       "sha256": "328114ea3db63b6faa6643c9abf6cd512853059c36c1041baf5d7a94214b005b",
       "classification": "Accepted integration evidence"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/VALIDATION_REPORT.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/VALIDATION_REPORT.txt",
       "sha256": "a0dc8dd242212ab46994a9254cdc69d9879d7d655c27e51d0888b398f2895e62",
       "classification": "Accepted integration evidence"
     },
     {
-      "path": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/FINAL_SD_DEFAULTS/ACCEPTANCE_REPORT.txt",
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/FINAL_SD_DEFAULTS/ACCEPTANCE_REPORT.txt",
       "sha256": "d7ef65ea3d831553e3a9b599ba4f3482507b44a5128d6ad9a6bc1b9c95a27f85",
       "classification": "Accepted integration evidence"
     }
@@ -5460,7 +5460,7 @@
     },
     "source_macro": "DEBUG_LEVELING_FEATURE",
     "manual_implementation_preserved": true,
-    "original_phase3_archive": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT",
+    "original_phase3_archive": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT",
     "current_policy_heads": {
       "pure": "4497d1056315317f6f32569303e503f84303e591",
       "eva": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a",
@@ -5481,8 +5481,8 @@
       "before_ram": 19124,
       "after_ram": 19096,
       "delta_ram": -28,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/report/manifest.json",
       "eligible": true,
       "margins": {
         "flash": 19860,
@@ -5499,8 +5499,8 @@
       "before_ram": 19124,
       "after_ram": 19096,
       "delta_ram": -28,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/report/manifest.json",
       "eligible": true,
       "margins": {
         "flash": 19868,
@@ -5517,8 +5517,8 @@
       "before_ram": 24048,
       "after_ram": 24024,
       "delta_ram": -24,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/report/manifest.json",
       "eligible": false,
       "margins": {
         "flash": -876,
@@ -5535,8 +5535,8 @@
       "before_ram": 28324,
       "after_ram": 28296,
       "delta_ram": -28,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/report/manifest.json",
       "eligible": false,
       "margins": {
         "flash": -19076,
@@ -5553,8 +5553,8 @@
       "before_ram": 22888,
       "after_ram": 22848,
       "delta_ram": -40,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/report/manifest.json",
       "eligible": true,
       "margins": null,
       "policy_head": "e94d631604cc5a739e090c8c59d4da8bfaadc17b"
@@ -5568,8 +5568,8 @@
       "before_ram": 23240,
       "after_ram": 23200,
       "delta_ram": -40,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/report/manifest.json",
       "eligible": true,
       "margins": null,
       "policy_head": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac"
@@ -5583,8 +5583,8 @@
       "before_ram": 17592,
       "after_ram": 17560,
       "delta_ram": -32,
-      "before_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
-      "after_manifest": "/home/shaka/Projects/Marlin/Artifacts/TMC_Research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/report/manifest.json",
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/report/manifest.json",
       "eligible": true,
       "margins": null,
       "policy_head": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4"
