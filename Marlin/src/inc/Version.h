@@ -25,7 +25,7 @@
  * Release version. Leave the Marlin version or apply a custom scheme.
  */
 #ifndef SHORT_BUILD_VERSION
-  #define SHORT_BUILD_VERSION "v2.1.x Krasnaya 6"
+  #define SHORT_BUILD_VERSION "v2.1.x Krasnaya 7"
 #endif
 
 /**
@@ -42,7 +42,7 @@
  * version was tagged.
  */
 #ifndef STRING_DISTRIBUTION_DATE
-  #define STRING_DISTRIBUTION_DATE "2026-11-15"
+  #define STRING_DISTRIBUTION_DATE "2026-12-14"
 #endif
 
 /**

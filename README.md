@@ -82,7 +82,7 @@ Use `M900 K…` for PA, `M9002` for status and `M9002 S1 T…` for a 0.002–0.0
 
 AURA is available as an optional feature for supported C13 firmware variants.
 
-Its architecture, mathematical foundations, development history and validation methodology are covered in the dedicated AURA technical documentation. **The public Wiki article is in preparation.**
+Its architecture, mathematical foundations, development history and validation methodology are covered in [AURA — Rethinking Extrusion on the Ender-3 V3 SE](https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE/wiki/AURA-Rethinking-Extrusion-on-the-Ender-3-V3-SE).
 
 ```mermaid
 flowchart LR
@@ -106,7 +106,7 @@ Conceptual architecture, not a measured waveform. [C13 Pure, EVA-01 and standalo
 
 | Item | This branch |
 | --- | --- |
-| Firmware identity | `v2.1.x Krasnaya 6` ([Version.h](Marlin/src/inc/Version.h)) |
+| Firmware identity | `v2.1.x Krasnaya 7` ([Version.h](Marlin/src/inc/Version.h)) |
 | Board / compilation target | `BOARD_CREALITY_V3_GD303`; STM32F103RE-class target (tested C13 hardware: GD32F303RET6) |
 | PlatformIO / profile | `STM32F103RET6_creality` / `c13_sd` |
 | Printing mode | Standalone SD |
@@ -160,7 +160,7 @@ Lightweight `M9002` status is part of an AURA build; `AURA_DIAGNOSTICS` adds opt
 
 Start at the [user guide](https://navaismo.github.io/Marlin_bugfix_2.1_E3V3SE/) for published firmware and installation instructions. The distribution model is precompiled Production firmware for supported configurations, with Diagnostic, Development and custom selections through GitHub Actions.
 
-**Precompiled AURA firmware has not yet been published.** The existing [Zelyonaya_1 downloads](https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE/releases/tag/Zelyonaya_1) are older C13 firmware/theme bundles. Enabling AURA in a source or workflow build is an explicit choice; source defaults remain OFF.
+Choose firmware by board, printing mode and the explicit **AURA OFF/ON** label in [Releases](https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE/releases). AURA ON applies only to eligible C13 standalone SD, Pure OctoPrint and EVA01 builds; C14 and combined SD/host do not support AURA. Source defaults remain OFF. The older [Zelyonaya_1 bundles](https://github.com/navaismo/Marlin_bugfix_2.1_E3V3SE/releases/tag/Zelyonaya_1) contain C13 firmware; they are not C14 downloads.
 
 ## Optional features and measured memory footprint
 
