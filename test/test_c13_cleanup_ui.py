@@ -8,7 +8,7 @@ from test_dwin_input_shaping import function
 ROOT=Path(__file__).resolve().parents[1]
 DWIN=ROOT/'Marlin/src/lcd/dwin/creality/dwin.cpp'
 s=DWIN.read_text()
-base=subprocess.check_output(['git','show','244be9d8012cca3c4eb1efbfa084f1f9df0fa1d4:Marlin/src/lcd/dwin/creality/dwin.cpp'],cwd=ROOT,text=True)
+base=subprocess.check_output(['git','show','709b1142df:Marlin/src/lcd/dwin/creality/dwin.cpp'],cwd=ROOT,text=True)
 # These native implementations must stay byte-for-byte intact.
 for name in ('Draw_ThumbTune_Menu','HMI_ThumbTune','ThumbPopup_PauseOrStop',
              'HMI_MainMenu'):
