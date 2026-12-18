@@ -885,6 +885,7 @@ void Marlin::idle(const bool no_stepper_sleep/*=false*/) {
 
   // Manage Fixed-time Motion Control
   TERN_(FT_MOTION, ftMotion.loop());
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_idle());
   TERN_(M9001_DRAW_PROTOCOL, LcdDraw::tick());
 
   // Handle UI input / draw events

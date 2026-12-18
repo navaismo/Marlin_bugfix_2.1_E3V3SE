@@ -1,0 +1,62 @@
+{
+  "policy_candidates_verified": 7,
+  "research_policy_verified": true,
+  "only_removed_workflow_input": "leveling_debug",
+  "only_changed_diagnostic_feature": "DEBUG_LEVELING_FEATURE",
+  "production_development_and_manual_equivalence_controls": 15,
+  "targeted_links": 11,
+  "profile_comparisons": [
+    {
+      "role": "pure",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "eva",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "sd",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "legacy",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "c14_sd",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "c14_host",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    },
+    {
+      "role": "c14_pure",
+      "effective_changed_macro": "DEBUG_LEVELING_FEATURE only",
+      "gate_matches_exit_and_payload": true,
+      "vector_verified": true
+    }
+  ],
+  "workflow_recipes_verified": 22,
+  "original_phase3_files_verified": 1020,
+  "original_charts_preserved": 14,
+  "memory_and_user_freedom_section_unchanged": true,
+  "runtime_algorithms_and_safety_source_unchanged": true,
+  "blv_and_mesh_serial_symbols_present_with_debug_off": true,
+  "bed_level_visualizer_native_test": "Pass (6x6, 2x2, 3x9, 9x3, 11x11, pacing, QR and disabled menu)",
+  "all_unauthorized_refs_and_local_edits_preserved": true,
+  "no_production_ref_updates": true,
+  "no_physical_test_or_hosted_workflow_claimed": true
+}

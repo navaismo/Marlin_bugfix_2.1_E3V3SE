@@ -58,6 +58,10 @@ void ft_config_t::update_shaping_params() { TERN_(HAS_FTM_SHAPING, ftMotion.upda
 // Variables.
 //-----------------------------------------------------------------
 
+#if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+  #include "../e3v3se/aura/FTMotionState.inc"
+#endif
+
 // Public variables.
 
 ft_config_t FTMotion::cfg;
@@ -186,6 +190,7 @@ void FTMotion::loop() {
   if (!using_resonance) {
     if (stepper.abort_current_block) {
       discard_planner_block_protected();
+      TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_diagnostics.event(e3v3se::PipelineEvent::Cancel));
       reset();
       currentGenerator->planRunout(0.0f);   // Reset generator state
       stepper.abort_current_block = false;  // Abort finished.
@@ -194,7 +199,8 @@ void FTMotion::loop() {
   }
 
   // Set busy status for use by planner.busy()
-  busy = stepping.is_busy();
+  busy = stepping.is_busy() TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, || stepper.experimental_e_busy());
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.expire_clock(DWT->CYCCNT));
 }
 
 #if HAS_FTM_SHAPING
@@ -242,6 +248,7 @@ void FTMotion::reset() {
   tau = 0;
   stepping.reset();
   shaping.reset();
+  TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, fill_experimental_e_delay(0); reset_experimental_pa(endPos_prevBlock));
   fastForwardUntilMotion = true;
   TERN_(FTM_SMOOTHING, smoothing.reset(););
 
@@ -287,7 +294,7 @@ uint32_t FTMotion::calc_runout_samples() {
     SHAPED_MAP(_DELAY_ADD)
     #undef _DELAY_ADD
   #endif
-  return delay.large();
+  return delay.large() + TERN(EXPERIMENTAL_EXTRUDER_ENGINE, (experimental_pa_active() ? 2 * experimental_pa.half : 0), 0);
 }
 
 /**
@@ -428,6 +435,10 @@ bool FTMotion::plan_next_block() {
 
     currentGenerator->plan(current_block->entry_speed, current_block->exit_speed,
                            current_block->acceleration, current_block->nominal_speed, totalLength);
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      auto &pd = e3v3se::pipeline_diagnostics;
+      ++pd.block; pd.duration = currentGenerator->getTotalDuration(); pd.state = 1;
+    #endif
     endPos_prevBlock += moveDist;
 
     TERN_(FTM_HAS_LIN_ADVANCE, use_advance_lead = current_block->use_advance_lead);
@@ -480,6 +491,12 @@ bool FTMotion::plan_next_block() {
 
     // Offset linear advance previous position
     prev_traj_e += offset;
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      experimental_e_delay.offset(offset);
+      experimental_pa.offset_e(offset);
+      TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_diagnostics.offset(offset));
+      TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.last_position += offset);
+    #endif
 
     // Make sure the difference is accounted-for in the past
     last_target_traj.e += offset;
@@ -496,11 +513,13 @@ xyze_float_t FTMotion::calc_traj_point(const float dist) {
   #define _SET_TRAJ(q) traj_coords.q = startPos.q + ratio.q * dist;
   LOGICAL_AXIS_MAP_LC(_SET_TRAJ);
 
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::extrusion_diagnostics.nominal = traj_coords.e);
+
   #if FTM_HAS_LIN_ADVANCE
     float traj_e = traj_coords.e;
 
     // Apply LA/NLE only to printing (not retract/unretract) blocks
-    if (use_advance_lead) {
+    if (use_advance_lead TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, && !experimental_mode)) {
       const float traj_e_delta = traj_e - prev_traj_e; // Extruder delta in mm, always positive for use_advance_lead (printing moves)
       const float e_rate = traj_e_delta * (FTM_FS);    // Extruder velocity in mm/s
 
@@ -520,6 +539,9 @@ xyze_float_t FTMotion::calc_traj_point(const float dist) {
       #endif
     }
 
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      #include "../e3v3se/aura/FTMotionCompensate.inc"
+    #endif
     prev_traj_e = traj_e;
 
   #endif // FTM_HAS_LIN_ADVANCE
@@ -620,10 +642,26 @@ xyze_float_t FTMotion::calc_traj_point(const float dist) {
     #define _SHAPE(A) _shape(_AXIS(A), shaping.A OPTARG(FTM_SMOOTHING, smoothing.A));
     SHAPED_MAP(_SHAPE);
 
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      // Same group delay as an E NONE shaper, after pressure compensation.
+      // No new trajectory/lookahead buffer and no change to stored FTConfig.
+      const uint32_t e_delay = ftMotion.cfg.axis_sync_enabled
+        ? max_total_delay - TERN0(FTM_SMOOTHING, smoothing.E.delay_samples) : 0;
+      traj_coords.e = experimental_e_delay.sample(traj_coords.e, shaping.zi_idx, e_delay);
+    #endif
+
     if (++shaping.zi_idx == ftm_zmax) shaping.zi_idx = 0;
 
   #endif // HAS_FTM_SHAPING
 
+  #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+    if (experimental_pa_active()) experimental_pa.sample(traj_coords.pos);
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      auto &d = e3v3se::extrusion_diagnostics;
+      d.compensated = traj_coords.e;
+    #endif
+
+  #endif
   return traj_coords;
 }
 
@@ -684,6 +722,10 @@ void FTMotion::fill_stepper_plan_buffer() {
       if (!plan_available) return;
       total_duration = currentGenerator->getTotalDuration();
     }
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      e3v3se::pipeline_diagnostics.state = 2;
+      e3v3se::pipeline_diagnostics.remaining = total_duration - tau;
+    #endif
     tau += FTM_TS; // (s) Time since start of block
 
     // Get distance from trajectory generator

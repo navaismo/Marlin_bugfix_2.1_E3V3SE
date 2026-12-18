@@ -595,7 +595,7 @@ class Stepper {
     static void isr();
 
     // Run the stepper events that are due. Return ticks until the next event.
-    static hal_timer_t isr_events();
+    static hal_timer_t isr_events(const hal_timer_t max_interval=HAL_TIMER_TYPE_MAX);
 
     #if HAS_STANDARD_MOTION
       // The stepper pulse ISR phase
@@ -812,6 +812,9 @@ class Stepper {
     #if ENABLED(FT_MOTION)
       // Set current position in steps when reset flag is set in M493 and planner already synchronized
       static void ftMotion_syncPosition();
+      #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+        static bool experimental_e_busy();
+      #endif
     #endif
 
     #if HAS_ZV_SHAPING

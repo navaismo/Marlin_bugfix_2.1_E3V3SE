@@ -241,7 +241,7 @@ typedef struct Stepping {
   //
 
   FORCE_INLINE bool is_busy() {
-    return !(is_empty() && ticks_left_in_frame_fp == 0);
+    return !(is_empty() && ticks_left_in_frame_fp == 0 TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, && !step_bits));
   }
 
   FORCE_INLINE bool is_empty() {

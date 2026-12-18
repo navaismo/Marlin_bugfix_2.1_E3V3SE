@@ -44,6 +44,9 @@
   #include "ft_motion/smoothing.h"
 #endif
 #include "ft_motion/stepping.h"
+#if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+  #include "../e3v3se/aura/Diagnostics.h"
+#endif
 
 #define FTM_VERSION   2   // Change version when hosts need to know
 
@@ -252,6 +255,10 @@ typedef struct FTConfig {
 /**
  * FTMotion - Singleton class encapsulating Fixed Time Motion
  */
+#if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+  #include "../e3v3se/aura/PipelineDiagnostics.h"
+#endif
+
 class FTMotion {
 
   public:
@@ -278,6 +285,16 @@ class FTMotion {
 
     static AxisBits moving_axis_flags,                    // These axes are moving in the planner block being processed
                     axis_move_dir;                        // ...in these directions
+
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      // Retimed NONE-shaper history is separate from persisted FTConfig.
+      static void fill_experimental_e_delay(const float position);
+      static bool experimental_pa_active();
+      static uint8_t experimental_pa_mode();
+      static float experimental_smooth_time();
+      static bool set_experimental_pa(const uint8_t mode, const float seconds);
+      static void reset_experimental_pa(const xyze_float_t &p);
+    #endif
 
     // Public methods
     static void init();
@@ -330,6 +347,12 @@ class FTMotion {
         _TOSTEPS_q16(u, U_AXIS), _TOSTEPS_q16(v, V_AXIS), _TOSTEPS_q16(w, W_AXIS)
       );
       #undef _TOSTEPS_q16
+      #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+        #include "../e3v3se/aura/FTMotionObserve.inc"
+      #endif
+      #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+        e3v3se::pipeline_diagnostics.target_sample(e3v3se::extrusion_diagnostics.nominal, e3v3se::extrusion_diagnostics.compensated, traj_coords.e, experimental_pa_active() ? uint16_t(experimental_smooth_time() * FTM_FS) : 0);
+      #endif
       stepping.enqueue(next_steps_q48_16);
     }
 
@@ -414,6 +437,7 @@ class FTMotion {
       // so set all shaping buffers to current position in case the new smoothing/shaping
       // parameters force input shaping to look in a past position for echoes.
       shaping.fill(endPos_prevBlock);
+      TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, fill_experimental_e_delay(endPos_prevBlock.e); reset_experimental_pa(endPos_prevBlock));
       TERN_(FTM_SMOOTHING, smoothing.fill(endPos_prevBlock));
       fastForwardUntilMotion = true;
     }

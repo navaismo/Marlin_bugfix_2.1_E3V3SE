@@ -1,0 +1,5593 @@
+{
+  "schema_version": 1,
+  "units": "bytes",
+  "flash_method": ".text + .rodata + .data",
+  "static_ram_method": ".data + .bss",
+  "guardrails": {
+    "C13": {
+      "flash": 241172,
+      "static_ram": 26214
+    },
+    "C14": null
+  },
+  "reference": "Pure C13 AURA ON matched Production 217572/18732; SD references 238308/23660. FT/driver/shaping use explicit AURA OFF pairs. See each pair.",
+  "features": [
+    {
+      "id": "aura",
+      "name": "AURA",
+      "purpose": "Independent extrusion execution with centered triangular pressure advance.",
+      "macros": [
+        "AURA"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "FT Motion; C13 standalone-E, UART, TMC_DEBUG and pulse policy; conventional LA excluded.",
+      "flash_bytes": 8896,
+      "static_ram_bytes": 1196,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 FT Hybrid; mandatory AURA hardware/debug policy included",
+      "pair": {
+        "off": "pure-production-off",
+        "on": "pure-production-on"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "aura": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 8896,
+          "static_ram_bytes": 1196,
+          "pair": {
+            "off": "pure-production-off",
+            "on": "pure-production-on"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "MEASURED",
+          "flash_bytes": 8888,
+          "static_ram_bytes": 1196,
+          "pair": {
+            "off": "eva-production-off",
+            "on": "eva-production-on"
+          }
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 8880,
+          "static_ram_bytes": 1196,
+          "pair": {
+            "off": "sd-production-off",
+            "on": "sd-production-on"
+          }
+        },
+        "c13_octoprint": {
+          "status": "N/A"
+        },
+        "c14_sd": {
+          "status": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "aura_diagnostics",
+      "name": "AURA diagnostics",
+      "purpose": "Extended counters for troubleshooting AURA.",
+      "macros": [
+        "AURA_DIAGNOSTICS"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "AURA ON; lightweight M9002 status remains when counters are OFF.",
+      "flash_bytes": 3740,
+      "static_ram_bytes": 364,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; leveling diagnostics OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-aura_diagnostics"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "aura_diagnostics": [
+          "Auto",
+          "On"
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 3740,
+          "static_ram_bytes": 364,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-aura_diagnostics"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "N/A"
+        },
+        "c14_sd": {
+          "status": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "d_routine_auto_offset",
+      "name": "Auto Z Offset \u2014 Delta",
+      "purpose": "Select the Delta-pattern automatic Z-offset routine.",
+      "macros": [
+        "D_ROUTINE_AUTO_OFFSET"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Shared mandatory probe/HX711 code remains; marginal cost does not represent the full probe subsystem.",
+      "flash_bytes": 0,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; shared probe implementation retained",
+      "pair": {
+        "off": "pure-cost-d_routine_auto_offset",
+        "on": "pure-production-on"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "d_routine_auto_offset": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 0,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "pure-cost-d_routine_auto_offset",
+            "on": "pure-production-on"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "x_routine_auto_offset",
+      "name": "Auto Z Offset \u2014 X",
+      "purpose": "Select the X-pattern automatic Z-offset routine.",
+      "macros": [
+        "X_ROUTINE_AUTO_OFFSET"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Shared probe/HX711 subsystem; no recalibration or EEPROM reset occurs.",
+      "flash_bytes": 16,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-x_routine_auto_offset"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "x_routine_auto_offset": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 16,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-x_routine_auto_offset"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "bed_level_visualizer",
+      "name": "Bed Level Visualizer",
+      "purpose": "Inspect the colored mesh, assessment and QR from Leveling.",
+      "macros": [
+        "BED_LEVEL_VISUALIZER"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Existing leveling mesh and DWIN; optional LCD helpers share code.",
+      "flash_bytes": 5176,
+      "static_ram_bytes": 304,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-bed_level_visualizer"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "bed_level_visualizer": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 5176,
+          "static_ram_bytes": 304,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-bed_level_visualizer"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "e3v3se_ignore_bed_mintemp",
+      "name": "Bed MINTEMP override",
+      "purpose": "Existing option bypassing only the bed minimum-temperature check.",
+      "macros": [
+        "E3V3SE_IGNORE_BED_MINTEMP"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Inventory control only, default OFF; never a memory-saving recommendation.",
+      "flash_bytes": -24,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; inventory only, not recommended",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-e3v3se_ignore_bed_mintemp"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "e3v3se_ignore_bed_mintemp": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": -24,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-e3v3se_ignore_bed_mintemp"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "env",
+      "name": "Build environment",
+      "purpose": "Select the supported board/compiler environment.",
+      "macros": [],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F103RET6_creality",
+          "type": "choice"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F103RET6_creality",
+          "type": "choice"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F103RET6_creality",
+          "type": "choice"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F103RET6_creality",
+          "type": "choice"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F401RE_creality",
+          "type": "choice"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F401RE_creality",
+          "type": "choice"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "STM32F401RE_creality",
+          "type": "choice"
+        }
+      },
+      "dependencies": "Configuration selector; no universal marginal feature cost.",
+      "flash_bytes": null,
+      "static_ram_bytes": null,
+      "measurement_status": "SELECTOR",
+      "cost_scope": null,
+      "pair": null,
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTOR"
+        },
+        "c13_sd": {
+          "status": "SELECTOR"
+        },
+        "c13_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c14_sd": {
+          "status": "SELECTOR"
+        },
+        "c14_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTOR"
+        }
+      }
+    },
+    {
+      "id": "build_profile",
+      "name": "Build profile",
+      "purpose": "Select Production, Diagnostic or Development presets.",
+      "macros": [],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Production",
+          "type": "choice"
+        }
+      },
+      "dependencies": "Configuration selector; compare complete resolved builds rather than assigning a universal feature cost.",
+      "flash_bytes": null,
+      "static_ram_bytes": null,
+      "measurement_status": "SELECTOR",
+      "cost_scope": null,
+      "pair": null,
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTOR"
+        },
+        "c13_sd": {
+          "status": "SELECTOR"
+        },
+        "c13_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c14_sd": {
+          "status": "SELECTOR"
+        },
+        "c14_octoprint": {
+          "status": "SELECTOR"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTOR"
+        }
+      }
+    },
+    {
+      "id": "dwin_custom_extrude",
+      "name": "Custom Extrude menu",
+      "purpose": "Edit custom extrusion lengths from the LCD.",
+      "macros": [
+        "DWIN_CUSTOM_EXTRUDE"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "DWIN menu; ordinary extrusion remains without the extra menu.",
+      "flash_bytes": 1584,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; other optional menus OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-dwin_custom_extrude"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "dwin_custom_extrude": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 1584,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-dwin_custom_extrude"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 1576,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-cost-dwin_custom_extrude"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "driver_debug",
+      "name": "Driver debugging",
+      "purpose": "TMC_DEBUG register diagnostics and M122.",
+      "macros": [
+        "TMC_DEBUG"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        }
+      },
+      "dependencies": "Mandatory with AURA; marginal standalone measurement uses AURA OFF.",
+      "flash_bytes": 8200,
+      "static_ram_bytes": 8,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA OFF; TMC_DEBUG only",
+      "pair": {
+        "off": "pure-production-off",
+        "on": "pure-cost-driver_debug"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "driver_debug": [
+          null,
+          "On"
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 8200,
+          "static_ram_bytes": 8,
+          "pair": {
+            "off": "pure-production-off",
+            "on": "pure-cost-driver_debug"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "extra_preheat_labels",
+      "name": "Extra Preheat Labels",
+      "purpose": "Add the extra material presets.",
+      "macros": [
+        "EXTRA_PREHEAT_LABELS"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Optional stored presets; existing EEPROM compatibility rules still apply.",
+      "flash_bytes": 1664,
+      "static_ram_bytes": 16,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; other optional menus OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-extra_preheat_labels"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "extra_preheat_labels": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 1664,
+          "static_ram_bytes": 16,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-extra_preheat_labels"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 1672,
+          "static_ram_bytes": 16,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-cost-extra_preheat_labels"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "ft_motion",
+      "name": "FT Motion",
+      "purpose": "Fixed-time motion, shaping and pressure compensation.",
+      "macros": [
+        "FT_MOTION"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Required by AURA and Pinput; incompatible with the legacy LCD shaping menu; Standard Motion remains compiled.",
+      "flash_bytes": 15772,
+      "static_ram_bytes": 4132,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA OFF; configured FT shapers/buffers/trajectory support included",
+      "pair": {
+        "off": "pure-ft-off",
+        "on": "pure-production-off"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "ft_motion": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 15772,
+          "static_ram_bytes": 4132,
+          "pair": {
+            "off": "pure-ft-off",
+            "on": "pure-production-off"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "dwin_dimm_menu",
+      "name": "LCD Dimmer menu",
+      "purpose": "Configure LCD brightness and dimming.",
+      "macros": [
+        "DWIN_DIMM_MENU"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "DWIN; optional menus share rendering helpers.",
+      "flash_bytes": 816,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; other optional menus OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-dwin_dimm_menu"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "dwin_dimm_menu": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 816,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-dwin_dimm_menu"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 816,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-cost-dwin_dimm_menu"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "dwin_input_shaping_menu",
+      "name": "LCD Input Shaping menu",
+      "purpose": "Edit legacy M593 X/Y input shaping.",
+      "macros": [
+        "DWIN_INPUT_SHAPING_MENU"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "FT Motion and AURA must be OFF; includes legacy X/Y shapers and their queues.",
+      "flash_bytes": 4624,
+      "static_ram_bytes": 5100,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA OFF, FT OFF; menu and X/Y legacy queues included",
+      "pair": {
+        "off": "pure-ft-off",
+        "on": "pure-legacy-shaping"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "dwin_input_shaping_menu": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 4624,
+          "static_ram_bytes": 5100,
+          "pair": {
+            "off": "pure-ft-off",
+            "on": "pure-legacy-shaping"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "dwin_skew_menu",
+      "name": "LCD Skew menu",
+      "purpose": "Calculate skew correction from LCD measurements.",
+      "macros": [
+        "DWIN_SKEW_MENU"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Derives SKEW_CORRECTION; table cost includes correction unless already present.",
+      "flash_bytes": 5488,
+      "static_ram_bytes": 36,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; correction plus LCD menu package",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-dwin_skew_menu-with-correction"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "dwin_skew_menu": [
+          false,
+          true
+        ],
+        "skew_correction": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "SKEW_CORRECTION",
+          "value": true,
+          "reason": "DWIN_SKEW_MENU",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 5488,
+          "static_ram_bytes": 36,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-dwin_skew_menu-with-correction"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "dwin_render_thumbnail",
+      "name": "LCD Thumbnail rendering",
+      "purpose": "Render G-code thumbnails and supported metadata.",
+      "macros": [
+        "DWIN_RENDER_THUMBNAIL"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "Selectable in SD/legacy/C14 host workflows; fixed ON in Pure/EVA host architecture.",
+      "flash_bytes": 6116,
+      "static_ram_bytes": 3540,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Standalone SD C13 AURA ON; thumbnail package",
+      "pair": {
+        "off": "sd-cost-dwin_render_thumbnail",
+        "on": "sd-production-on"
+      },
+      "measured_target": "c13_sd",
+      "requested_option_diff": {
+        "dwin_render_thumbnail": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 6116,
+          "static_ram_bytes": 3540,
+          "pair": {
+            "off": "sd-cost-dwin_render_thumbnail",
+            "on": "sd-production-on"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "dwin_zhome_menu",
+      "name": "LCD Z Home menu",
+      "purpose": "Edit the post-homing Z height.",
+      "macros": [
+        "DWIN_ZHOME_MENU"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Optional stored field; selected configurations may have different EEPROM layouts.",
+      "flash_bytes": 564,
+      "static_ram_bytes": 4,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; other optional menus OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-dwin_zhome_menu"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "dwin_zhome_menu": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 564,
+          "static_ram_bytes": 4,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-dwin_zhome_menu"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 556,
+          "static_ram_bytes": 4,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-cost-dwin_zhome_menu"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "meatpack",
+      "name": "MeatPack",
+      "purpose": "Compress host serial G-code traffic.",
+      "macros": [
+        "MEATPACK_ON_SERIAL_PORT_1"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Serial protocol support; not a motion engine.",
+      "flash_bytes": 816,
+      "static_ram_bytes": 40,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; MeatPack ON minus OFF",
+      "pair": {
+        "off": "pure-cost-meatpack",
+        "on": "pure-production-on"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "meatpack": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 816,
+          "static_ram_bytes": 40,
+          "pair": {
+            "off": "pure-cost-meatpack",
+            "on": "pure-production-on"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "resonance_test",
+      "name": "Native resonance testing",
+      "purpose": "Generate native resonance calibration sweeps.",
+      "macros": [
+        "RESONANCE_TEST"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": "Auto",
+          "type": "choice"
+        }
+      },
+      "dependencies": "FT Motion calibration; independent from Pinput host events.",
+      "flash_bytes": 4544,
+      "static_ram_bytes": 192,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; native sweeps only",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-resonance_test"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "resonance_test": [
+          null,
+          "On"
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 4544,
+          "static_ram_bytes": 192,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-resonance_test"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "octoprint_plugin",
+      "name": "OctoPrint plugin integration",
+      "purpose": "Integrate host controls and printing status with the LCD.",
+      "macros": [
+        "OCTOPRINT_PLUGIN"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        },
+        "c13_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "FIXED",
+          "value": true,
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "Selectable legacy/host branches; fixed ON in Pure/EVA. Legacy OFF control currently fails compilation (HostPrint guard).",
+      "flash_bytes": null,
+      "static_ram_bytes": null,
+      "measurement_status": "UNMEASURED",
+      "cost_scope": "Legacy C13 SD + host; OFF control fails compilation",
+      "pair": {
+        "off": "legacy-cost-octoprint_plugin",
+        "on": "legacy-workflow-defaults"
+      },
+      "unmeasured_reason": "The requested OFF control fails compilation; no valid ON/OFF linked pair exists. See BUILD_PROVENANCE.json.",
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A"
+        },
+        "c13_sd": {
+          "status": "N/A"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "one_click_print",
+      "name": "One Click Print",
+      "purpose": "Preview/start the selected newest SD print.",
+      "macros": [
+        "ONE_CLICK_PRINT"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "Requires SD; unavailable in host-only Pure/EVA.",
+      "flash_bytes": 560,
+      "static_ram_bytes": 0,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Standalone SD C13 AURA ON",
+      "pair": {
+        "off": "sd-cost-one_click_print",
+        "on": "sd-production-on"
+      },
+      "measured_target": "c13_sd",
+      "requested_option_diff": {
+        "one_click_print": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 560,
+          "static_ram_bytes": 0,
+          "pair": {
+            "off": "sd-cost-one_click_print",
+            "on": "sd-production-on"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "pinput_resonance_events",
+      "name": "Pinput resonance events",
+      "purpose": "Correlate resonance sweeps with the host plugin.",
+      "macros": [
+        "PINPUT_RESONANCE_EVENTS"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Derives RESONANCE_TEST, FT_MOTION and EMERGENCY_PARSER. Package cost includes them unless already present.",
+      "flash_bytes": 16372,
+      "static_ram_bytes": 572,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; sweep generator and host package included",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-pinput_resonance_events"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "pinput_resonance_events": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "PINPUT_RESONANCE_EVENTS",
+          "changed": false
+        },
+        {
+          "macro": "RESONANCE_TEST",
+          "value": true,
+          "reason": "PINPUT_RESONANCE_EVENTS",
+          "changed": true
+        },
+        {
+          "macro": "EMERGENCY_PARSER",
+          "value": true,
+          "reason": "PINPUT_RESONANCE_EVENTS",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 16372,
+          "static_ram_bytes": 572,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-pinput_resonance_events"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "N/A"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "N/A"
+        },
+        "c14_octoprint": {
+          "status": "N/A"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "power_loss_recovery",
+      "name": "Power Loss Recovery",
+      "purpose": "Save SD recovery checkpoints and expose the advanced LCD menu.",
+      "macros": [
+        "POWER_LOSS_RECOVERY",
+        "DWIN_PLR_MENU"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A",
+          "workflow_default": "N/A"
+        }
+      },
+      "dependencies": "POWER_LOSS_RECOVERY + DWIN_PLR_MENU; SD only; memory and periodic IO costs are separate concerns.",
+      "flash_bytes": 6812,
+      "static_ram_bytes": 668,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Standalone SD C13 AURA ON; recovery plus LCD menu",
+      "pair": {
+        "off": "sd-production-on",
+        "on": "sd-cost-power_loss_recovery"
+      },
+      "measured_target": "c13_sd",
+      "requested_option_diff": {
+        "power_loss_recovery": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "POWER_LOSS_RECOVERY",
+          "value": true,
+          "reason": "DWIN_PLR_MENU",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "N/A"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "N/A"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 6812,
+          "static_ram_bytes": 668,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-cost-power_loss_recovery"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "N/A"
+        }
+      }
+    },
+    {
+      "id": "preheat_alert",
+      "name": "Preheat Alert",
+      "purpose": "Sound an alert when LCD preheating completes.",
+      "macros": [
+        "PREHEAT_ALERT"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Existing buzzer/DWIN support; independent of Print Done Sound.",
+      "flash_bytes": 472,
+      "static_ram_bytes": 8,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-preheat_alert"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "preheat_alert": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 472,
+          "static_ram_bytes": 8,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-preheat_alert"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "print_done_sound",
+      "name": "Print Done Sound",
+      "purpose": "Play completion audio with the validated B3 ordering.",
+      "macros": [
+        "DWIN_PRINT_DONE_SOUND"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": true,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "DWIN_LCD_BEEP derived; runtime sound switch starts OFF even when compiled in.",
+      "flash_bytes": 648,
+      "static_ram_bytes": 8,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Standalone SD C13 AURA ON; B3 and LCD sound support",
+      "pair": {
+        "off": "sd-production-on",
+        "on": "sd-production-sound"
+      },
+      "measured_target": "c13_sd",
+      "requested_option_diff": {
+        "print_done_sound": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "MEASURED",
+          "flash_bytes": 648,
+          "static_ram_bytes": 8,
+          "pair": {
+            "off": "sd-production-on",
+            "on": "sd-production-sound"
+          }
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    },
+    {
+      "id": "skew_correction",
+      "name": "Skew Correction",
+      "purpose": "Apply configured geometric skew compensation.",
+      "macros": [
+        "SKEW_CORRECTION"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c13_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_sd": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        },
+        "c14_pure_octoprint": {
+          "status": "SELECTABLE",
+          "workflow_default": false,
+          "type": "boolean"
+        }
+      },
+      "dependencies": "Underlying transformation is also required by the optional Skew menu.",
+      "flash_bytes": 1400,
+      "static_ram_bytes": 12,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; LCD Skew menu OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-skew_correction"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "skew_correction": [
+          false,
+          true
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 1400,
+          "static_ram_bytes": 12,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-skew_correction"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED"
+        }
+      }
+    }
+  ],
+  "footprints": [
+    {
+      "id": "pure-production-on",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 217572,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23600,
+        "ram": 7482
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "pure-production-off",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 208676,
+      "ram": 17536,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 32496,
+        "ram": 8678
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "eva-production-on",
+      "target": "c13_octorpint_cleanu_eva01",
+      "profile": "Production",
+      "aura": true,
+      "flash": 217564,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23608,
+        "ram": 7482
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "eva-production-off",
+      "target": "c13_octorpint_cleanu_eva01",
+      "profile": "Production",
+      "aura": false,
+      "flash": 208676,
+      "ram": 17536,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 32496,
+        "ram": 8678
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-production-on",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 238308,
+      "ram": 23660,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 2864,
+        "ram": 2554
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-production-off",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": false,
+      "flash": 229428,
+      "ram": 22464,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 11744,
+        "ram": 3750
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-production-sound",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 238956,
+      "ram": 23668,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 2216,
+        "ram": 2546
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "pure-diagnostic-on",
+      "target": "c13_pure_octoprint",
+      "profile": "Diagnostic",
+      "aura": true,
+      "flash": 221312,
+      "ram": 19096,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 19860,
+        "ram": 7118
+      },
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "eva-diagnostic-on",
+      "target": "c13_octorpint_cleanu_eva01",
+      "profile": "Diagnostic",
+      "aura": true,
+      "flash": 221304,
+      "ram": 19096,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 19868,
+        "ram": 7118
+      },
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "pure-development-pinput",
+      "target": "c13_pure_octoprint",
+      "profile": "Development",
+      "aura": true,
+      "flash": 237972,
+      "ram": 19668,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 3200,
+        "ram": 6546
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-diagnostic-on",
+      "target": "c13_sd",
+      "profile": "Diagnostic",
+      "aura": true,
+      "flash": 242048,
+      "ram": 24024,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -876,
+        "ram": 2190
+      },
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "legacy-workflow-defaults",
+      "target": "c13_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 252260,
+      "ram": 28284,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -11088,
+        "ram": -2070
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "c14-sd-production",
+      "target": "c14_sd",
+      "profile": "Production",
+      "aura": false,
+      "flash": 242688,
+      "ram": 22836,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "c14-host-production",
+      "target": "c14_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 246960,
+      "ram": 23188,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "c14-pure-production",
+      "target": "c14_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 210888,
+      "ram": 17548,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-overbudget-options",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 254928,
+      "ram": 24664,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -13756,
+        "ram": 1550
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "sd-workflow-defaults-on",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 242992,
+      "ram": 23680,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -1820,
+        "ram": 2534
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "pure-workflow-defaults-on",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 222296,
+      "ram": 18752,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 18876,
+        "ram": 7462
+      },
+      "kind": "VERIFIED_REUSE"
+    },
+    {
+      "id": "pure-cost-aura_diagnostics",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 221312,
+      "ram": 19096,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 19860,
+        "ram": 7118
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-leveling_debug",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 228172,
+      "ram": 18756,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 13000,
+        "ram": 7458
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-resonance_test",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 222116,
+      "ram": 18924,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 19056,
+        "ram": 7290
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-pinput_resonance_events",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 233944,
+      "ram": 19304,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 7228,
+        "ram": 6910
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-bed_level_visualizer",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 222748,
+      "ram": 19036,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 18424,
+        "ram": 7178
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-dwin_custom_extrude",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 219156,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 22016,
+        "ram": 7482
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-dwin_dimm_menu",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 218388,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 22784,
+        "ram": 7482
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-dwin_zhome_menu",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 218136,
+      "ram": 18736,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23036,
+        "ram": 7478
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-extra_preheat_labels",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 219236,
+      "ram": 18748,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 21936,
+        "ram": 7466
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-meatpack",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 216756,
+      "ram": 18692,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 24416,
+        "ram": 7522
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-preheat_alert",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 218044,
+      "ram": 18740,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23128,
+        "ram": 7474
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-skew_correction",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 218972,
+      "ram": 18744,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 22200,
+        "ram": 7470
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-dwin_skew_menu-with-correction",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 223060,
+      "ram": 18768,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 18112,
+        "ram": 7446
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-d_routine_auto_offset",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 217572,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23600,
+        "ram": 7482
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-x_routine_auto_offset",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 217588,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23584,
+        "ram": 7482
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-e3v3se_ignore_bed_mintemp",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": true,
+      "flash": 217548,
+      "ram": 18732,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 23624,
+        "ram": 7482
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-cost-driver_debug",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 216876,
+      "ram": 17544,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 24296,
+        "ram": 8670
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-ft-off",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 192904,
+      "ram": 13404,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 48268,
+        "ram": 12810
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-legacy-shaping",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 197528,
+      "ram": 18504,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 43644,
+        "ram": 7710
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "pure-workflow-defaults-off",
+      "target": "c13_pure_octoprint",
+      "profile": "Production",
+      "aura": false,
+      "flash": 213396,
+      "ram": 17552,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 27776,
+        "ram": 8662
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-dwin_render_thumbnail",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 232192,
+      "ram": 20120,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 8980,
+        "ram": 6094
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-one_click_print",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 237748,
+      "ram": 23660,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 3424,
+        "ram": 2554
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-power_loss_recovery",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 245120,
+      "ram": 24328,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -3948,
+        "ram": 1886
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-dwin_custom_extrude",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 239884,
+      "ram": 23660,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 1288,
+        "ram": 2554
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-dwin_dimm_menu",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 239124,
+      "ram": 23660,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 2048,
+        "ram": 2554
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-dwin_zhome_menu",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 238864,
+      "ram": 23664,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 2308,
+        "ram": 2550
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "sd-cost-extra_preheat_labels",
+      "target": "c13_sd",
+      "profile": "Production",
+      "aura": true,
+      "flash": 239980,
+      "ram": 23676,
+      "eligible": true,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": 1192,
+        "ram": 2538
+      },
+      "kind": "CURRENT_MEASUREMENT"
+    },
+    {
+      "id": "legacy-diagnostic",
+      "target": "c13_octoprint",
+      "profile": "Diagnostic",
+      "aura": false,
+      "flash": 260248,
+      "ram": 28296,
+      "eligible": false,
+      "guardrails": {
+        "flash": 241172,
+        "ram": 26214
+      },
+      "margins": {
+        "flash": -19076,
+        "ram": -2082
+      },
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "c14-sd-diagnostic",
+      "target": "c14_sd",
+      "profile": "Diagnostic",
+      "aura": false,
+      "flash": 250748,
+      "ram": 22848,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "c14-host-diagnostic",
+      "target": "c14_octoprint",
+      "profile": "Diagnostic",
+      "aura": false,
+      "flash": 255028,
+      "ram": 23200,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    },
+    {
+      "id": "c14-pure-diagnostic",
+      "target": "c14_pure_octoprint",
+      "profile": "Diagnostic",
+      "aura": false,
+      "flash": 218980,
+      "ram": 17560,
+      "eligible": true,
+      "guardrails": null,
+      "margins": null,
+      "kind": "CURRENT_POLICY_MEASUREMENT"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Four SD optional menus",
+      "off": "sd-production-on",
+      "on": "sd-workflow-defaults-on",
+      "individual_cases": [
+        "sd-cost-dwin_custom_extrude",
+        "sd-cost-dwin_dimm_menu",
+        "sd-cost-dwin_zhome_menu",
+        "sd-cost-extra_preheat_labels"
+      ],
+      "combined_delta": {
+        "flash": 4684,
+        "ram": 20
+      },
+      "sum_of_individual_deltas": {
+        "flash": 4620,
+        "ram": 20
+      },
+      "residual": {
+        "flash": 64,
+        "ram": 0
+      }
+    },
+    {
+      "name": "Pinput events when native resonance is already present",
+      "off": "pure-cost-resonance_test",
+      "on": "pure-cost-pinput_resonance_events",
+      "combined_delta": {
+        "flash": 11828,
+        "ram": 380
+      }
+    },
+    {
+      "name": "Skew menu when correction is already present",
+      "off": "pure-cost-skew_correction",
+      "on": "pure-cost-dwin_skew_menu-with-correction",
+      "combined_delta": {
+        "flash": 4088,
+        "ram": 24
+      }
+    }
+  ],
+  "historical_optimizations": [
+    {
+      "name": "LCD Pure rich",
+      "flash_saved": 2592,
+      "ram_saved": 0,
+      "before": "pure-before",
+      "after": "pure-preheat",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-before/build.json",
+        "sha256": "68ca02c97a12717156f5d11383bdefb1f99c067888969fa49b1283cc69a79358",
+        "source_commit": "49732e6b9f95a0e6265501f5d50b4ada01ef62d2",
+        "artifacts": {
+          "C13_LCD_PURE_BEFORE.elf": "73c4d416e2e732a38ae9588e7cf029bcd3d0ac8e8cefbec74d7a57b9c272663c",
+          "C13_LCD_PURE_BEFORE.bin": "49f858ab82b59a045c2d1506b4d3aa6b1b72778abc0009c520fb79538176a476",
+          "C13_LCD_PURE_BEFORE.map": "28e86ec4b9b64cc8465bff8632cb9aa3e0129c6a4d2ee06471c383ae3ccf0f8a"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/pure-preheat/build.json",
+        "sha256": "a0761b079fefa6277e8adc4de2ec67d7fc72bf5491a3db6427162cbacf2d1aed",
+        "source_commit": "d1a6d4ef807426993c891ccfd84b502d66785ee1",
+        "artifacts": {
+          "C13_LCD_PURE_PREHEAT.elf": "cd774a7428b0982e0d97af42f188c147d3616477404fa255b848305ad6100a0c",
+          "C13_LCD_PURE_PREHEAT.bin": "9ece2c290f7a2dd403f5024cf5931275240ae407fac5f5ff8c64a516e5444693",
+          "C13_LCD_PURE_PREHEAT.map": "08d308f10ce6a7dcca2c9dfba395ace4a82a60d1015065e79688ff43d98af537"
+        }
+      }
+    },
+    {
+      "name": "LCD Pure matched",
+      "flash_saved": 1400,
+      "ram_saved": 0,
+      "before": "validated-before",
+      "after": "validated-after",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-before/build.json",
+        "sha256": "1a015588aad8519a14dec0b1a0b91ac73ba28c6a49ae6095d6ce0e13f6dcfe7b",
+        "source_commit": "34d7606caefbde9b18133c0815fdc0aafa260e16",
+        "artifacts": {
+          "C13_LCD_VALIDATED_BEFORE.elf": "5e64729f67d503e51bbaa19f79b4cdcd11f409c405cf509c792269fc9d486f89",
+          "C13_LCD_VALIDATED_BEFORE.bin": "ed4676a1266b2cfce5d1ce73ef305d95b90cb59460424fc713bcde251928c4b1",
+          "C13_LCD_VALIDATED_BEFORE.map": "914a70d6392677ce4713b43a43e1431be866eb21b2f00f61658bf73b631892e3"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/validated-after/build.json",
+        "sha256": "98181802e0300d1d06bb6b66b4cbe1a07fbaa280eff41549f6ab58b6ecfde0f1",
+        "source_commit": "34d7606caefbde9b18133c0815fdc0aafa260e16",
+        "artifacts": {
+          "C13_LCD_VALIDATED_AFTER.elf": "a782b083ade87fea3b2e0114b3cef23c035c8683e30b09a6f109c4c24bad2549",
+          "C13_LCD_VALIDATED_AFTER.bin": "37e9d7c486a12611a3bc25fccc1890828a22bd86528af27a08b19dbf7a53719a",
+          "C13_LCD_VALIDATED_AFTER.map": "472ede7b43ca45820c3e3f514e3af3f503a7e6a28bb846a3279651c93d674484"
+        }
+      }
+    },
+    {
+      "name": "LCD standalone SD",
+      "flash_saved": 1400,
+      "ram_saved": 0,
+      "before": "sd-before",
+      "after": "sd-after",
+      "source": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-before/build.json",
+        "sha256": "99a03479a67687d5a2006ac417c4f17c0412560d0abdff83b218b8ba32539a10",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "C13_LCD_SD_BEFORE.elf": "403e916dbd98702c9aeed597b9a6300521080e66bae5f4648dd32efada34b469",
+          "C13_LCD_SD_BEFORE.bin": "1988ea738cc2ef99c44752899b526bb37117ed44235c5bd90b5f10e5d7245284",
+          "C13_LCD_SD_BEFORE.map": "a36ef0a004e61305dc0346df8f3ac2b07cef96d6cc3e8d77b31a5bda581419a6"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/builds/sd-after/build.json",
+        "sha256": "5dc8ddc08c47fac7d8e23956fee6722464c2fc336e409e79954515de95fbe6f4",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "C13_LCD_SD_AFTER.elf": "a0b6f99ae6cb24a841515db41c4ffaed1d0a975403c86e8d433dc13d8b6e3b93",
+          "C13_LCD_SD_AFTER.bin": "f9655edbd377d1a17f2ab5e20ed2294059a7296764664862f3bdecccbd6baf68",
+          "C13_LCD_SD_AFTER.map": "44a78eb21cb95b61b451ad47b7182e632f0fd9f570e38fff28db73ebb109caab"
+        }
+      }
+    },
+    {
+      "name": "SD dimensions parser",
+      "flash_saved": 2036,
+      "ram_saved": 0,
+      "before": "sd-aura-original",
+      "after": "sd-dimensions-only",
+      "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.elf": "bd3b5deb0ad128acb78fdf18e1d698e788dcd35558433cca33e9c898bd4903f0",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.bin": "47df3d3be329e79cbba7581e57a1faa25564497d3f3fc4b25743b27c8494faaa",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.map": "2cd469589b6c1e3872a6af4aa921e51afc714465995a76b32c85922b3a2d9586",
+          "cross-reference.map": "9bad5826927e46dccf6c4cd5add69d5272cfadcb81d510608368133b75b18bba"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-dimensions-only/build.json",
+        "sha256": "0e6be653c351a7fc845e11e891ce389c63f197441ed2172964ce597874aea95d",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_DIMENSIONS_ONLY.elf": "3344c158af3efb6aa74fd0e3e20f1f920a342014e6b47ad79dce7204e1c9f3a7",
+          "RESEARCH_ONLY_SD_DIMENSIONS_ONLY.bin": "db2e2f4639c55a02f3d0a91fb83b6e3b8295cb255fcf1f2123803df788847eaa",
+          "RESEARCH_ONLY_SD_DIMENSIONS_ONLY.map": "14167634d729971fdb93d7165393eca7a0cf9ddd7fc10bf88214291c7e038236",
+          "cross-reference.map": "33e4c2f38babf6d38304f6be3787e726ff05f5e4b5dcd0a93793b415d0921898"
+        }
+      }
+    },
+    {
+      "name": "SD metadata parser",
+      "flash_saved": 7640,
+      "ram_saved": 364,
+      "before": "sd-aura-original",
+      "after": "sd-metadata-only",
+      "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.elf": "bd3b5deb0ad128acb78fdf18e1d698e788dcd35558433cca33e9c898bd4903f0",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.bin": "47df3d3be329e79cbba7581e57a1faa25564497d3f3fc4b25743b27c8494faaa",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.map": "2cd469589b6c1e3872a6af4aa921e51afc714465995a76b32c85922b3a2d9586",
+          "cross-reference.map": "9bad5826927e46dccf6c4cd5add69d5272cfadcb81d510608368133b75b18bba"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-metadata-only/build.json",
+        "sha256": "af7363bfceb4a353d9a2921d492fdf1ae09c41c43162ad1e0c313afe091309d5",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_METADATA_ONLY.elf": "5ec79d776c791150ed02d0c0f838b4c9fa93ade0089c04e61e552cfb037328a9",
+          "RESEARCH_ONLY_SD_METADATA_ONLY.bin": "d43ee2d905617b1edd3a71aa1c427cdfc72d97fd9a8313e9071ec716aedf6611",
+          "RESEARCH_ONLY_SD_METADATA_ONLY.map": "c803fa7270cca28f1be34bc17bbd0e920cf237b9f81f76ffca6101a1e4cde828",
+          "cross-reference.map": "eec4f37f2fc79f84d823a75f704730958bb10229e3644490bfab00329b8be9df"
+        }
+      }
+    },
+    {
+      "name": "SD combined parsers",
+      "flash_saved": 9676,
+      "ram_saved": 364,
+      "before": "sd-aura-original",
+      "after": "sd-aura-final",
+      "before_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "after_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-original/build.json",
+        "sha256": "acd0507b6edf911500daff355258ad54ea1f368c5dcf74d713e610967ad85db2",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.elf": "bd3b5deb0ad128acb78fdf18e1d698e788dcd35558433cca33e9c898bd4903f0",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.bin": "47df3d3be329e79cbba7581e57a1faa25564497d3f3fc4b25743b27c8494faaa",
+          "RESEARCH_ONLY_SD_AURA_ORIGINAL.map": "2cd469589b6c1e3872a6af4aa921e51afc714465995a76b32c85922b3a2d9586",
+          "cross-reference.map": "9bad5826927e46dccf6c4cd5add69d5272cfadcb81d510608368133b75b18bba"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/sd-aura-final/build.json",
+        "sha256": "58a1624cf8c892738ac5f066ffb38dfe6159f7b273fd5176283935cfe3cca98a",
+        "source_commit": "d06bdef72a34e49014a3b2283a95b29c315897de",
+        "artifacts": {
+          "RESEARCH_ONLY_SD_AURA_FINAL.elf": "50869812f0c0baa734343f0d2025a25b28010129801a2f0416693c8d47f3a7b2",
+          "RESEARCH_ONLY_SD_AURA_FINAL.bin": "84127792f6fcfb5919841f8c645760112738893bd34ec7d703c478d3f140f5cc",
+          "RESEARCH_ONLY_SD_AURA_FINAL.map": "5e9ba0831e1077ad0178523177cb0129a0bedcc298c4362374539a67e96a83a8",
+          "cross-reference.map": "23e847d7a60b8a51b1a3738c05b86ee248e01b79a46638d50a5afcead2d3f4bf"
+        }
+      }
+    },
+    {
+      "name": "Legacy combined parsers",
+      "flash_saved": 9692,
+      "ram_saved": 364,
+      "before": "legacy-aura-original",
+      "after": "legacy-aura-final",
+      "before_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
+      "after_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
+      "source": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "classification": "HISTORICAL_OPTIMIZATION",
+      "before_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-original/build.json",
+        "sha256": "af28ff27c19e8c9127b2db1d00d1c8a2cdde72bdb0e435664578f3a901a9a6ef",
+        "source_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
+        "artifacts": {
+          "RESEARCH_ONLY_LEGACY_AURA_ORIGINAL.elf": "a5001791b4f0da6c02efdf6a251bf9f08c2afb460f2dce2eb36d4eca3a01f0ba",
+          "RESEARCH_ONLY_LEGACY_AURA_ORIGINAL.bin": "85d7995250a7de75f04e6e80beac75855105e93bf5b12bdbe27af08b04866e42",
+          "RESEARCH_ONLY_LEGACY_AURA_ORIGINAL.map": "c607ab014e2e2e809eaf139007d57c550ce0f9bbf65c2e5e8e2f7044b193cf16",
+          "cross-reference.map": "2428593e5f5ea0837af5f93afcf044ba46ac3fbc1f5eb3d925b3be54f5a9d2ff"
+        }
+      },
+      "after_record": {
+        "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/builds/legacy-aura-final/build.json",
+        "sha256": "aafa1c29574772857e7ca821466aea4f3bb14c8a47842d36c8a352f4760c788e",
+        "source_commit": "80e3afe1cc3e5c7cd7c1f2d945b353ae1d5fd0cd",
+        "artifacts": {
+          "RESEARCH_ONLY_LEGACY_AURA_FINAL.elf": "87d3a920b863756f8940179d34a71bc490d9f1bed0925bb2ba50deda9499c1ab",
+          "RESEARCH_ONLY_LEGACY_AURA_FINAL.bin": "a5c5629ab4cdfe71a3aee0090dcf630b891e306a71aac0bb769b3bdb05c2193e",
+          "RESEARCH_ONLY_LEGACY_AURA_FINAL.map": "5f2f97a2160053177afe4d8bed36431cb644ae6404985c51e333b7ad09a91eb6",
+          "cross-reference.map": "cc417a14079ec9dd5b138c314b76a2a8f2a8d081e15a5c9657e9c5f1971149d7"
+        }
+      }
+    }
+  ],
+  "source_references": [
+    {
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/README.md",
+      "sha256": "7883745ac39e2f5369bbfa44ebfcb2376d7a46b87e699fdcb667c24113f0c1e1",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_PRODUCTION/resources/all-builds.json",
+      "sha256": "144637f823b60f43d1b00e96a00d1bbc15d51319a51ccc93207ed36ea892c234",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/OPTIONAL_FEATURE_COSTS.md",
+      "sha256": "93dd972c4035af72ee2aed6b3bdd56386e1f0b444fd476ff9f20768765530693",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/feature-costs.json",
+      "sha256": "ee507f936f37c0ebac6f5abf983331780fd43abd97b6c20ef1dcf1b368076e97",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_MEMORY_RESEARCH/resources/build-matrix.csv",
+      "sha256": "e373aa168ab03177e012b917ab075409b97cd6413c8f597cf832abdeff2446b4",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/REPORT.md",
+      "sha256": "798b6732a0f1149f888ac579be6383ace1bda0ee24b040a1f83086507e49bead",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/RC4_LCD_OPTIMIZATION/resources/matched-comparisons.json",
+      "sha256": "ee57d2e185326befd60d10d92979104930033dd83fd035c657986d0a7a75bb2f",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/SD_FOOTPRINT_AUDIT/EXECUTIVE_SUMMARY.md",
+      "sha256": "a1936d2bb4985265817e70c78fde79cbc29950b52986ab3b94b7bd1133bcc010",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/ARM_MEMORY_COMPARISON.md",
+      "sha256": "0ba283628222ce2cc131d5edaaf321cccfce3c35725bff5219937409fa82faee",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/SD_PARSER_OPTIMIZATION/measurements/builds.json",
+      "sha256": "0432219c2a1abed03c4a009f271e1e894cdb8be75c0df9be78d5d7d4de650504",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/SD_M117_REGRESSION/REPORT.txt",
+      "sha256": "1ce054cd8d9a1fa0944dd149dd5ebf6bae59646a767d1ab1e9de3bc3922ffcab",
+      "classification": "Historical research"
+    },
+    {
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_01_INTEGRATION/EXECUTIVE_SUMMARY.txt",
+      "sha256": "328114ea3db63b6faa6643c9abf6cd512853059c36c1041baf5d7a94214b005b",
+      "classification": "Accepted integration evidence"
+    },
+    {
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/VALIDATION_REPORT.txt",
+      "sha256": "a0dc8dd242212ab46994a9254cdc69d9879d7d655c27e51d0888b398f2895e62",
+      "classification": "Accepted integration evidence"
+    },
+    {
+      "path": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_02_BUILD_PROFILES/FINAL_SD_DEFAULTS/ACCEPTANCE_REPORT.txt",
+      "sha256": "d7ef65ea3d831553e3a9b599ba4f3482507b44a5128d6ad9a6bc1b9c95a27f85",
+      "classification": "Accepted integration evidence"
+    }
+  ],
+  "manual_development_options": [
+    {
+      "id": "manual_debug_leveling_feature",
+      "name": "Leveling Debug (manual)",
+      "purpose": "Extended upstream leveling diagnostics for manual source development.",
+      "macros": [
+        "DEBUG_LEVELING_FEATURE"
+      ],
+      "availability": {
+        "c13_pure_octoprint": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c13_sd": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c13_octoprint": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c14_sd": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c14_octoprint": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        },
+        "c14_pure_octoprint": {
+          "status": "MANUAL_SOURCE",
+          "workflow_default": "N/A",
+          "profile_default": false
+        }
+      },
+      "dependencies": "Define DEBUG_LEVELING_FEATURE in Configuration.h for a direct manual build. No workflow input; all normal profile defaults are OFF.",
+      "flash_bytes": 10600,
+      "static_ram_bytes": 24,
+      "measurement_status": "CURRENT_VERIFIED_PAIR",
+      "cost_scope": "Pure C13 AURA ON; AURA counters OFF",
+      "pair": {
+        "off": "pure-production-on",
+        "on": "pure-cost-leveling_debug"
+      },
+      "measured_target": "c13_pure_octoprint",
+      "requested_option_diff": {
+        "leveling_debug": [
+          null,
+          "On"
+        ]
+      },
+      "on_effective_derived_dependencies": [
+        {
+          "macro": "OCTOPRINT_PLUGIN",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "DWIN_RENDER_THUMBNAIL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "M9001_DRAW_PROTOCOL",
+          "value": true,
+          "reason": "c13_pure_octoprint host protocol",
+          "changed": false
+        },
+        {
+          "macro": "FT_MOTION",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "NO_STANDARD_MOTION",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "LIN_ADVANCE",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "FTM_SHAPER_E",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "MONITOR_DRIVER_STATUS",
+          "value": false,
+          "reason": "the validated AURA configuration",
+          "changed": false
+        },
+        {
+          "macro": "TMC_DEBUG",
+          "value": true,
+          "reason": "the validated AURA configuration",
+          "changed": true
+        },
+        {
+          "macro": "E0_DRIVER_TYPE",
+          "value": "TMC2208_STANDALONE",
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "MULTISTEPPING_LIMIT",
+          "value": 1,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_HIGH_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "EXPERIMENTAL_E_LOW_NS",
+          "value": 2000,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "FTM_DIR_CHANGE_HOLD_E",
+          "value": true,
+          "reason": "existing AURA C++ policy (not a rewritten motion setting)"
+        },
+        {
+          "macro": "DWIN_LCD_BEEP",
+          "value": true,
+          "reason": "DWIN_PRINT_DONE_SOUND",
+          "changed": false
+        }
+      ],
+      "branch_costs": {
+        "c13_pure_octoprint": {
+          "status": "MEASURED",
+          "flash_bytes": 10600,
+          "static_ram_bytes": 24,
+          "pair": {
+            "off": "pure-production-on",
+            "on": "pure-cost-leveling_debug"
+          }
+        },
+        "c13_octorpint_cleanu_eva01": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        },
+        "c13_sd": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        },
+        "c13_octoprint": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        },
+        "c14_sd": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        },
+        "c14_octoprint": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        },
+        "c14_pure_octoprint": {
+          "status": "UNMEASURED_MANUAL_SOURCE"
+        }
+      },
+      "kind": "MANUAL_SOURCE_OPTION",
+      "workflow_input": null,
+      "measurement_equivalence_proof": "PRODUCTION_AND_MANUAL_EQUIVALENCE.json"
+    }
+  ],
+  "workflow_policy": {
+    "removed_input": "leveling_debug",
+    "profile_defaults": {
+      "Production": false,
+      "Diagnostic": false,
+      "Development": false
+    },
+    "source_macro": "DEBUG_LEVELING_FEATURE",
+    "manual_implementation_preserved": true,
+    "original_phase3_archive": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT",
+    "current_policy_heads": {
+      "pure": "4497d1056315317f6f32569303e503f84303e591",
+      "eva": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a",
+      "sd": "b7b328d32caac3bb988e8e623568f015b14eee5c",
+      "legacy": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95",
+      "c14_sd": "e94d631604cc5a739e090c8c59d4da8bfaadc17b",
+      "c14_host": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac",
+      "c14_pure": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4"
+    }
+  },
+  "historical_profiles": [
+    {
+      "role": "pure",
+      "target": "c13_pure_octoprint",
+      "before_flash": 231876,
+      "after_flash": 221312,
+      "delta_flash": -10564,
+      "before_ram": 19124,
+      "after_ram": 19096,
+      "delta_ram": -28,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/pure-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/pure-diagnostic-on-after/report/manifest.json",
+      "eligible": true,
+      "margins": {
+        "flash": 19860,
+        "ram": 7118
+      },
+      "policy_head": "4497d1056315317f6f32569303e503f84303e591"
+    },
+    {
+      "role": "eva",
+      "target": "c13_octorpint_cleanu_eva01",
+      "before_flash": 231876,
+      "after_flash": 221304,
+      "delta_flash": -10572,
+      "before_ram": 19124,
+      "after_ram": 19096,
+      "delta_ram": -28,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/eva-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/eva-diagnostic-on-after/report/manifest.json",
+      "eligible": true,
+      "margins": {
+        "flash": 19868,
+        "ram": 7118
+      },
+      "policy_head": "8a8e5c42629b4b74aae07d1e78237c707ae7bc6a"
+    },
+    {
+      "role": "sd",
+      "target": "c13_sd",
+      "before_flash": 252504,
+      "after_flash": 242048,
+      "delta_flash": -10456,
+      "before_ram": 24048,
+      "after_ram": 24024,
+      "delta_ram": -24,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/evidence/reused/sd-diagnostic-on/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/sd-diagnostic-on-after/report/manifest.json",
+      "eligible": false,
+      "margins": {
+        "flash": -876,
+        "ram": 2190
+      },
+      "policy_head": "b7b328d32caac3bb988e8e623568f015b14eee5c"
+    },
+    {
+      "role": "legacy",
+      "target": "c13_octoprint",
+      "before_flash": 270788,
+      "after_flash": 260248,
+      "delta_flash": -10540,
+      "before_ram": 28324,
+      "after_ram": 28296,
+      "delta_ram": -28,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/legacy-diagnostic-after/report/manifest.json",
+      "eligible": false,
+      "margins": {
+        "flash": -19076,
+        "ram": -2082
+      },
+      "policy_head": "ddfb39d20279dbf33c8bd21af55fb65f0ccd2f95"
+    },
+    {
+      "role": "c14_sd",
+      "target": "c14_sd",
+      "before_flash": 261708,
+      "after_flash": 250748,
+      "delta_flash": -10960,
+      "before_ram": 22888,
+      "after_ram": 22848,
+      "delta_ram": -40,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_sd-diagnostic-after/report/manifest.json",
+      "eligible": true,
+      "margins": null,
+      "policy_head": "e94d631604cc5a739e090c8c59d4da8bfaadc17b"
+    },
+    {
+      "role": "c14_host",
+      "target": "c14_octoprint",
+      "before_flash": 266028,
+      "after_flash": 255028,
+      "delta_flash": -11000,
+      "before_ram": 23240,
+      "after_ram": 23200,
+      "delta_ram": -40,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_host-diagnostic-after/report/manifest.json",
+      "eligible": true,
+      "margins": null,
+      "policy_head": "11716a29abd1eb9cc0d81211fa485e6e0f8724ac"
+    },
+    {
+      "role": "c14_pure",
+      "target": "c14_pure_octoprint",
+      "before_flash": 230036,
+      "after_flash": 218980,
+      "delta_flash": -11056,
+      "before_ram": 17592,
+      "after_ram": 17560,
+      "delta_ram": -32,
+      "before_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-before/report/manifest.json",
+      "after_manifest": "archived-research/AURA_Integration/PRODUCTION_CONSOLIDATION/PHASE_03_MEMORY_FOOTPRINT/FINAL_LEVELING_DEBUG_POLICY/builds/c14_pure-diagnostic-after/report/manifest.json",
+      "eligible": true,
+      "margins": null,
+      "policy_head": "aa7f5649161815a1b6d7fda9d891cb2dd769b0d4"
+    }
+  ]
+}

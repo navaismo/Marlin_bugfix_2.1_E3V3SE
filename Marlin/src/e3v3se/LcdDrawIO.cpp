@@ -23,7 +23,8 @@ namespace LcdDrawIO {
   }
   bool begin_fullscreen() {
     // Never replace print controls, setup workflows, or a safety dialog.
-    if ((checkkey != MainMenu && checkkey != M117Info && checkkey != HostCanvas)
+    if ((checkkey == M117Info && HMI_flag.done_confirm_flag)
+        || (checkkey != MainMenu && checkkey != M117Info && checkkey != HostCanvas)
         || !marlin.isRunning() || marlin.printingIsPaused() || marlin.wait_for_user
         || planner.has_blocks_queued() || TERN0(RESONANCE_TEST, rtg.isActive())) return false;
     DWIN_HostCanvas();

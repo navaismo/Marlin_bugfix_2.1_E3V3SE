@@ -20,7 +20,7 @@ enum {ENCODER_DIFF_NO, ENCODER_DIFF_ENTER, ENCODER_DIFF_CW};
 constexpr int Color_Bg_Black=0;
 int checkkey=MainMenu, event=ENCODER_DIFF_NO, clears=0, native_updates=0, main_visits=0;
 bool OctoRefresh=true, drawing=false;
-struct {bool Refresh_bottom_flag=false;} HMI_flag;
+struct {bool Refresh_bottom_flag=false,done_confirm_flag=false;} HMI_flag;
 struct {bool running=true, paused=false, wait_for_user=false;
  bool isRunning(){return running;} bool printingIsPaused(){return paused;}} marlin;
 struct {bool queued=false;bool has_blocks_queued(){return queued;}} planner;

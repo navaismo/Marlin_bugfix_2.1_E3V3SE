@@ -45,7 +45,12 @@
  * With POWER_LOSS_RECOVERY or with AXISn_ROTATES:
  *   G92.9 : Set NATIVE Current Position to the given X [Y [Z [A [B [C [U [V [W ]]]]]]]] [E].
  */
+#if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+  #include "../../e3v3se/aura/PipelineDiagnostics.h"
+#endif
+
 void GcodeSuite::G92() {
+  TERN_(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS, e3v3se::pipeline_diagnostics.event(e3v3se::PipelineEvent::G92));
 
   #if HAS_EXTRUDERS
     bool sync_E = false;

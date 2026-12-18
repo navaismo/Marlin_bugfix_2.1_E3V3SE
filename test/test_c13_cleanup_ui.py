@@ -29,10 +29,13 @@ def host_preprocessed(text,signature='void HMI_PauseOrStop('):
                                    input=prefix+function(text,signature),text=True)
 assert host_preprocessed(s)==host_preprocessed(base), 'Host pause/stop actions changed'
 
-# The branch already resets the thumbnail Tune scroll index on entry (fixes #99 and #101).
-def thumb_controls(text):
-    return re.sub(r'\s+', '', host_preprocessed(text, 'void HMI_ThumbPrint(')).replace('thumb_index_tune=ThumbMROWS;', '')
-assert thumb_controls(s) == thumb_controls(base), 'Legacy thumbnail controls changed'
+# PR #97 deliberately resets the thumbnail Tune scroll window with selection.
+# Preserve the complete reviewed post-PR97 controls rather than pre-PR97 behavior.
+pr97=subprocess.check_output(['git','show','cb6350b475:Marlin/src/lcd/dwin/creality/dwin.cpp'],cwd=ROOT,text=True)
+thumb=host_preprocessed(s,'void HMI_ThumbPrint(')
+assert re.sub(r'\s+','',thumb) == re.sub(r'\s+','',host_preprocessed(pr97,'void HMI_ThumbPrint(')), 'Post-PR97 thumbnail controls changed'
+assert thumb.count('thumb_index_tune = ThumbMROWS;') == 1
+assert thumb.index('select_tune.reset()') < thumb.index('thumb_index_tune = ThumbMROWS;') < thumb.index('Draw_ThumbTune_Menu()')
 
 prefix=r'''
 #include <cassert>
@@ -134,6 +137,7 @@ void delay(int){}
 void HMI_ResetLanguage(){}void Save_Auto_PID_Value(){}
 
 '''
+prefix+='\nstruct {bool paused=false,wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return true;}bool printingIsPaused(){return paused;}} marlin;\nstruct {bool enabled=false;}EncoderRate;void Clear_Thumb_UpperArea();\n'
 code=prefix+'\n'+function(s,'inline ENCODER_DiffState get_encoder_state(')
 # Replay the host-only browser entry points against the browser stand-in.
 for signature in ('void Draw_Print_File_Menu() {\n  HostBrowser::open();', 'void HMI_SelectFile() {\n  const ENCODER_DiffState state = get_encoder_state(false);'):
@@ -147,7 +151,7 @@ code+='\n'+host[a:b]
 for name in ('Clear_Below_Area','Draw_Print_ProgressBar','Goto_ThumbPrint','HMI_PauseOrStop','Goto_ThumbFinish'):
     code+='\n'+function(s,'void '+name+'(')
 io=(ROOT/'Marlin/src/e3v3se/LcdDrawIO.cpp').read_text()
-code+='\nstruct {bool paused=false,wait_for_user=false;bool isRunning(){return true;}bool printJobOngoing(){return true;}bool printingIsPaused(){return paused;}} marlin;'
+
 code+='\nstruct {bool queued=false;bool has_blocks_queued(){return queued;}} planner;'
 code+='\nnamespace LcdDrawIO {'+function(io,'bool allowed(').replace('const uint8_t mode, const uint32_t sid', 'const uint8_t mode=0, const uint32_t sid=0')+'}'
 code+=r'''

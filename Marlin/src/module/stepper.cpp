@@ -559,6 +559,10 @@ xyze_int8_t Stepper::count_direction{0};
   #define E_APPLY_STEP(STATE,Q) E_STEP_WRITE(stepper_extruder, STATE)
 #endif
 
+#if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+  #include "../e3v3se/aura/StepperIO.inc"
+#endif
+
 constexpr uint32_t cycles_to_ns(const uint32_t CYC) { return 1000UL * (CYC) / ((F_CPU) / 1000000); }
 constexpr uint32_t ns_per_pulse_timer_tick = 1000000000UL / (STEPPER_TIMER_RATE);
 
@@ -1756,7 +1760,7 @@ HAL_STEP_TIMER_ISR() {
  * ticks until the next one. Called by the stepper timer ISR and, without
  * a stepper timer, by the ESP32 I2S stream task.
  */
-hal_timer_t Stepper::isr_events() {
+hal_timer_t Stepper::isr_events(const hal_timer_t max_interval) {
 
   #if HAS_STANDARD_MOTION
     static hal_timer_t nextMainISR = 0;           // Interval until the next main Stepper Pulse phase (0 = Now)
@@ -1768,6 +1772,8 @@ hal_timer_t Stepper::isr_events() {
     static uint32_t ftMotion_nextStepperISR = 0;  // Interval until the next FT Motion phase (0 = Now)
   #endif
 
+  TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, e_executor.service());
+
   // FT Motion can be toggled if Standard Motion is also active
   const bool using_ftMotion = ENABLED(NO_STANDARD_MOTION) || TERN0(FT_MOTION, ftMotion.cfg.active);
 
@@ -1776,6 +1782,11 @@ hal_timer_t Stepper::isr_events() {
   #if ENABLED(FT_MOTION)
 
     if (using_ftMotion) {
+      #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+        if (!ftMotion_nextStepperISR && ftMotion.stepping.step_bits.e)
+          ftMotion_nextStepperISR = e_wait_ticks(e_prepare(ftMotion.stepping.dir_bits.e));
+      #endif
+
       // Time to run stepping and apply STEP/DIR pulses?
       if (!ftMotion_nextStepperISR) ftMotion_stepper();
 
@@ -1794,16 +1805,26 @@ hal_timer_t Stepper::isr_events() {
       hal.isr_on();
 
       // Get time until next FTM stepping event
-      if (!ftMotion_nextStepperISR) ftMotion_nextStepperISR = ftMotion.stepping.advance_until_step();
+      if (!ftMotion_nextStepperISR) {
+        ftMotion_nextStepperISR = ftMotion.stepping.advance_until_step();
+        #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+          ++e3v3se::scheduler_diagnostics.selections;
+          e3v3se::scheduler_diagnostics.last_selection = DWT->CYCCNT;
+        #endif
+      }
 
-      interval = HAL_TIMER_TYPE_MAX;         // Time until the next step
+      interval = max_interval; // Remaining hardware timer range
       NOMORE(interval, ftMotion_nextStepperISR);
 
       #if ENABLED(BABYSTEPPING)
         NOMORE(interval, nextBabystepISR);   // Babystepping may want to return earlier
-        if (nextBabystepISR != BABYSTEP_NEVER) nextBabystepISR -= interval;
       #endif
 
+      #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+        const hal_timer_t e_edge = e_wait_ticks(e_executor.next_edge());
+        if (e_edge) NOMORE(interval, e_edge);
+      #endif
+      TERN_(BABYSTEPPING, if (nextBabystepISR != BABYSTEP_NEVER) nextBabystepISR -= interval);
       ftMotion_nextStepperISR -= interval;
     }
 
@@ -1822,12 +1843,26 @@ hal_timer_t Stepper::isr_events() {
 
           interval = hal_timer_t(STEPPER_TIMER_RATE * 0.03);                  // Max wait of 30ms regardless of stepper timer frequency
           NOMORE(interval, nextMainISR);                                      // Time until the next Pulse / Block phase
+          #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+            const hal_timer_t e_edge = e_wait_ticks(e_executor.next_edge());
+            if (e_edge) NOMORE(interval, e_edge);
+          #endif
+          NOMORE(interval, max_interval);
           nextMainISR -= interval;
         #endif
       }
       else { // !rtg.isActive
 
         TERN_(HAS_ZV_SHAPING, shaping_isr());               // Do Shaper stepping, if needed
+
+        #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+          // Preflight without advancing Bresenham. Deferred events retain XYZ/E
+          // coordination and their original logical count, even across reversal.
+          if (!nextMainISR && current_block && !abort_current_block
+              && step_events_completed < step_event_count
+              && delta_error.e + advance_dividend.e >= 0)
+            nextMainISR = e_wait_ticks(e_prepare(last_direction_bits.e));
+        #endif
 
         if (!nextMainISR) pulse_phase_isr();                // 0 = Do coordinated axes Stepper pulses
 
@@ -1882,6 +1917,11 @@ hal_timer_t Stepper::isr_events() {
         //  Non-zero : The phase will occur on a future ISR call
         //
 
+        #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+          const hal_timer_t e_edge = e_wait_ticks(e_executor.next_edge());
+          if (e_edge) NOMORE(interval, e_edge);
+        #endif
+        NOMORE(interval, max_interval);
         nextMainISR -= interval;
         TERN_(HAS_ZV_SHAPING, ShapingQueue::decrement_delays(interval));
         TERN_(LIN_ADVANCE, if (nextAdvanceISR != LA_ADV_NEVER) nextAdvanceISR -= interval);
@@ -1897,6 +1937,10 @@ hal_timer_t Stepper::isr_events() {
 }
 
 void Stepper::isr() {
+  #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+    ++e3v3se::scheduler_diagnostics.entries;
+    e3v3se::scheduler_diagnostics.last_entry = DWT->CYCCNT;
+  #endif
 
   // Program timer compare for the maximum period, so it does NOT
   // flag an interrupt while this ISR is running - So changes from small
@@ -1915,7 +1959,9 @@ void Stepper::isr() {
   // Loop until all events for this ISR have been issued
   do {
 
-    const hal_timer_t interval = isr_events();
+    // Bound each phase before its countdown is decremented. The wrapper may
+    // service several phases, but their sum must fit the hardware period.
+    const hal_timer_t interval = isr_events(HAL_TIMER_TYPE_MAX - next_isr_ticks);
 
     /**
      * This needs to avoid a race-condition caused by interleaving
@@ -1961,6 +2007,11 @@ void Stepper::isr() {
      */
     min_ticks = HAL_timer_get_count(MF_TIMER_STEP) + hal_timer_t(TERN(__AVR__, 8, 1) * (STEPPER_TIMER_TICKS_PER_US));
 
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      e3v3se::scheduler_diagnostics.counter = min_ticks - STEPPER_TIMER_TICKS_PER_US;
+    #endif
+    NOMORE(min_ticks, hal_timer_t(HAL_TIMER_TYPE_MAX));
+
     #if ENABLED(OLD_ADAPTIVE_MULTISTEPPING)
       /**
        * NB: If for some reason the stepper monopolizes the MPU, eventually the
@@ -2004,7 +2055,13 @@ void Stepper::isr() {
   // sure that the time has not arrived yet - Warrantied by the scheduler
 
   // Set the next ISR to fire at the proper time
+  #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+    e3v3se::scheduler_diagnostics.requested = next_isr_ticks;
+  #endif
   HAL_timer_set_compare(MF_TIMER_STEP, next_isr_ticks);
+  #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+    ++e3v3se::scheduler_diagnostics.exits;
+  #endif
 
   // Don't forget to finally reenable interrupts on non-AVR.
   // AVR automatically calls sei() for us on Return-from-Interrupt.
@@ -3540,6 +3597,15 @@ void Stepper::init() {
   #define _EN_AXIS_INIT(N) TERF(HAS_E##N##_STEP, E_AXIS_INIT)(N);
   REPEAT(8, _EN_AXIS_INIT);
 
+  #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+    // Calibration enables DWT before Stepper::init. Fail closed on hardware
+    // without a running cycle counter, rather than retaining a pending E event.
+    const uint32_t e_clock_start = ExperimentalExtruderIO::clock();
+    DELAY_US(2); // Startup only, before the step timer is enabled.
+    if (ExperimentalExtruderIO::clock() == e_clock_start)
+      marlin.kill(F("Extruder clock error"), nullptr, true);
+  #endif
+
   #if DISABLED(I2S_STEPPER_STREAM)
     HAL_timer_start(MF_TIMER_STEP, 122); // Init Stepper ISR to 122 Hz for quick starting
     wake_up();
@@ -3875,7 +3941,15 @@ void Stepper::report_positions() {
     // Replace last_direction_bits with current dir bits for all stepped axes
     last_direction_bits = (last_direction_bits & ~step_bits) | (dir_bits & step_bits);
 
-    if (last_set_direction != last_direction_bits) {
+    #if ENABLED(EXPERIMENTAL_EXTRUDER_ENGINE)
+      if (step_bits.e) count_direction.e = dir_bits.e ? 1 : -1;
+      AxisBits changed_dirs = last_set_direction ^ last_direction_bits;
+      changed_dirs.e = false;
+      const bool apply_dirs = bool(changed_dirs);
+    #else
+      const bool apply_dirs = last_set_direction != last_direction_bits;
+    #endif
+    if (apply_dirs) {
       // Apply directions (generally applying to the entire linear move)
       #define _FTM_APPLY_DIR(A) if (last_direction_bits.A != last_set_direction.A) SET_STEP_DIR(A);
       LOGICAL_AXIS_MAP(_FTM_APPLY_DIR);
@@ -3902,6 +3976,8 @@ void Stepper::report_positions() {
      * E stepper drivers' STEP pins according to pre-calculated Bresenham factors.
      * So the events are timed just like normal E stepping; only the STEP pin varies.
      */
+
+    TERN_(EXPERIMENTAL_EXTRUDER_ENGINE, last_set_direction = last_direction_bits);
 
     // Start step pulses on all axes including the active Extruder.
     // Edge stepping will simply toggle the STEP pin.
@@ -3931,7 +4007,7 @@ void Stepper::report_positions() {
 
     // Only wait for axes without edge stepping
     const bool any_wait = LOGICAL_AXIS_ANY(
-      !e_axis_has_dedge  && step_bits.E,
+      TERN(EXPERIMENTAL_EXTRUDER_ENGINE, false, !e_axis_has_dedge && step_bits.E),
       !AXIS_HAS_DEDGE(X) && step_bits.X, !AXIS_HAS_DEDGE(Y) && step_bits.Y, !AXIS_HAS_DEDGE(Z) && step_bits.Z,
       !AXIS_HAS_DEDGE(I) && step_bits.I, !AXIS_HAS_DEDGE(J) && step_bits.J, !AXIS_HAS_DEDGE(K) && step_bits.K,
       !AXIS_HAS_DEDGE(U) && step_bits.U, !AXIS_HAS_DEDGE(V) && step_bits.V, !AXIS_HAS_DEDGE(W) && step_bits.W
@@ -3944,6 +4020,10 @@ void Stepper::report_positions() {
     #define _FTM_STEP_STOP(AXIS) AXIS##_APPLY_STEP(!STEP_STATE_##AXIS, false);
     LOGICAL_AXIS_MAP(_FTM_STEP_STOP);
     TERN_(I2S_STEPPER_STREAM, i2s_push_sample()); // STEP low before the next pulse
+
+    #if ENABLED(EXPERIMENTAL_E_PIPELINE_DIAGNOSTICS)
+      if (step_bits) ++e3v3se::scheduler_diagnostics.completions;
+    #endif
 
   } // Stepper::ftMotion_stepper
 

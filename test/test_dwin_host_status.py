@@ -26,6 +26,7 @@ using millis_t=uint32_t;
 uint32_t now=100;
 uint32_t millis(){return now;}
 enum {MainMenu,ThumbPrint,ThumbTune,ThumbPrint_window,AdvancedPause,M117Info};
+constexpr int ThumbMROWS=5;int thumb_index_tune=ThumbMROWS;
 int checkkey=ThumbPrint;
 bool OctoRefresh=true,hasThumbnail=true,isPaused=false,dwin_abort_flag=false;
 struct {bool pause_flag=false,Refresh_bottom_flag=false,pause_action=false,

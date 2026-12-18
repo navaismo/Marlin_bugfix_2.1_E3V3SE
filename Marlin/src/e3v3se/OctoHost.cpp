@@ -86,14 +86,16 @@ namespace HostPrint {
     field = 4;
     next_field = millis() + 80;
   }
+  bool finish_pending() { return field >= 4 && field < 8; }
   void update_finish() {
     if (field < 4 || field >= 8) return;
-    if (checkkey != M117Info || !HMI_flag.done_confirm_flag) {
+    if (!marlin.isRunning() || marlin.wait_for_user || checkkey != M117Info || !HMI_flag.done_confirm_flag) {
       field = 0;
       return;
     }
     if (LcdDraw::active() || PENDING(millis(), next_field)) return;
     draw_field(field++ - 4, true);
+    DWIN_UpdateLCD();
     next_field = millis() + 80;
   }
   void refresh(const bool force) {
@@ -160,7 +162,7 @@ void GcodeSuite::M9000() {
   if (parser.seen('A')) {
     serial_connection_active = parser.value_bool();
     TERN_(M9001_DRAW_PROTOCOL, HostBrowser::connection_changed());
-    if (serial_connection_active && !marlin.printJobOngoing()
+    if (serial_connection_active && !marlin.printJobOngoing() && !HMI_flag.done_confirm_flag
         && !TERN0(M9001_DRAW_PROTOCOL, HostBrowser::owns_screen())) Goto_MainMenu();
   }
 

@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[3]
-p=argparse.ArgumentParser();p.add_argument('--plugin-root',type=Path,default=Path('/home/shaka/Projects/Python/OctoPrint-LCD_E3V3SE'))
+p=argparse.ArgumentParser();p.add_argument('--plugin-root',type=Path,default=Path((str(Path.home()) + '/Projects/Python/OctoPrint-LCD_E3V3SE')))
 args=p.parse_args();plugin=args.plugin_root.resolve()
 logs=ROOT/'.pio/c13-cleanup/logs';logs.mkdir(parents=True,exist_ok=True)
 cases=[(name,[sys.executable,str(ROOT/'test'/(name+'.py'))],ROOT) for name in (

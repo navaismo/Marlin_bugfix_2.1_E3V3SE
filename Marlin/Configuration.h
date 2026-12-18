@@ -1418,7 +1418,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 715.12 }
+#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, TERN(AURA, AURA_E_STEPS_PER_MM, 715.12) }
 
 /**
  * Enable support for M92. Disable to save at least ~530 bytes of flash.
@@ -2891,7 +2891,7 @@
  * SD Card support is disabled by default. If your controller has an SD slot,
  * you must uncomment the following option or it won't work.
  */
-//#define SDSUPPORT // Host-only cleanup: the bootloader still handles SD firmware updates.
+//#define SDSUPPORT
 
 /**
  * SD CARD: ENABLE CRC

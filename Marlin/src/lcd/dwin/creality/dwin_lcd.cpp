@@ -90,6 +90,16 @@ inline void DWIN_Send(size_t &i) {
   LOOP_L_N(n, 4) { LCD_SERIAL.write(DWIN_BufTail[n]); delayMicroseconds(1); }
 }
 
+#if ENABLED(DWIN_PRINT_DONE_SOUND)
+  #if DISABLED(HAL_STM32)
+    #error "Completion sound sequencing requires a nonblocking UART drain adapter for this HAL."
+  #endif
+  bool DWIN_TransmitIdle() {
+    return LCD_SERIAL.availableForWrite() == SERIAL_TX_BUFFER_SIZE - 1
+        && __HAL_UART_GET_FLAG(LCD_SERIAL.getHandle(), UART_FLAG_TC);
+  }
+#endif
+
 /*--------------------------------------System variable function --------------------------------------*/
 
 // Handshake (1: Success, 0: Fail)

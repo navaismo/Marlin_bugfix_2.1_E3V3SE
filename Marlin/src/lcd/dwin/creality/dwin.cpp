@@ -264,13 +264,30 @@ bool dwin_abort_flag = false; // Flag to reset feedrate, return to Home
 
     void start() {
       if (!enabled || phase) return;
-      phase = 6;
+      phase = 7; // Pending completion rendering and UART drainage; no GPIO edge yet.
       deadline = millis();
     }
 
     void tick() {
       if (!enabled) { cancel(); return; }
-      if (!phase || PENDING(millis(), deadline)) return;
+      if (!phase) return;
+      // Acknowledgement, job changes and safety owners must not leave a late alert.
+      if (!marlin.isRunning() || marlin.wait_for_user || TERN0(ADVANCED_PAUSE_FEATURE, checkkey == AdvancedPause)) { cancel(); return; }
+      const bool completed = HMI_flag.done_confirm_flag
+        && (TERN0(OCTOPRINT_PLUGIN, checkkey == M117Info)
+            || TERN0(SDSUPPORT, checkkey == PrintProcess || checkkey == ThumbPrint));
+      if (!completed) {
+        // SD completion can be observed while a menu still owns the screen.
+        if (phase == 7 && TERN0(SDSUPPORT, HMI_flag.print_finish)) return;
+        cancel(); return;
+      }
+      if (phase == 7) {
+        if (TERN0(M9001_DRAW_PROTOCOL, HostPrint::finish_pending()) || !DWIN_TransmitIdle()) return;
+        phase = 6;
+        deadline = millis();
+        return; // Start on the next UI tick, as in the physically validated B3 sequence.
+      }
+      if (PENDING(millis(), deadline)) return;
       // Fixed-frequency confirmation: short, short, long (80 / 80 / 240 ms),
       // with 80 ms gaps. No delays, tone queue, samples or serial traffic.
       const bool sounding = !(phase & 1);
@@ -335,6 +352,11 @@ bool G29_flag = false;
 #define DWIN_LANGUAGE_EEPROM_ADDRESS 0x02  // Between 0x01 and 0x63 (EEPROM_OFFSET-1)
 #define DWIN_AUTO_BED_EEPROM_ADDRESS 0x03  // Hot bed automatic pid target value
 #define DWIN_AUTO_NOZZ_EEPROM_ADDRESS 0x05 // Nozzle automatic pid target value
+
+// Keep the common menu-number setup in one call site instead of repeating ten arguments.
+static void NO_INLINE Draw_Menu_IntValue(const uint16_t background, const uint16_t y, const uint16_t value) {
+  DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, background, 3, VALUERANGE_X, y, value);
+}
 
 void Draw_Leveling_Highlight(const bool sel)
 {
@@ -1516,7 +1538,7 @@ static void __attribute__((unused)) Draw_Nozzle_Temp_Label(const bool is_sel = t
   Draw_Menu_Line(0, ICON_SetEndTemp);
   HMI_ValueStruct.E_Temp = thermalManager.degTargetHotend(0);
   LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
-  DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(0) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+  Draw_Menu_IntValue(Color_Bg_Black, MBASE(0) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
   DWIN_ICON_Show(HMI_flag.language, LANGUAGE_Hotend, 42, MBASE(0) + JPN_OFFSET);
 }
 
@@ -2031,7 +2053,7 @@ void Item_Prepare_CExtrude(const uint8_t row)
         // DWIN_ICON_Show(ICON, ICON_More, 208, MBASE(row) - 3);
       }
       Draw_Menu_Line(row, ICON_MoveZ);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row), CZ_AFTER_HOMING);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(row), CZ_AFTER_HOMING);
     }
 #endif
 
@@ -2276,15 +2298,15 @@ static void Show_Temp_Default_Data(const uint8_t line, uint8_t index)
   case TEMP_CASE_TEMP:
     HMI_ValueStruct.E_Temp = thermalManager.degTargetHotend(0);
     LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
     break;
   case TEMP_CASE_BED:
     HMI_ValueStruct.Bed_Temp = thermalManager.degTargetBed();
     LIMIT(HMI_ValueStruct.Bed_Temp, BED_MINTEMP, BED_MAX_TARGET);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
     break;
   case TEMP_CASE_FAN:
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(line) + TEMP_SET_OFFSET, fans[0].speed);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(line) + TEMP_SET_OFFSET, fans[0].speed);
     break;
   default:
     break;
@@ -2299,7 +2321,7 @@ void Item_Tune_Speed(const uint8_t row)
     DWIN_ICON_Show(HMI_flag.language, LANGUAGE_PrintSpeed, 42, MBASE(row) + JPN_OFFSET);
 #endif
     Draw_Menu_Line(row, ICON_Speed);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row) + PRINT_SET_OFFSET, motion.feedrate_percentage);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(row) + PRINT_SET_OFFSET, motion.feedrate_percentage);
   }
 }
 
@@ -2313,7 +2335,7 @@ void Item_Tune_Temp(const uint8_t row)
 #endif
 #endif
     Draw_Menu_Line(row, ICON_HotendTemp);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetHotend(0));
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetHotend(0));
   }
 }
 
@@ -2327,7 +2349,7 @@ void Item_Tune_Flow(const uint8_t row)
 #endif
 #endif
     Draw_Menu_Line(row, ICON_StepE);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row) + PRINT_SET_OFFSET, planner.flow_percentage[0]);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(row) + PRINT_SET_OFFSET, planner.flow_percentage[0]);
   }
 }
 
@@ -2342,7 +2364,7 @@ void Item_Tune_Bed(const uint8_t row)
 #endif
 #endif
     Draw_Menu_Line(row, ICON_BedTemp);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetBed());
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetBed());
   }
 }
 
@@ -2356,7 +2378,7 @@ void Item_Tune_Fan(const uint8_t row)
 #endif
 #endif
     Draw_Menu_Line(row, ICON_FanSpeed);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(row) + PRINT_SET_OFFSET, fans[0].speed);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(row) + PRINT_SET_OFFSET, fans[0].speed);
   }
 }
 
@@ -2509,7 +2531,7 @@ void Draw_Tune_Menu()
       if (HMI_flag.language < Language_Max) {
         DWIN_ICON_Show(HMI_flag.language, LANGUAGE_PrintSpeed, TUNE_MENU_START_X + 42, THUMB_MBASE(row) + JPN_OFFSET);
         Thumb_Draw_Menu_Line(row, ICON_Speed);
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(row) + PRINT_SET_OFFSET, motion.feedrate_percentage);
+        Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(row) + PRINT_SET_OFFSET, motion.feedrate_percentage);
       }
     }
 
@@ -2517,7 +2539,7 @@ void Draw_Tune_Menu()
       if (HMI_flag.language < Language_Max) {
         DWIN_ICON_Show(HMI_flag.language, LANGUAGE_Hotend, TUNE_MENU_START_X + 42, THUMB_MBASE(row) + JPN_OFFSET);
         Thumb_Draw_Menu_Line(row, ICON_HotendTemp);
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetHotend(0));
+        Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetHotend(0));
       }
     }
 
@@ -2525,7 +2547,7 @@ void Draw_Tune_Menu()
       if (HMI_flag.language < Language_Max) {
         DWIN_ICON_Show(HMI_flag.language, LANGUAGE_MoveE, TUNE_MENU_START_X + 42, THUMB_MBASE(row) + JPN_OFFSET);
         Thumb_Draw_Menu_Line(row, ICON_StepE);
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(row) + PRINT_SET_OFFSET, planner.flow_percentage[0]);
+        Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(row) + PRINT_SET_OFFSET, planner.flow_percentage[0]);
       }
     }
 
@@ -2533,7 +2555,7 @@ void Draw_Tune_Menu()
       if (HMI_flag.language < Language_Max) {
         DWIN_ICON_Show(HMI_flag.language, LANGUAGE_Bedend, TUNE_MENU_START_X + 42, THUMB_MBASE(row) + JPN_OFFSET);
         Thumb_Draw_Menu_Line(row, ICON_BedTemp);
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetBed());
+        Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(row) + PRINT_SET_OFFSET, thermalManager.degTargetBed());
       }
     }
 
@@ -2541,7 +2563,7 @@ void Draw_Tune_Menu()
       if (HMI_flag.language < Language_Max) {
         DWIN_ICON_Show(HMI_flag.language, LANGUAGE_Fan, TUNE_MENU_START_X + 42, THUMB_MBASE(row) + JPN_OFFSET);
         Thumb_Draw_Menu_Line(row, ICON_FanSpeed);
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(row) + PRINT_SET_OFFSET, fans[0].speed);
+        Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(row) + PRINT_SET_OFFSET, fans[0].speed);
       }
     }
 
@@ -3945,6 +3967,8 @@ static bool G29_small(void) //
     }
 
     bool show_status(const char * const text) {
+      // Completion owns the panel until explicit dismissal or a new job.
+      if (HMI_flag.done_confirm_flag && checkkey == M117Info) return true;
       if (!hasThumbnail || !(OctoRefresh || isPaused || marlin.printJobOngoing() || marlin.printingIsPaused())) return false;
       // Reuse the scrolling title buffer; keep the original job title intact.
       strncpy(shift_name, text, sizeof(shift_name) - 1);
@@ -4374,7 +4398,7 @@ void HMI_ETemp()
       {
         checkkey = PLAPreheat;
         ui.material_preset[0].hotend_temp = HMI_ValueStruct.E_Temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
         DWIN_UpdateLCD();
         return;
       }
@@ -4382,7 +4406,7 @@ void HMI_ETemp()
       {
         checkkey = TPUPreheat;
         ui.material_preset[1].hotend_temp = HMI_ValueStruct.E_Temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
         DWIN_UpdateLCD();
         return;
       }
@@ -4391,7 +4415,7 @@ void HMI_ETemp()
       {
         checkkey = PETGPreheat;
         ui.material_preset[2].hotend_temp = HMI_ValueStruct.E_Temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
         DWIN_UpdateLCD();
         return;
       }
@@ -4399,7 +4423,7 @@ void HMI_ETemp()
       {
         checkkey = ABSPreheat;
         ui.material_preset[3].hotend_temp = HMI_ValueStruct.E_Temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
         DWIN_UpdateLCD();
         return;
       }
@@ -4409,12 +4433,12 @@ void HMI_ETemp()
         checkkey = TemperatureID;
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }
     #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
     #endif    
       }
       else
@@ -4423,14 +4447,14 @@ void HMI_ETemp()
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
           checkkey = ThumbTune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }else{
           checkkey = Tune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }
     #else
         checkkey = Tune;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
     #endif
       }
 #if ENABLED(USE_SWITCH_POWER_200W)
@@ -4449,22 +4473,22 @@ void HMI_ETemp()
     if (0 == HMI_ValueStruct.show_mode)
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
       if(hasThumbnail){
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Select_Color, THUMB_MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
       }else{
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
       }  
     #else 
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(temp_line) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
     #endif  
     else
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
       if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Select_Color, THUMB_MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
       }else{
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
       }  
     #else
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(temp_line) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
     #endif
   }
 }
@@ -4483,15 +4507,15 @@ void HMI_EFlow()
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
           checkkey = ThumbTune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
         }else{
           checkkey = Tune;
-           DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+           Draw_Menu_IntValue(Color_Bg_Black, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
         }
          planner.set_flow(0, HMI_ValueStruct.E_Flow);  
     #else
         checkkey = Tune;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
         planner.set_flow(0, HMI_ValueStruct.E_Flow);
     #endif
      
@@ -4504,12 +4528,12 @@ void HMI_EFlow()
 
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+            Draw_Menu_IntValue(Select_Color, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
         }  
     #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+        Draw_Menu_IntValue(Select_Color, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
     #endif
 
 
@@ -4582,12 +4606,12 @@ void HMI_BedTemp()
         ui.material_preset[0].bed_temp = HMI_ValueStruct.Bed_Temp;
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
         }  
       #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
       #endif
         DWIN_UpdateLCD();
         return;
@@ -4598,12 +4622,12 @@ void HMI_BedTemp()
         ui.material_preset[1].bed_temp = HMI_ValueStruct.Bed_Temp;
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
         }  
       #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
       #endif
         DWIN_UpdateLCD();
         return;
@@ -4615,12 +4639,12 @@ void HMI_BedTemp()
         ui.material_preset[2].bed_temp = HMI_ValueStruct.Bed_Temp;
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
         }  
       #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
       #endif
         DWIN_UpdateLCD();
         return;
@@ -4631,12 +4655,12 @@ void HMI_BedTemp()
         ui.material_preset[3].bed_temp = HMI_ValueStruct.Bed_Temp;
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
         }  
       #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
       #endif
         DWIN_UpdateLCD();
         return;
@@ -4647,12 +4671,12 @@ void HMI_BedTemp()
         checkkey = TemperatureID;
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }  
     #else
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
     #endif
       }
       else
@@ -4660,14 +4684,14 @@ void HMI_BedTemp()
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
           checkkey = ThumbTune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }else{
         checkkey = Tune;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }
     #else
         checkkey = Tune;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
     #endif      
       }
 #if ENABLED(USE_SWITCH_POWER_200W)
@@ -4686,24 +4710,24 @@ void HMI_BedTemp()
     {
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
       if(hasThumbnail){
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Select_Color, THUMB_MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       }else{
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       }  
     #else
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(bed_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
     #endif  
     }
     else
     {
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
       if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Select_Color, THUMB_MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       }else{
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       }  
     #else
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(bed_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
     #endif  
     }
   }
@@ -4765,12 +4789,12 @@ void HMI_FanSpeed()
         ui.material_preset[0].fan_speed = HMI_ValueStruct.Fan_speed;
         #if ENABLED(DWIN_RENDER_THUMBNAIL)
           if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
           }else{
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
           }  
         #else
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
         #endif
         DWIN_UpdateLCD();
         return;
@@ -4782,12 +4806,12 @@ void HMI_FanSpeed()
         
         #if ENABLED(DWIN_RENDER_THUMBNAIL)
           if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
           }else{
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
           }  
         #else
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
         #endif
         DWIN_UpdateLCD();
         return;
@@ -4797,7 +4821,7 @@ void HMI_FanSpeed()
       {
         checkkey = PETGPreheat;
         ui.material_preset[2].fan_speed = HMI_ValueStruct.Fan_speed;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
         DWIN_UpdateLCD();
         return;
       }
@@ -4805,7 +4829,7 @@ void HMI_FanSpeed()
       {
         checkkey = ABSPreheat;
         ui.material_preset[3].fan_speed = HMI_ValueStruct.Fan_speed;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
         DWIN_UpdateLCD();
         return;
       }
@@ -4815,12 +4839,12 @@ void HMI_FanSpeed()
         checkkey = TemperatureID;
         #if ENABLED(DWIN_RENDER_THUMBNAIL)
           if(hasThumbnail){
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
           }else{
-            DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+            Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
           }  
         #else
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         #endif
       }
       else
@@ -4828,14 +4852,14 @@ void HMI_FanSpeed()
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
           checkkey = ThumbTune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }else{  
           checkkey = Tune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }
       #else
           checkkey = Tune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
       #endif    
       }
       thermalManager.set_fan_speed(0, HMI_ValueStruct.Fan_speed);
@@ -4848,24 +4872,24 @@ void HMI_FanSpeed()
     {
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }  
     #else
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+      Draw_Menu_IntValue(Select_Color, MBASE(fan_line) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
     #endif  
     }
     else
     {
     #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail && HMI_ValueStruct.show_mode >= -1){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }  
     #else
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+      Draw_Menu_IntValue(Select_Color, MBASE(fan_line) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
     #endif  
     }
   }
@@ -4886,14 +4910,14 @@ void HMI_PrintSpeed()
       #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
           checkkey = ThumbTune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
         }else{
           checkkey = Tune;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+          Draw_Menu_IntValue(Color_Bg_Black, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
         }  
       #else
         checkkey = Tune;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
       #endif
 
       return;
@@ -4903,12 +4927,12 @@ void HMI_PrintSpeed()
     // print_speed value
      #if ENABLED(DWIN_RENDER_THUMBNAIL)
         if(hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(select_tune.now + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
         }  
       #else
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_tune.now + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
       #endif          
 
   }
@@ -5296,15 +5320,15 @@ void update_variable()
 // Tune page temperature update
 #if HAS_HOTEND
     if (_new_hotend_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, _hotendtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, _hotendtarget);
 #endif
 #if HAS_HEATED_BED
     if (_new_bed_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, _bedtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, _bedtarget);
 #endif
 #if HAS_FAN
     if (_new_fanspeed)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, _fanspeed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, _fanspeed);
 #endif
   }
   else if (checkkey == TemperatureID)
@@ -5312,15 +5336,15 @@ void update_variable()
 // Temperature page temperature update
 #if HAS_HOTEND
     if (_new_hotend_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TEMP_CASE_TEMP), _hotendtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TEMP_CASE_TEMP), _hotendtarget);
 #endif
 #if HAS_HEATED_BED
     if (_new_bed_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TEMP_CASE_BED), _bedtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TEMP_CASE_BED), _bedtarget);
 #endif
 #if HAS_FAN
     if (_new_fanspeed)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TEMP_CASE_FAN), _fanspeed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TEMP_CASE_FAN), _fanspeed);
 #endif
   }
 
@@ -5425,15 +5449,15 @@ void update_middle_variable()
 // Tune page temperature update
 #if HAS_HOTEND
     if (_new_hotend_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, _hotendtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, _hotendtarget);
 #endif
 #if HAS_HEATED_BED
     if (_new_bed_target)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, _bedtarget);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, _bedtarget);
 #endif
 #if HAS_FAN
     if (_new_fanspeed)
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, _fanspeed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, _fanspeed);
 #endif
   }
   else if (checkkey == TemperatureID)
@@ -7708,17 +7732,17 @@ void Draw_Display_Menu()
     // There's no graphical asset for this label, so we just write it as string
     DWIN_Draw_Label(MBASE(2 - scroll), F("Max Brightness(%)"));
     Draw_Menu_Line(2 - scroll, ICON_PrintSize);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2 - scroll) + 3, ((MAX_SCREEN_BRIGHTNESS - 164) * 100) / 66);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(2 - scroll) + 3, ((MAX_SCREEN_BRIGHTNESS - 164) * 100) / 66);
 
     // There's no graphical asset for this label, so we just write it as string
     DWIN_Draw_Label(MBASE(3 - scroll), F("Dimm Brightness(%)"));
     Draw_Menu_Line(3 - scroll, ICON_Hardware_version);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(3 - scroll) + 3, ((DIMM_SCREEN_BRIGHTNESS - 164) * 100) / 66);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(3 - scroll) + 3, ((DIMM_SCREEN_BRIGHTNESS - 164) * 100) / 66);
 
     // There's no graphical asset for this label, so we just write it as string
     DWIN_Draw_Label(MBASE(4 - scroll), F(" Mins Before Dimm"));
     Draw_Menu_Line(4 - scroll, ICON_PrintTime);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(4 - scroll) + 3, TURN_OFF_TIME);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(4 - scroll) + 3, TURN_OFF_TIME);
     constexpr uint8_t done_item = 5, store_item = 5 + ENABLED(DWIN_PRINT_DONE_SOUND);
   #else
     constexpr uint8_t done_item = 2, store_item = 2 + ENABLED(DWIN_PRINT_DONE_SOUND);
@@ -7778,19 +7802,19 @@ void HMI_Display_Menu()
     case 2: // Max Brightness
       checkkey = Max_LCD_Bright;
       // LIMIT(HMI_ValueStruct.LCD_MaxBright, 0, 100);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(2) + 3, ((MAX_SCREEN_BRIGHTNESS - 164) * 100) / 66);
+      Draw_Menu_IntValue(Select_Color, MBASE(2) + 3, ((MAX_SCREEN_BRIGHTNESS - 164) * 100) / 66);
       EncoderRate.enabled = true;
       break;
     case 3: // Dim Brightness
       checkkey = Dimm_Bright;
       // LIMIT(HMI_ValueStruct.LCD_DimmBright, 0, 100);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(3) + 3, ((DIMM_SCREEN_BRIGHTNESS - 164) * 100) / 66);
+      Draw_Menu_IntValue(Select_Color, MBASE(3) + 3, ((DIMM_SCREEN_BRIGHTNESS - 164) * 100) / 66);
       EncoderRate.enabled = true;
       break;
     case 4: // Dim Time
       checkkey = DimmTime;
       // LIMIT(HMI_ValueStruct.LCD_DimmBright, 0, 100);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
+      Draw_Menu_IntValue(Select_Color, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
       EncoderRate.enabled = true;
       break;
   
@@ -7834,7 +7858,7 @@ void HMI_Display_Menu()
         EncoderRate.enabled = false;
         LIMIT(HMI_ValueStruct.LCD_MaxBright, 5, 100);
         checkkey = Display_Menu;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.LCD_MaxBright);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(2) + 3, HMI_ValueStruct.LCD_MaxBright);
         int16_t luminance = 164 + ((HMI_ValueStruct.LCD_MaxBright * 66) / 100);
         MAX_SCREEN_BRIGHTNESS = luminance;
         DWIN_Backlight_SetLuminance(luminance);
@@ -7843,7 +7867,7 @@ void HMI_Display_Menu()
       }
 
       LIMIT(HMI_ValueStruct.LCD_MaxBright, 5, 100);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.LCD_MaxBright);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(2) + 3, HMI_ValueStruct.LCD_MaxBright);
     }
 
     void HMI_LCDDimm()
@@ -7857,7 +7881,7 @@ void HMI_Display_Menu()
         EncoderRate.enabled = false;
         LIMIT(HMI_ValueStruct.LCD_DimmBright, 0, 100);
         checkkey = Display_Menu;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(3) + 3, HMI_ValueStruct.LCD_DimmBright);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(3) + 3, HMI_ValueStruct.LCD_DimmBright);
         int16_t luminance = 164 + ((HMI_ValueStruct.LCD_DimmBright * 66) / 100);
         DIMM_SCREEN_BRIGHTNESS = luminance;
         // save to eeprom
@@ -7865,7 +7889,7 @@ void HMI_Display_Menu()
       }
 
       LIMIT(HMI_ValueStruct.LCD_DimmBright, 0, 100);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(3) + 3, HMI_ValueStruct.LCD_DimmBright);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(3) + 3, HMI_ValueStruct.LCD_DimmBright);
     }
 
     void HMI_DimmTime()
@@ -7879,14 +7903,14 @@ void HMI_Display_Menu()
         EncoderRate.enabled = false;
         LIMIT(HMI_ValueStruct.Dimm_Time, 1, 60);
         checkkey = Display_Menu;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
         TURN_OFF_TIME = HMI_ValueStruct.Dimm_Time;
         // save to eeprom
         return;
       }
 
       LIMIT(HMI_ValueStruct.Dimm_Time, 1, 60);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(4) + 3, HMI_ValueStruct.Dimm_Time);
     }
 #endif
 
@@ -7903,14 +7927,14 @@ void HMI_Display_Menu()
       EncoderRate.enabled = false;
       LIMIT(HMI_ValueStruct.Z_height, 10, 100);
       checkkey = Prepare;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), HMI_ValueStruct.Z_height);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), HMI_ValueStruct.Z_height);
       CZ_AFTER_HOMING = HMI_ValueStruct.Z_height;
       // save to eeprom
       return;
     }
 
     LIMIT(HMI_ValueStruct.Z_height, 10, 100);
-    DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), HMI_ValueStruct.Z_height);
+    Draw_Menu_IntValue(Color_Bg_Black, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), HMI_ValueStruct.Z_height);
   }
 #endif  
 
@@ -7930,14 +7954,14 @@ void HMI_Display_Menu()
       // Menu Line with Nozzle Icon
       Draw_Menu_Line(1, ICON_HotendTemp);
       // Current Value of NoozleTemp
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(1) + 3, thermalManager.degTargetHotend(0));
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(1) + 3, thermalManager.degTargetHotend(0));
 
       // There's no graphical asset for this label, so we just write it as string
       DWIN_Draw_Label(MBASE(2), F("Ext. Length(mm)"));
       // Menu Line with Extrusion Icon
       Draw_Menu_Line(2, ICON_StepE);
       // Current Value of Extrusion Length
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
 
       // There's no graphical asset for this label, so we just write it as string
       DWIN_Draw_Label(MBASE(3), F("Proceed"));
@@ -7986,12 +8010,12 @@ void HMI_Display_Menu()
           checkkey = custom_extrude_temp;
           HMI_ValueStruct.E_Temp = thermalManager.degTargetHotend(0);
           LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Select_Color, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
           EncoderRate.enabled = true;
           break;
         case 2: // Extrusion Length
           checkkey = custom_extrude_length;
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
+          Draw_Menu_IntValue(Select_Color, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
           EncoderRate.enabled = true;
           break;
         case 3: // Confirm
@@ -8045,14 +8069,14 @@ void HMI_Display_Menu()
         EncoderRate.enabled = false;
         LIMIT(HMI_ValueStruct.E_Temp, 190, thermalManager.hotend_max_target(0));
         checkkey = CExtrude_Menu;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
         thermalManager.setTargetHotend(HMI_ValueStruct.E_Temp, 0);
 
         return;
       }
 
       LIMIT(HMI_ValueStruct.E_Temp, 190, thermalManager.hotend_max_target(0));
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(1) + 3, HMI_ValueStruct.E_Temp);
     }
 
     void HMI_CustomExtrudeLength()
@@ -8066,12 +8090,12 @@ void HMI_Display_Menu()
         EncoderRate.enabled = false;
         LIMIT(HMI_ValueStruct.Extrusion_Length, 10, 500);
         checkkey = CExtrude_Menu;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
+        Draw_Menu_IntValue(Color_Bg_Black, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
         return;
       }
 
       LIMIT(HMI_ValueStruct.Extrusion_Length, 10, 500);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(2) + 3, HMI_ValueStruct.Extrusion_Length);
     }
 #endif    
 
@@ -8366,7 +8390,7 @@ void HMI_Prepare()
 #if ENABLED(DWIN_ZHOME_MENU)     
     case PREPARE_CASE_ZHEIGHT: // Z height
       checkkey = ZHeight;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), CZ_AFTER_HOMING);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(PREPARE_CASE_ZHEIGHT + MROWS - index_prepare), CZ_AFTER_HOMING);
       EncoderRate.enabled = true;
       break;
 #endif
@@ -9456,12 +9480,12 @@ void HMI_Temperature()
       LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
       #if ENABLED(DWIN_RENDER_THUMBNAIL) // ? Thumb Enabled
         if (hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
         }
       #else // ? Thumb Not Enabled
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.E_Temp);
       #endif // ? End ThumbEnabled
         EncoderRate.enabled = true;
       HMI_ValueStruct.show_mode = -1;
@@ -9475,12 +9499,12 @@ void HMI_Temperature()
       
       #if ENABLED(DWIN_RENDER_THUMBNAIL) // ? Thumb Enabled
         if (hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
         }
       #else // ? Thumb Not Enabled
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+        Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       #endif // ? End ThumbEnabled
       EncoderRate.enabled = true;
       HMI_ValueStruct.show_mode = -1;
@@ -9491,12 +9515,12 @@ void HMI_Temperature()
       HMI_ValueStruct.Fan_speed = fans[0].speed;
       #if ENABLED(DWIN_RENDER_THUMBNAIL) // ? Thumb Enabled
         if (hasThumbnail){
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, THUMB_MBASE(select_temp.now + ThumbMROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }else{
-          DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+          Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
         }
       #else // ? Thumb Not Enabled
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+        Draw_Menu_IntValue(Select_Color, MBASE(select_temp.now + MROWS - index_temp) + TEMP_SET_OFFSET, HMI_ValueStruct.Fan_speed);
       #endif // ? End ThumbEnabled
       EncoderRate.enabled = true;
       HMI_ValueStruct.show_mode = -1; // Solve the problem of wrong rows of selected numbers 20230721
@@ -9539,14 +9563,14 @@ void HMI_Temperature()
 
       uint8_t i = 0;
       Draw_Menu_Line(++i, ICON_SetEndTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
 #if HAS_HEATED_BED
       Draw_Menu_Line(++i, ICON_SetBedTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
 #endif
 #if HAS_FAN
       Draw_Menu_Line(++i, ICON_FanSpeed);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
 #endif
 #if ENABLED(EEPROM_SETTINGS)
       Draw_Menu_Line(++i, ICON_WriteEEPROM);
@@ -9598,14 +9622,14 @@ void HMI_Temperature()
       Draw_Back_First();
       uint8_t i = 0;
       Draw_Menu_Line(++i, ICON_SetEndTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
 #if HAS_HEATED_BED
       Draw_Menu_Line(++i, ICON_SetBedTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
 #endif
 #if HAS_FAN
       Draw_Menu_Line(++i, ICON_FanSpeed);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
 #endif
 #if ENABLED(EEPROM_SETTINGS)
       Draw_Menu_Line(++i, ICON_WriteEEPROM);
@@ -9650,14 +9674,14 @@ void HMI_Temperature()
       Draw_Back_First();
       uint8_t i = 0;
       Draw_Menu_Line(++i, ICON_SetEndTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
 #if HAS_HEATED_BED
       Draw_Menu_Line(++i, ICON_SetBedTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
 #endif
 #if HAS_FAN
       Draw_Menu_Line(++i, ICON_FanSpeed);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
 #endif
 #if ENABLED(EEPROM_SETTINGS)
       Draw_Menu_Line(++i, ICON_WriteEEPROM);
@@ -9700,14 +9724,14 @@ void HMI_Temperature()
       Draw_Back_First();
       uint8_t i = 0;
       Draw_Menu_Line(++i, ICON_SetEndTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
 #if HAS_HEATED_BED
       Draw_Menu_Line(++i, ICON_SetBedTemp);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
 #endif
 #if HAS_FAN
       Draw_Menu_Line(++i, ICON_FanSpeed);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Color_Bg_Black, 3, VALUERANGE_X, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
+      Draw_Menu_IntValue(Color_Bg_Black, MBASE(i) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
 #endif
 #if ENABLED(EEPROM_SETTINGS)
       Draw_Menu_Line(++i, ICON_WriteEEPROM);
@@ -10661,6 +10685,7 @@ void HMI_M117Info()
   if (encoder_diffState == ENCODER_DIFF_ENTER)
   {
     // If enter go back to main menu
+    HMI_flag.done_confirm_flag = false;
     Goto_MainMenu();
     HMI_flag.Refresh_bottom_flag = true; // Flag not to refresh bottom parameters --Flag not to refresh bottom parameters
   }
@@ -10840,7 +10865,7 @@ void HMI_ThumbTune() {
       HMI_flag.Refresh_bottom_flag = true;
       checkkey = ThumbPrintSpeed;
       HMI_ValueStruct.print_speed = motion.feedrate_percentage;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(TUNE_CASE_SPEED + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+      Draw_Menu_IntValue(Select_Color, THUMB_MBASE(TUNE_CASE_SPEED + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
       EncoderRate.enabled = true;
       break;
     #if HAS_HOTEND
@@ -10849,7 +10874,7 @@ void HMI_ThumbTune() {
       checkkey = ThumbETemp;
       HMI_ValueStruct.E_Temp = thermalManager.degTargetHotend(0);
       LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(TUNE_CASE_TEMP + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+      Draw_Menu_IntValue(Select_Color, THUMB_MBASE(TUNE_CASE_TEMP + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
       EncoderRate.enabled = true;
       break;
 
@@ -10858,7 +10883,7 @@ void HMI_ThumbTune() {
       checkkey = ThumbEFlow;
       HMI_ValueStruct.E_Flow = planner.flow_percentage[0];
       LIMIT(HMI_ValueStruct.E_Flow, FLOW_MINVAL, FLOW_MAXVAL);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(TUNE_CASE_FLOW + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+      Draw_Menu_IntValue(Select_Color, THUMB_MBASE(TUNE_CASE_FLOW + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
       EncoderRate.enabled = true;
       break;
     #endif
@@ -10868,14 +10893,14 @@ void HMI_ThumbTune() {
       checkkey = ThumbBedTemp;
       HMI_ValueStruct.Bed_Temp = thermalManager.degTargetBed();
       LIMIT(HMI_ValueStruct.Bed_Temp, BED_MINTEMP, BED_MAX_TARGET);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(TUNE_CASE_BED + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+      Draw_Menu_IntValue(Select_Color, THUMB_MBASE(TUNE_CASE_BED + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       EncoderRate.enabled = true;
       break;
     case TUNE_CASE_FAN: // Fan speed
       HMI_flag.Refresh_bottom_flag = true;
       checkkey = ThumbFanSpeed;
       HMI_ValueStruct.Fan_speed = fans[0].speed;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, THUMB_MBASE(TUNE_CASE_FAN + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+      Draw_Menu_IntValue(Select_Color, THUMB_MBASE(TUNE_CASE_FAN + ThumbMROWS - thumb_index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
       EncoderRate.enabled = true;
       break;
     #endif
@@ -10970,7 +10995,7 @@ void HMI_Tune()
     case TUNE_CASE_SPEED: // Print speed
       checkkey = PrintSpeed;
       HMI_ValueStruct.print_speed = motion.feedrate_percentage;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(TUNE_CASE_SPEED + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
+      Draw_Menu_IntValue(Select_Color, MBASE(TUNE_CASE_SPEED + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.print_speed);
       EncoderRate.enabled = true;
       break;
 #if HAS_HOTEND
@@ -10978,7 +11003,7 @@ void HMI_Tune()
       checkkey = ETemp;
       HMI_ValueStruct.E_Temp = thermalManager.degTargetHotend(0);
       LIMIT(HMI_ValueStruct.E_Temp, HEATER_0_MINTEMP, thermalManager.hotend_max_target(0));
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(TUNE_CASE_TEMP + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Temp);
       EncoderRate.enabled = true;
       break;
 
@@ -10986,7 +11011,7 @@ void HMI_Tune()
       checkkey = EFlow;
       HMI_ValueStruct.E_Flow = planner.flow_percentage[0];
       LIMIT(HMI_ValueStruct.E_Flow, FLOW_MINVAL, FLOW_MAXVAL);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(TUNE_CASE_FLOW + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
+      Draw_Menu_IntValue(Select_Color, MBASE(TUNE_CASE_FLOW + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.E_Flow);
       EncoderRate.enabled = true;
       break;
 
@@ -10996,7 +11021,7 @@ void HMI_Tune()
       checkkey = BedTemp;
       HMI_ValueStruct.Bed_Temp = thermalManager.degTargetBed();
       LIMIT(HMI_ValueStruct.Bed_Temp, BED_MINTEMP, BED_MAX_TARGET);
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
+      Draw_Menu_IntValue(Select_Color, MBASE(TUNE_CASE_BED + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Bed_Temp);
       EncoderRate.enabled = true;
       break;
 #endif
@@ -11004,7 +11029,7 @@ void HMI_Tune()
     case TUNE_CASE_FAN: // Fan speed
       checkkey = FanSpeed;
       HMI_ValueStruct.Fan_speed = fans[0].speed;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
+      Draw_Menu_IntValue(Select_Color, MBASE(TUNE_CASE_FAN + MROWS - index_tune) + PRINT_SET_OFFSET, HMI_ValueStruct.Fan_speed);
       EncoderRate.enabled = true;
       break;
 #endif
@@ -11031,9 +11056,8 @@ void HMI_Tune()
 
 #if HAS_PREHEAT
 
-/* PLA Preheat */
-void HMI_PLAPreheatSetting()
-{
+// Selection, value precision and editor hand-off are identical for all material presets.
+static void NO_INLINE HMI_PreheatSetting(select_t &selection, const uint8_t preset, const uint8_t temperature_item) {
   ENCODER_DiffState encoder_diffState = get_encoder_state();
   if (encoder_diffState == ENCODER_DIFF_NO)
     return;
@@ -11041,52 +11065,52 @@ void HMI_PLAPreheatSetting()
   // Avoid flicker by updating only the previous menu
   if (encoder_diffState == ENCODER_DIFF_CW)
   {
-    if (select_PLA.inc(1 + PREHEAT_CASE_TOTAL))
-      Move_Highlight(1, select_PLA.now);
+    if (selection.inc(1 + PREHEAT_CASE_TOTAL))
+      Move_Highlight(1, selection.now);
   }
   else if (encoder_diffState == ENCODER_DIFF_CCW)
   {
-    if (select_PLA.dec())
-      Move_Highlight(-1, select_PLA.now);
+    if (selection.dec())
+      Move_Highlight(-1, selection.now);
   }
   else if (encoder_diffState == ENCODER_DIFF_ENTER)
   {
-    switch (select_PLA.now)
+    switch (selection.now)
     {
     case 0: // Back
       checkkey = TemperatureID;
-      select_temp.set(TEMP_CASE_PLA);
-      index_temp = MROWS;
+      select_temp.set(temperature_item);
+      index_temp = _MAX(MROWS, select_temp.now);
       HMI_ValueStruct.show_mode = -1;
       Draw_Temperature_Menu();
       break;
 #if HAS_HOTEND
     case PREHEAT_CASE_TEMP: // Nozzle temperature
       checkkey = ETemp;
-      HMI_ValueStruct.E_Temp = ui.material_preset[0].hotend_temp;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[0].hotend_temp);
+      HMI_ValueStruct.E_Temp = ui.material_preset[preset].hotend_temp;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[preset].hotend_temp);
       EncoderRate.enabled = true;
       break;
 #endif
 #if HAS_HEATED_BED
     case PREHEAT_CASE_BED: // Bed temperature
       checkkey = BedTemp;
-      HMI_ValueStruct.Bed_Temp = ui.material_preset[0].bed_temp;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[0].bed_temp);
+      HMI_ValueStruct.Bed_Temp = ui.material_preset[preset].bed_temp;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[preset].bed_temp);
       EncoderRate.enabled = true;
       break;
 #endif
 #if HAS_FAN
     case PREHEAT_CASE_FAN: // Fan speed
       checkkey = FanSpeed;
-      HMI_ValueStruct.Fan_speed = ui.material_preset[0].fan_speed;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[0].fan_speed);
+      HMI_ValueStruct.Fan_speed = ui.material_preset[preset].fan_speed;
+      Draw_Menu_IntValue(Select_Color, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[preset].fan_speed);
       EncoderRate.enabled = true;
       break;
 #endif
 #if ENABLED(EEPROM_SETTINGS)
     case PREHEAT_CASE_SAVE:
-    { // Save PLA configuration
+    { // Save preset configuration
       const bool success = settings.save();
       HMI_AudioFeedback(success);
     }
@@ -11099,213 +11123,14 @@ void HMI_PLAPreheatSetting()
   DWIN_UpdateLCD();
 }
 
-/* TPU Preheat */
-void HMI_TPUPreheatSetting()
-{
-  ENCODER_DiffState encoder_diffState = get_encoder_state();
-  if (encoder_diffState == ENCODER_DIFF_NO)
-    return;
-
-  // Avoid flicker by updating only the previous menu
-  if (encoder_diffState == ENCODER_DIFF_CW)
-  {
-    if (select_TPU.inc(1 + PREHEAT_CASE_TOTAL))
-      Move_Highlight(1, select_TPU.now);
-  }
-  else if (encoder_diffState == ENCODER_DIFF_CCW)
-  {
-    if (select_TPU.dec())
-      Move_Highlight(-1, select_TPU.now);
-  }
-  else if (encoder_diffState == ENCODER_DIFF_ENTER)
-  {
-    switch (select_TPU.now)
-    {
-    case 0: // Back
-      checkkey = TemperatureID;
-      select_temp.set(TEMP_CASE_TPU);
-      index_temp = MROWS;
-      HMI_ValueStruct.show_mode = -1;
-      Draw_Temperature_Menu();
-      break;
-#if HAS_HOTEND
-    case PREHEAT_CASE_TEMP: // Set nozzle temperature
-      checkkey = ETemp;
-      HMI_ValueStruct.E_Temp = ui.material_preset[1].hotend_temp;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[1].hotend_temp);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if HAS_HEATED_BED
-    case PREHEAT_CASE_BED: // Set bed temperature
-      checkkey = BedTemp;
-      HMI_ValueStruct.Bed_Temp = ui.material_preset[1].bed_temp;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[1].bed_temp);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if HAS_FAN
-    case PREHEAT_CASE_FAN: // Set fan speed
-      checkkey = FanSpeed;
-      HMI_ValueStruct.Fan_speed = ui.material_preset[1].fan_speed;
-      DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[1].fan_speed);
-      EncoderRate.enabled = true;
-      break;
-#endif
-#if ENABLED(EEPROM_SETTINGS)
-    case PREHEAT_CASE_SAVE:
-    { // Save ABS configuration
-      const bool success = settings.save();
-      HMI_AudioFeedback(success);
-    }
-    break;
-#endif
-    default:
-      break;
-    }
-  }
-  DWIN_UpdateLCD();
-}
-
+void HMI_PLAPreheatSetting() { HMI_PreheatSetting(select_PLA, 0, TEMP_CASE_PLA); }
+void HMI_TPUPreheatSetting() { HMI_PreheatSetting(select_TPU, 1, TEMP_CASE_TPU); }
 
 #if ENABLED(EXTRA_PREHEAT_LABELS)
-  /* PETG Preheat */
-  void HMI_PETGPreheatSetting()
-  {
-    ENCODER_DiffState encoder_diffState = get_encoder_state();
-    if (encoder_diffState == ENCODER_DIFF_NO)
-      return;
-
-    // Avoid flicker by updating only the previous menu
-    if (encoder_diffState == ENCODER_DIFF_CW)
-    {
-      if (select_PETG.inc(1 + PREHEAT_CASE_TOTAL))
-        Move_Highlight(1, select_PETG.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_CCW)
-    {
-      if (select_PETG.dec())
-        Move_Highlight(-1, select_PETG.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_ENTER)
-    {
-      switch (select_PETG.now)
-      {
-      case 0: // Back
-        checkkey = TemperatureID;
-        select_temp.set(TEMP_CASE_PETG);
-        index_temp = _MAX(MROWS, select_temp.now);
-        HMI_ValueStruct.show_mode = -1;
-        Draw_Temperature_Menu();
-        break;
-  #if HAS_HOTEND
-      case PREHEAT_CASE_TEMP: // Set nozzle temperature
-        checkkey = ETemp;
-        HMI_ValueStruct.E_Temp = ui.material_preset[2].hotend_temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[2].hotend_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_HEATED_BED
-      case PREHEAT_CASE_BED: // Set bed temperature
-        checkkey = BedTemp;
-        HMI_ValueStruct.Bed_Temp = ui.material_preset[2].bed_temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[2].bed_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_FAN
-      case PREHEAT_CASE_FAN: // Set fan speed
-        checkkey = FanSpeed;
-        HMI_ValueStruct.Fan_speed = ui.material_preset[2].fan_speed;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[2].fan_speed);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if ENABLED(EEPROM_SETTINGS)
-      case PREHEAT_CASE_SAVE:
-      { // Save PETG configuration
-        const bool success = settings.save();
-        HMI_AudioFeedback(success);
-      }
-      break;
-  #endif
-      default:
-        break;
-      }
-    }
-    DWIN_UpdateLCD();
-  }
-
-  /* ABS Preheat */
-  void HMI_ABSPreheatSetting()
-  {
-    ENCODER_DiffState encoder_diffState = get_encoder_state();
-    if (encoder_diffState == ENCODER_DIFF_NO)
-      return;
-
-    // Avoid flicker by updating only the previous menu
-    if (encoder_diffState == ENCODER_DIFF_CW)
-    {
-      if (select_ABS.inc(1 + PREHEAT_CASE_TOTAL))
-        Move_Highlight(1, select_ABS.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_CCW)
-    {
-      if (select_ABS.dec())
-        Move_Highlight(-1, select_ABS.now);
-    }
-    else if (encoder_diffState == ENCODER_DIFF_ENTER)
-    {
-      switch (select_ABS.now)
-      {
-      case 0: // Back
-        checkkey = TemperatureID;
-        select_temp.set(TEMP_CASE_ABS);
-        index_temp = _MAX(MROWS, select_temp.now);
-        HMI_ValueStruct.show_mode = -1;
-        Draw_Temperature_Menu();
-        break;
-  #if HAS_HOTEND
-      case PREHEAT_CASE_TEMP: // Set nozzle temperature
-        checkkey = ETemp;
-        HMI_ValueStruct.E_Temp = ui.material_preset[3].hotend_temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_TEMP) + TEMP_SET_OFFSET, ui.material_preset[3].hotend_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_HEATED_BED
-      case PREHEAT_CASE_BED: // Set bed temperature
-        checkkey = BedTemp;
-        HMI_ValueStruct.Bed_Temp = ui.material_preset[3].bed_temp;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_BED) + TEMP_SET_OFFSET, ui.material_preset[3].bed_temp);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if HAS_FAN
-      case PREHEAT_CASE_FAN: // Set fan speed
-        checkkey = FanSpeed;
-        HMI_ValueStruct.Fan_speed = ui.material_preset[3].fan_speed;
-        DWIN_Draw_IntValue(true, true, 0, font8x16, Color_White, Select_Color, 3, VALUERANGE_X, MBASE(PREHEAT_CASE_FAN) + TEMP_SET_OFFSET, ui.material_preset[3].fan_speed);
-        EncoderRate.enabled = true;
-        break;
-  #endif
-  #if ENABLED(EEPROM_SETTINGS)
-      case PREHEAT_CASE_SAVE:
-      { // Save ABS configuration
-        const bool success = settings.save();
-        HMI_AudioFeedback(success);
-      }
-      break;
-  #endif
-      default:
-        break;
-      }
-    }
-    DWIN_UpdateLCD();
-  }
+  void HMI_PETGPreheatSetting() { HMI_PreheatSetting(select_PETG, 2, TEMP_CASE_PETG); }
+  void HMI_ABSPreheatSetting() { HMI_PreheatSetting(select_ABS, 3, TEMP_CASE_ABS); }
 #endif
-#endif
+#endif // HAS_PREHEAT
 
 /* Max Speed */
 void HMI_MaxSpeed()
@@ -13642,12 +13467,22 @@ void HMI_Auto_Bed_PID(void)
     // finishc job, clear controls and allow go back main window
   void Goto_ThumbFinish()
   {
+    // Host completion cannot displace a stopped machine or an active user prompt.
+    if (!marlin.isRunning() || marlin.wait_for_user || TERN0(ADVANCED_PAUSE_FEATURE, checkkey == AdvancedPause)) return;
+    if (HMI_flag.done_confirm_flag && checkkey == M117Info) return;
+    TERN_(M9001_DRAW_PROTOCOL, LcdDraw::cancel());
     if (!HMI_flag.done_confirm_flag) {
       HMI_flag.done_confirm_flag = true;
       TERN_(DWIN_PRINT_DONE_SOUND, PrintDoneSound::start());
     }
     TERN_(M9001_DRAW_PROTOCOL, HostPrint::clear_status());
     OctoRefresh = false; // stop octoprint updates
+    EncoderRate.enabled = false;
+    #if ENABLED(DWIN_RENDER_THUMBNAIL)
+      // Native menus can occupy the thumbnail area. Preserve it only when its
+      // current owner is a thumbnail view (including its Tune/editor screens).
+      if (!WITHIN(checkkey, ThumbPrint, ThumbPrint_window)) Clear_Thumb_UpperArea();
+    #endif
     checkkey = M117Info;
     Clear_Below_Area();
     Draw_Mid_Status_Area(true);
@@ -13690,7 +13525,7 @@ void HMI_Auto_Bed_PID(void)
       DWIN_ICON_Not_Filter_Show(HMI_flag.language, LANGUAGE_Confirm, OK_BUTTON_X, 225);
     }
 
-    
+    DWIN_UpdateLCD(); // Publish progress and Confirm after the status-bar refresh.
   }
 
 

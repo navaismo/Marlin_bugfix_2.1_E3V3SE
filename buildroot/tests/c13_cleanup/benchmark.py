@@ -80,7 +80,7 @@ def main():
     exe=ROOT/'.pio/c13-cleanup/native-benchmark';exe.parent.mkdir(parents=True,exist_ok=True)
     subprocess.run(['clang++','-std=c++17','-O1','-g','-fsanitize=address,undefined','-DLCD_DRAW_NATIVE_TEST',
                     str(ROOT/'test/c13_cleanup/harness.cpp'),str(ROOT/'Marlin/src/e3v3se/LcdDraw.cpp'),'-o',str(exe)],check=True)
-    original=subprocess.check_output(['git','-C','/home/shaka/Projects/Python/OctoPrint-LCD_E3V3SE','show',
+    original=subprocess.check_output(['git','-C',(str(Path.home()) + '/Projects/Python/OctoPrint-LCD_E3V3SE'),'show',
                                       '9d28be81958c37b8c2606e29e32648b208a0f537:octoprint_LCD_E3V3SE/__init__.py'],text=True)
     method=next(n for n in ast.walk(ast.parse(original)) if isinstance(n,ast.FunctionDef) and n.name=='send_image_to_marlin')
     namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),'baseline_sender','exec'),namespace)
