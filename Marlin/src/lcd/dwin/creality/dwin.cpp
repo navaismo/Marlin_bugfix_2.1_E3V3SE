@@ -76,6 +76,9 @@ lin 3D Printer Firmware
 #include "../../../e3v3se/AutoOffset.h"
 #include "../../../e3v3se/OctoHost.h"
 #if ENABLED(M9001_DRAW_PROTOCOL)
+  #include "../../../e3v3se/HostBrowser.h"
+#endif
+#if ENABLED(M9001_DRAW_PROTOCOL)
   #include "../../../e3v3se/LcdDraw.h"
 #endif
 #include "../../../e3v3se/PLRSettings.h"
@@ -4121,7 +4124,7 @@ void Goto_MainMenu()
   TERN(HAS_ONESTEP_LEVELING, ICON_Leveling, ICON_StartInfo)(select_page.now == 3);
 }
 
-inline ENCODER_DiffState get_encoder_state()
+inline ENCODER_DiffState get_encoder_state(const bool cancel_drawing=true)
 {
   static millis_t Encoder_ms = 0;
   const millis_t ms = millis();
@@ -4130,7 +4133,9 @@ inline ENCODER_DiffState get_encoder_state()
   const ENCODER_DiffState state = Encoder_ReceiveAnalyze();
   if (state != ENCODER_DIFF_NO) {
     #if ENABLED(M9001_DRAW_PROTOCOL)
-      LcdDraw::cancel();
+      if (cancel_drawing) LcdDraw::cancel();
+    #else
+      (void)cancel_drawing;
     #endif
     Encoder_ms = ms + ENCODER_WAIT_MS;
   }
@@ -6079,6 +6084,139 @@ void Draw_Print_File_Menu()
   }
   Redraw_SD_List();
 }
+#elif ENABLED(M9001_DRAW_PROTOCOL)
+namespace HostBrowser { namespace UI {
+  bool visible() { return checkkey == SelectFile; }
+  bool ready_to_start() {
+    return marlin.isRunning() && !marlin.printJobOngoing() && !marlin.wait_for_user
+        && !planner.has_blocks_queued();
+  }
+  bool supports_leveling() {
+    return ALL(USER_LEVEL_CHECK, AUTO_BED_LEVELING_BILINEAR) && DISABLED(PROBE_MANUALLY);
+  }
+  bool level_bed() {
+    #if ALL(USER_LEVEL_CHECK, AUTO_BED_LEVELING_BILINEAR) && DISABLED(PROBE_MANUALLY)
+      Popup_Window_Home();
+      RUN_AND_WAIT_GCODE_CMD(G28_STR, true);
+      if (!visible()) return false;
+      if (!marlin.isRunning() || !motion.all_axes_trusted()) {
+        DWIN_CalibrationFailed(true);
+        return false;
+      }
+
+      HMI_flag.G29_finish_flag = false;
+      HMI_flag.G29_level_not_normal = true;
+      Popup_Window_Leveling();
+      RUN_AND_WAIT_GCODE_CMD("G29", true);
+      if (!visible()) return false;
+      const bool complete = marlin.isRunning() && motion.all_axes_trusted() && planner.leveling_active
+                         && !HMI_flag.G29_level_not_normal && TERN1(SHOW_GRID_VALUES, HMI_flag.G29_finish_flag);
+      HMI_flag.G29_finish_flag = false;
+      if (!complete) DWIN_CalibrationFailed();
+      return complete;
+    #else
+      return false;
+    #endif
+  }
+  void back() { Goto_MainMenu(); }
+  static void clear_menu() {
+    Clear_Title_Bar();
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, 25, 239, 265);
+    HMI_flag.Refresh_bottom_flag = false;
+  }
+  void list() {
+    clear_menu();
+    if (HMI_flag.language < Language_Max)
+      DWIN_ICON_Show(HMI_flag.language, LANGUAGE_SelectFile, TITLE_X, TITLE_Y);
+  }
+  static void draw_button(const uint8_t icon, const uint16_t x, const uint16_t y, const bool selected) {
+    const uint8_t language = HMI_flag.language < Language_Max ? HMI_flag.language : uint8_t(English);
+    DWIN_ICON_Not_Filter_Show(language, icon, x, y);
+    DWIN_Draw_Rectangle(0, selected ? Button_Select_Color : Color_Bg_Black,
+                        x - 2, y - 2, x + BUTTON_W + 2, y + BUTTON_H + 1);
+  }
+  void connecting() {
+    const char *const lines[] = {
+      "Please use OctoPrint", "to start the print or",
+      "install the plugin to", "start prints from here"
+    };
+    for (uint8_t i = 0; i < COUNT(lines); ++i) {
+      const uint16_t x = (DWIN_WIDTH - MENU_CHR_W * strlen(lines[i])) / 2;
+      DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, x, 84 + 24 * i, (char *)lines[i]);
+    }
+    draw_button(LANGUAGE_Cancel, (DWIN_WIDTH - BUTTON_W) / 2, 209, true);
+  }
+  void row(const uint8_t line, const RowIcon icon, const char *label, const bool selected) {
+    // Limit erasure to the menu's native row. The status text has its own area.
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, MBASE(line) - 8, 239, MBASE(line) + 26);
+    if (icon == BACK_ICON) Draw_Back_First(selected);
+    else {
+      Draw_Menu_Line(line, icon == FILE_ICON ? ICON_File : icon == FOLDER_ICON ? ICON_Folder : 0, label);
+      if (selected) Draw_Menu_Cursor(line);
+    }
+  }
+  void cursor(const uint8_t from, const uint8_t to) {
+    Erase_Menu_Cursor(from);
+    Draw_Menu_Cursor(to);
+  }
+  void preview() {
+    clear_menu();
+    DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 4, 4, F("File preview"));
+    thumbnail_placeholder();
+  }
+  void thumbnail_placeholder() {
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 10, 25, 123, 122);
+    DWIN_ICON_Not_Filter_Show(Background_ICON, BG_PRINTING_CIRCLE_MIN, 10, 27);
+  }
+  void details(const uint32_t seconds, const uint32_t filament_mm) {
+    char value[16];
+    DWIN_Draw_String(false, false, font6x12, Color_White, Color_Bg_Black, 124, 32, F("Estimated time"));
+    if (seconds)
+      snprintf(value, sizeof(value), "%lu:%02lu", (unsigned long)(seconds / 3600),
+               (unsigned long)(seconds / 60 % 60));
+    else strcpy(value, "--");
+    DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 124, 51, value);
+    DWIN_Draw_String(false, false, font6x12, Color_White, Color_Bg_Black, 124, 76, F("Filament"));
+    if (filament_mm)
+      snprintf(value, sizeof(value), "%lu.%02lu m", (unsigned long)(filament_mm / 1000),
+               (unsigned long)(filament_mm / 10 % 100));
+    else strcpy(value, "--");
+    DWIN_Draw_String(false, false, font6x12, Color_Yellow, Color_Bg_Black, 124, 95, value);
+  }
+  void filename(const uint8_t line, char *text) {
+    const uint16_t y = 126 + 18 * line;
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 8, y, 231, y + 16);
+    DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 12, y, text);
+  }
+  void preview_controls(const PreviewChoice choice, const bool ready, const bool level_before_print) {
+    constexpr uint8_t y = 209;
+    if (ready && supports_leveling()) {
+      DWIN_Draw_Rectangle(0, choice == PreviewChoice::LEVEL_BED ? Button_Select_Color : Color_Bg_Black,
+                          22, 179, 216, 205);
+      DWIN_Draw_String(false, false, font8x16, Color_White, Color_Bg_Black, 30, 184, F("Bed leveling"));
+      DWIN_ICON_Show(ICON, level_before_print ? ICON_LEVEL_CALIBRATION_ON : ICON_LEVEL_CALIBRATION_OFF, 173, 182);
+    }
+    draw_button(LANGUAGE_Cancel, 24, y, choice == PreviewChoice::CANCEL);
+    if (ready) draw_button(LANGUAGE_Confirm, 132, y, choice == PreviewChoice::PRINT);
+  }
+  void status(const char *text) {
+    DWIN_Draw_Rectangle(1, Color_Bg_Black, 0, 244, 239, 265);
+    if (*text) DWIN_Draw_String(false, false, font8x16, Color_Yellow, Color_Bg_Black, 8, 246, (char *)text);
+  }
+  void started() {
+    HostPrint::clear_status();
+    HMI_flag.done_confirm_flag = HMI_flag.print_finish = false;
+    TERN_(DWIN_PRINT_DONE_SOUND, PrintDoneSound::cancel());
+    Clear_Thumb_UpperArea();
+    Clear_Title_Bar();
+    Goto_ThumbPrint();
+  }
+} }
+
+void Draw_Print_File_Menu() {
+  HostBrowser::open();
+  Draw_Mid_Status_Area(true);
+}
 #else
 void Draw_Print_File_Menu() {
   Clear_Main_Window();
@@ -6719,6 +6857,12 @@ void HMI_SelectFile()
     }
   }
   DWIN_UpdateLCD();
+}
+#elif ENABLED(M9001_DRAW_PROTOCOL)
+void HMI_SelectFile() {
+  const ENCODER_DiffState state = get_encoder_state(false);
+  HostBrowser::tick(state == ENCODER_DIFF_CW ? 1 : state == ENCODER_DIFF_CCW ? -1
+                    : state == ENCODER_DIFF_ENTER ? 2 : 0);
 }
 #else
 void HMI_SelectFile() {
@@ -12601,6 +12745,7 @@ void DWIN_HandleScreen()
   //   SERIAL_ECHOLNPGM("prev_checkkey:", prev_checkkey, ", checkkey:", checkkey);
   //   prev_checkkey = checkkey;
   // }
+  TERN_(M9001_DRAW_PROTOCOL, HostBrowser::leave_if_hidden());
   switch (checkkey)
   {
   #if ENABLED(M9001_DRAW_PROTOCOL)

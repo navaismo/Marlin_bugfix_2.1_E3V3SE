@@ -52,7 +52,7 @@ Project-wide highlights; the [branch details](#this-firmware-variant) identify w
   <img src="docs/assets/lcd/main-leveling.png" width="80" alt="Native Leveling icon">
 </p>
 
-Standard-theme LCD artwork from the [TJC project](https://github.com/eduard-sukharev/TJC-firmware-reverse-engineering); these are resource images, not complete screen captures. On this host-only variant, Print opens the upload-to-host message with Back; it does not browse SD jobs. [Artwork credits and provenance](docs/assets/README.md).
+Standard-theme LCD artwork from the [TJC project](https://github.com/eduard-sukharev/TJC-firmware-reverse-engineering); these are resource images, not complete screen captures. On this host-only variant, Print opens the [native OctoPrint file browser](docs/octoprint-file-browser.md). [Artwork credits and provenance](docs/assets/README.md).
 
 <p align="center">
   <img src="docs/assets/aura/AURA.svg" width="480" alt="AURA — Adaptive Unified Rate Advance — Project R89">

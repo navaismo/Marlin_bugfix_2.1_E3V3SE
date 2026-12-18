@@ -69,8 +69,8 @@
   ],
   "build": {
     "STM32F103RET6_creality": {
-      "ram": 18104,
-      "flash": 225856
+      "flash": 232384,
+      "ram": 18824
     }
   }
 }
