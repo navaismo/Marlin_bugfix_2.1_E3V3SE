@@ -152,7 +152,7 @@ def main():
     text = SOURCE.read_text()
     functions = "\n".join(function(text, prefix) for prefix in (
         "template <typename T>\ninline bool Apply_Encoder(",
-        "inline ENCODER_DiffState get_encoder_state()",
+        "inline ENCODER_DiffState get_encoder_state(",
         "void HMI_Move_Done(", "void HMI_Move_E()", "void HMI_AxisMove()",
     ))
     stubs = STUBS.replace("void dispatch() {", "void HMI_Move_E();\nvoid HMI_AxisMove();\nvoid dispatch() {")
