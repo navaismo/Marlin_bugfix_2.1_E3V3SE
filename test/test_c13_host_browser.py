@@ -67,6 +67,7 @@ int main() {
     else if (line == "X") { visible = false; HostBrowser::leave_if_hidden(); }
     else if (line == "A") HostBrowser::connection_changed();
     else if (line == "F") leveling_ok = false;
+    else if (line == "!") std::cout << "BLOCKS " << HostBrowser::blocks_legacy_start() << '\n';
     else if (line[0] == 'B') HostBrowser::receive(line.c_str());
     else if (line[0] == '?') {
       std::cout << HostBrowser::preview_drawing(std::stoul(line.substr(1))) << '\n';
@@ -277,6 +278,20 @@ class FirmwareBrowserTests(unittest.TestCase):
         self.assertEqual(self.open(0), [])
         self.assertTrue(self.requests(self.step(3010), "K"))
         self.assertIn("STATUS OctoPrint disconnected", self.step(6010))
+
+    def test_missing_or_disabled_browser_cannot_block_normal_host_card(self):
+        self.step("O")
+        self.assertEqual(self.step("!"), ["BLOCKS 0"])
+        self.open(0)
+        self.assertEqual(self.step("!"), ["BLOCKS 1"])
+        self.assertNotIn("BACK", self.step("B X00000000 00ABCDEE"))
+        self.assertIn("BACK", self.step("B X00000000 00ABCDEF"))
+        self.assertEqual(self.step("!"), ["BLOCKS 0"])
+
+    def test_timeout_releases_browser_session_for_normal_host_card(self):
+        self.open(0)
+        self.step(3010, 6010)
+        self.assertEqual(self.step("!"), ["BLOCKS 0"])
 
 
 if __name__ == "__main__":

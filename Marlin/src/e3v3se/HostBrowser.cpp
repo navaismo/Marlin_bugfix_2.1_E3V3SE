@@ -1,7 +1,7 @@
 // GPLv3. Native OctoPrint browser. File paths and directory snapshots stay on the host.
 #include "../inc/MarlinConfig.h"
 
-#if ENABLED(M9001_DRAW_PROTOCOL)
+#if ENABLED(OCTOPRINT_FILE_BROWSER)
 
 #include "HostBrowser.h"
 #include "LcdDraw.h"
@@ -74,8 +74,7 @@ namespace HostBrowser {
   }
 
   static void fail(const char *message) {
-    if (pending == THUMBNAIL) LcdDraw::cancel();
-    pending = NONE;
+    dismiss(true);
     screen = ERROR;
     UI::list();
     UI::row(0, UI::BACK_ICON, nullptr, true);
@@ -84,7 +83,7 @@ namespace HostBrowser {
 
   bool owns_screen() { return screen != CLOSED && UI::visible(); }
 
-  bool blocks_legacy_start() { return owns_screen() && (session || screen != ERROR); }
+  bool blocks_legacy_start() { return owns_screen() && session; }
 
   bool preview_drawing(const uint32_t sid) {
     return owns_screen() && screen == PREVIEW && pending == THUMBNAIL && sid == waiting;
@@ -380,6 +379,14 @@ namespace HostBrowser {
     const char kind = *p++;
     uint32_t id, a, b;
     if (!word(p, id)) return true;
+
+    // The plugin can revoke a browser session without claiming a print started.
+    if (kind == 'X' && !id && session && field(p, a) && !*p && a == session) {
+      dismiss(true);
+      screen = CLOSED;
+      UI::back();
+      return true;
+    }
 
     if (kind == 'J' && session && (!id || (start_id && id == start_id))
         && field(p, a) && !*p && a == session) {

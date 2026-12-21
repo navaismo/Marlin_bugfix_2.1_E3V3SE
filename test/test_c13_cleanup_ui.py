@@ -46,6 +46,7 @@ prefix=r'''
 #include <vector>
 #include "Marlin/src/core/macros.h"
 #define M9001_DRAW_PROTOCOL 1
+#define OCTOPRINT_FILE_BROWSER 1
 #define DWIN_CREALITY_320_LCD 1
 #define OCTOPRINT_PLUGIN 1
 #define DWIN_RENDER_THUMBNAIL 1
@@ -173,6 +174,10 @@ int main(){
   assert(false);return {};
  };
  Goto_MainMenu();assert(checkkey==MainMenu&&icons==4&&HostPrint::total_minutes==0);
+ // Reserved browser records cannot fall through to a decoded S/F/etc. parameter.
+ parser.command_ptr="M9000 B J00000001 ABCDEF12";parser.key='S';parser.value=1;
+ GcodeSuite::M9000();assert(checkkey==MainMenu);
+ parser.command_ptr="M9000";parser.key=0;parser.value=0;
  clock_ms=100;event=ENCODER_DIFF_ENTER;HMI_MainMenu();
  assert(checkkey==SelectFile&&HostBrowser::opened);
  clock_ms+=30;event=ENCODER_DIFF_ENTER;HMI_SelectFile();assert(checkkey==MainMenu&&!HostBrowser::opened);

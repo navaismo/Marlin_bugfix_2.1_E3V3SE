@@ -52,7 +52,7 @@ Project-wide highlights; the [branch details](#this-firmware-variant) identify w
   <img src="docs/assets/lcd/main-leveling.png" width="80" alt="Native Leveling icon">
 </p>
 
-Standard-theme LCD artwork from the [TJC project](https://github.com/eduard-sukharev/TJC-firmware-reverse-engineering); these are resource images, not complete screen captures. On this host-only variant, Print opens the [native OctoPrint file browser](docs/octoprint-file-browser.md). [Artwork credits and provenance](docs/assets/README.md).
+Standard-theme LCD artwork from the [TJC project](https://github.com/eduard-sukharev/TJC-firmware-reverse-engineering); these are resource images, not complete screen captures. On C13 Pure/EVA01, enabling `OCTOPRINT_FILE_BROWSER` and the matching plugin setting makes Print open the [native OctoPrint file browser](docs/octoprint-file-browser.md). Both options default OFF. [Artwork credits and provenance](docs/assets/README.md).
 
 <p align="center">
   <img src="docs/assets/aura/AURA.svg" width="480" alt="AURA — Adaptive Unified Rate Advance — Project R89">
@@ -189,6 +189,7 @@ These are marginal linked-memory measurements, not source-file sizes. Most contr
 | LCD Z Home menu | Edit the post-homing Z height. Optional stored field; selected configurations may have different EEPROM layouts. | All seven variants | OFF: C13 SD; ON: other variants | +564 B | +4 B |
 | MeatPack | Compress host serial G-code traffic. Serial protocol support; not a motion engine. | All seven variants | ON: host variants; OFF: standalone SD | +816 B | +40 B |
 | Native resonance testing | Generate native resonance calibration sweeps. FT Motion calibration; independent from Pinput host events. | All seven variants | Auto (profile/policy) | +4,544 B | +192 B |
+| OctoPrint file browser (`OCTOPRINT_FILE_BROWSER`) | Browse local host uploads and confirm a print from the stock LCD; requires M9001 v2 and the plugin browser switch | C13 Pure / EVA01 only | OFF | See [matched builds](docs/octoprint-file-browser.md#build-and-verification) | See matched builds |
 | OctoPrint plugin integration | Integrate host controls and printing status with the LCD. Selectable legacy/host branches; fixed ON in Pure/EVA. Legacy OFF control currently fails compilation (HostPrint guard). | C13 SD+host, C14 SD+host; fixed ON: C13 Pure, C13 EVA01, C14 Pure | ON | UNMEASURED | UNMEASURED |
 | One Click Print | Preview/start the selected newest SD print. Requires SD; unavailable in host-only Pure/EVA. | C13 SD, C13 SD+host, C14 SD, C14 SD+host | ON: standalone SD; OFF: host variants | +560 B | +0 B |
 | Pinput resonance events | Correlate resonance sweeps with the host plugin. Derives RESONANCE_TEST, FT_MOTION and EMERGENCY_PARSER. Package cost includes them unless already present. | C13 Pure, C13 EVA01, C13 SD+host, C14 Pure | OFF | +16,372 B | +572 B |

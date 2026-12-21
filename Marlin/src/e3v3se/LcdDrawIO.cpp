@@ -2,7 +2,9 @@
 #include "../inc/MarlinConfig.h"
 #if ENABLED(M9001_DRAW_PROTOCOL)
 #include "LcdDraw.h"
-#include "HostBrowser.h"
+#if ENABLED(OCTOPRINT_FILE_BROWSER)
+  #include "HostBrowser.h"
+#endif
 #include "../MarlinCore.h"
 #include "../module/planner.h"
 #if ENABLED(RESONANCE_TEST)
@@ -15,7 +17,7 @@ namespace LcdDrawIO {
   uint32_t now() { return millis(); }
   bool allowed(const uint8_t mode, const uint32_t sid) {
     // Thermal autostart alone is not host printing. Movement commands preempt drawing.
-    const bool visible = mode == 2 ? HostBrowser::preview_drawing(sid)
+    const bool visible = mode == 2 ? TERN0(OCTOPRINT_FILE_BROWSER, HostBrowser::preview_drawing(sid))
                         : checkkey == (mode == 1 ? HostCanvas : ThumbPrint);
     return visible && marlin.isRunning()
         && !marlin.printingIsPaused() && !marlin.wait_for_user && !planner.has_blocks_queued()
@@ -45,7 +47,9 @@ namespace LcdDrawIO {
   }
   int read() { return LCD_SERIAL.available() ? LCD_SERIAL.read() : -1; }
   void reply(const char *status, const uint32_t sid, const uint16_t seq) {
-    if (!strcmp(status, "ACK") || !strcmp(status, "DONE")) HostBrowser::preview_activity(sid);
+    #if ENABLED(OCTOPRINT_FILE_BROWSER)
+      if (!strcmp(status, "ACK") || !strcmp(status, "DONE")) HostBrowser::preview_activity(sid);
+    #endif
     char line[60];
     snprintf(line, sizeof(line), "M9001 %s %08lX %04X", status, (unsigned long)sid, seq);
     SERIAL_ECHOLN(line);

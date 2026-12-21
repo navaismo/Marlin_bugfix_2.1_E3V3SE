@@ -59,8 +59,13 @@ class ProtocolTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory(prefix="c13-draw-")
         cls.exe = Path(cls.temp.name) / "draw"
         subprocess.run(["clang++", "-std=c++17", "-g", "-O1", "-fsanitize=address,undefined",
-                        "-fno-omit-frame-pointer", "-DLCD_DRAW_NATIVE_TEST", str(ROOT/"test/c13_cleanup/harness.cpp"),
+                        "-fno-omit-frame-pointer", "-DLCD_DRAW_NATIVE_TEST", "-DOCTOPRINT_FILE_BROWSER=1", str(ROOT/"test/c13_cleanup/harness.cpp"),
                         str(ROOT/"Marlin/src/e3v3se/LcdDraw.cpp"), "-o", str(cls.exe)], check=True)
+        cls.off_exe = Path(cls.temp.name) / "draw-browser-off"
+        subprocess.run(["clang++", "-std=c++17", "-g", "-O1", "-fsanitize=address,undefined",
+                        "-DLCD_DRAW_NATIVE_TEST", "-DOCTOPRINT_FILE_BROWSER=0",
+                        str(ROOT/"test/c13_cleanup/harness.cpp"),
+                        str(ROOT/"Marlin/src/e3v3se/LcdDraw.cpp"), "-o", str(cls.off_exe)], check=True)
 
     @classmethod
     def tearDownClass(cls):
@@ -81,6 +86,15 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("ACK 00000002", out)
         self.assertIn("BOUNDS 00000002", out)
         self.assertNotIn("F ", out)
+
+    def test_disabled_browser_rejects_preview_but_preserves_normal_card(self):
+        script = ["V 2", packet("B", 2, b"\2"), packet("B", 3)]
+        result = subprocess.run([str(self.off_exe)], input="\n".join(script) + "\n",
+                                text=True, capture_output=True, check=True,
+                                env=dict(os.environ, ASAN_OPTIONS="detect_leaks=0"))
+        self.assertIn("FORMAT", result.stdout)
+        self.assertIn("ACK 00000003", result.stdout)
+        self.assertNotIn("ACK 00000002", result.stdout)
 
     def test_strip_bounds_truncation_and_palette_order(self):
         for strip in (bytes((2,239,24,2,1,2,3,4)),bytes((2,12,25,0,0,0)),

@@ -1,6 +1,6 @@
 // GPLv3. Bounded host drawing executor; full-screen ownership is explicit.
 #ifdef LCD_DRAW_NATIVE_TEST
-  #define ENABLED(V) 0
+  #include "../core/macros.h"
 #else
   #include "../inc/MarlinConfig.h"
 #endif
@@ -99,7 +99,7 @@ namespace LcdDraw {
     if (kind == 'B' && n != 9 && n != 10) { reply("FORMAT"); return; }
     if (kind == 'B' && (n == 9 || n == 10)) {
       const uint8_t mode = n == 10 ? packet[5] : 0;
-      if (n == 10 && mode != 1 && mode != 2) { reply("FORMAT"); return; }
+      if (n == 10 && mode != 1 && !(ENABLED(OCTOPRINT_FILE_BROWSER) && mode == 2)) { reply("FORMAT"); return; }
       if (sid == state.sid && state.phase == IDLE) { reply("ABORTED"); return; }
       if (sid == state.sid && (active() || state.phase == DONE)) {
         if (mode != state.mode) { reply("FORMAT"); return; }

@@ -75,7 +75,7 @@ lin 3D Printer Firmware
 
 #include "../../../e3v3se/AutoOffset.h"
 #include "../../../e3v3se/OctoHost.h"
-#if ENABLED(M9001_DRAW_PROTOCOL)
+#if ENABLED(OCTOPRINT_FILE_BROWSER)
   #include "../../../e3v3se/HostBrowser.h"
 #endif
 #if ENABLED(M9001_DRAW_PROTOCOL)
@@ -6084,7 +6084,7 @@ void Draw_Print_File_Menu()
   }
   Redraw_SD_List();
 }
-#elif ENABLED(M9001_DRAW_PROTOCOL)
+#elif ENABLED(OCTOPRINT_FILE_BROWSER)
 namespace HostBrowser { namespace UI {
   bool visible() { return checkkey == SelectFile; }
   bool ready_to_start() {
@@ -6858,7 +6858,7 @@ void HMI_SelectFile()
   }
   DWIN_UpdateLCD();
 }
-#elif ENABLED(M9001_DRAW_PROTOCOL)
+#elif ENABLED(OCTOPRINT_FILE_BROWSER)
 void HMI_SelectFile() {
   const ENCODER_DiffState state = get_encoder_state(false);
   HostBrowser::tick(state == ENCODER_DIFF_CW ? 1 : state == ENCODER_DIFF_CCW ? -1
@@ -12745,7 +12745,7 @@ void DWIN_HandleScreen()
   //   SERIAL_ECHOLNPGM("prev_checkkey:", prev_checkkey, ", checkkey:", checkkey);
   //   prev_checkkey = checkkey;
   // }
-  TERN_(M9001_DRAW_PROTOCOL, HostBrowser::leave_if_hidden());
+  TERN_(OCTOPRINT_FILE_BROWSER, HostBrowser::leave_if_hidden());
   switch (checkkey)
   {
   #if ENABLED(M9001_DRAW_PROTOCOL)
