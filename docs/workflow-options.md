@@ -18,6 +18,7 @@ These are this branch's actual dispatch inputs. Defaults below are the initial w
 | `extra_preheat_labels` | boolean | ON | EXTRA_PREHEAT_LABELS (two extra preheat materials) |
 | `ft_motion` | boolean | ON | FT_MOTION (configure with M493; disables legacy shaping menu) |
 | `meatpack` | boolean | ON | MEATPACK_ON_SERIAL_PORT_1 (host transmission compression) |
+| `octoprint_file_browser` | boolean | OFF | OCTOPRINT_FILE_BROWSER; C13 Pure/EVA01 only, enable the plugin browser setting too |
 | `pinput_resonance_events` | boolean | OFF | RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION) |
 | `print_done_sound` | boolean | ON | DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off) |
 | `preheat_alert` | boolean | OFF | PREHEAT_ALERT (beep when LCD preheating is complete) |

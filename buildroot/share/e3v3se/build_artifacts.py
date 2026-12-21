@@ -94,7 +94,7 @@ def collect(root, build_dir, elf, binary, mapfile, size_tool, compiler, macros, 
     last = re.search(rb' Last Updated: ([^\x00|]+)', data)
     usage = linked_usage(command([size_tool, '-A', str(elf)], root))
     gate = budget(usage, target, m)
-    for name in ('AURA', 'AURA_DIAGNOSTICS', 'FT_MOTION', 'TMC_DEBUG', 'MONITOR_DRIVER_STATUS', 'NO_STANDARD_MOTION'):
+    for name in ('AURA', 'AURA_DIAGNOSTICS', 'FT_MOTION', 'TMC_DEBUG', 'MONITOR_DRIVER_STATUS', 'NO_STANDARD_MOTION', 'OCTOPRINT_FILE_BROWSER'):
         expected = request['resolved_options'].get(name)
         if expected is not None and expected != (name in macros and macros[name] not in ('0', 'false')):
             raise ValueError(f'Compiler resolved {name} differently from requested configuration; inspect firmware dependency guards.')

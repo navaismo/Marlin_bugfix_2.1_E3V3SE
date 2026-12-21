@@ -95,6 +95,9 @@
     ],
     "resonance_test": [
       "RESONANCE_TEST"
+    ],
+    "octoprint_file_browser": [
+      "OCTOPRINT_FILE_BROWSER"
     ]
   },
   "new_inputs": {
@@ -219,8 +222,18 @@
           "type": "boolean",
           "default": true
         },
+        "octoprint_file_browser": {
+          "description": "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)",
+          "type": "boolean",
+          "default": false
+        },
         "pinput_resonance_events": {
           "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
           "type": "boolean",
           "default": false
         },
@@ -228,11 +241,6 @@
           "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
           "type": "boolean",
           "default": true
-        },
-        "preheat_alert": {
-          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
-          "type": "boolean",
-          "default": false
         },
         "skew_correction": {
           "description": "SKEW_CORRECTION",
@@ -325,8 +333,18 @@
           "type": "boolean",
           "default": true
         },
+        "octoprint_file_browser": {
+          "description": "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)",
+          "type": "boolean",
+          "default": false
+        },
         "pinput_resonance_events": {
           "description": "RESONANCE_TEST + PINPUT_RESONANCE_EVENTS (Pinput_Shaping; enables FT_MOTION)",
+          "type": "boolean",
+          "default": false
+        },
+        "preheat_alert": {
+          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
           "type": "boolean",
           "default": false
         },
@@ -334,11 +352,6 @@
           "description": "DWIN_PRINT_DONE_SOUND (completion sound and LCD switch; runtime default off)",
           "type": "boolean",
           "default": true
-        },
-        "preheat_alert": {
-          "description": "PREHEAT_ALERT (beep when LCD preheating is complete)",
-          "type": "boolean",
-          "default": false
         },
         "skew_correction": {
           "description": "SKEW_CORRECTION",

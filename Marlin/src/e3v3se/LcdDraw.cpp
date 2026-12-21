@@ -1,6 +1,6 @@
 // GPLv3. Bounded host drawing executor; full-screen ownership is explicit.
 #ifdef LCD_DRAW_NATIVE_TEST
-  #define ENABLED(V) 0
+  #include "../core/macros.h"
 #else
   #include "../inc/MarlinConfig.h"
 #endif
@@ -14,7 +14,7 @@ namespace LcdDraw {
     uint32_t sid, last_crc, stream_crc, deadline, session_end, wire_until;
     uint16_t seq;
     uint8_t data[PAYLOAD], length, pos, phase, frames, fence, fence_len, strip, filling;
-    bool fullscreen;
+    uint8_t mode;
   } state;
   static_assert(sizeof(state) <= 88, "Drawing state exceeds the C13 RAM budget.");
 
@@ -69,7 +69,7 @@ namespace LcdDraw {
   static uint8_t op_size(const uint8_t *p, uint8_t remain) {
     if (*p == 0) return remain >= 3 ? 3 : 0; // COLOR RGB565
     if (*p == 3) { // RECT16 x0,y0,x1,y1, big-endian uint16_t coordinates
-      if (!state.fullscreen || remain < 9) return 0;
+      if (state.mode != 1 || remain < 9) return 0;
       return word16(p + 1) <= word16(p + 5) && word16(p + 5) < 240
           && word16(p + 3) <= word16(p + 7) && word16(p + 7) < 320 ? 9 : 0;
     }
@@ -98,18 +98,18 @@ namespace LcdDraw {
     const uint32_t now = LcdDrawIO::now();
     if (kind == 'B' && n != 9 && n != 10) { reply("FORMAT"); return; }
     if (kind == 'B' && (n == 9 || n == 10)) {
-      const bool fullscreen = n == 10;
-      if (fullscreen && packet[5] != 1) { reply("FORMAT"); return; }
+      const uint8_t mode = n == 10 ? packet[5] : 0;
+      if (n == 10 && mode != 1 && !(ENABLED(OCTOPRINT_FILE_BROWSER) && mode == 2)) { reply("FORMAT"); return; }
       if (sid == state.sid && state.phase == IDLE) { reply("ABORTED"); return; }
       if (sid == state.sid && (active() || state.phase == DONE)) {
-        if (fullscreen != state.fullscreen) { reply("FORMAT"); return; }
+        if (mode != state.mode) { reply("FORMAT"); return; }
         reply(state.phase == DONE ? "DONE" : state.phase == WAIT ? "ACK" : "BUSY");
         return;
       }
-      if (active() || (fullscreen ? !LcdDrawIO::begin_fullscreen() : !LcdDrawIO::allowed(false))) {
+      if (active() || (mode == 1 ? !LcdDrawIO::begin_fullscreen() : !LcdDrawIO::allowed(mode, sid))) {
         LcdDrawIO::reply("BUSY", sid, 0); return;
       }
-      state.fullscreen = fullscreen;
+      state.mode = mode;
       state.sid = sid; state.seq = 0; state.stream_crc = 0xFFFFFFFFUL;
       state.last_crc = 0; state.length = state.pos = 0;
       state.phase = WAIT;
@@ -117,7 +117,7 @@ namespace LcdDraw {
       reply("ACK"); return;
     }
     if (sid != state.sid) { reply("SESSION"); return; }
-    if (kind == 'R' && n == 9 && state.fullscreen) {
+    if (kind == 'R' && n == 9 && state.mode == 1) {
       cancel();
       state.phase = IDLE;
       LcdDrawIO::end_fullscreen();
@@ -163,7 +163,7 @@ namespace LcdDraw {
   void tick() {
     if (!active()) return;
     const uint32_t now = LcdDrawIO::now();
-    if (!LcdDrawIO::allowed(state.fullscreen) || (state.phase != SETTLE && due(now, state.deadline)) || due(now, state.session_end)) { cancel(); return; }
+    if (!LcdDrawIO::allowed(state.mode, state.sid) || (state.phase != SETTLE && due(now, state.deadline)) || due(now, state.session_end)) { cancel(); return; }
     if (state.phase == DRAW) {
       const uint8_t *p = state.data + state.pos;
       if (*p == 0) {
