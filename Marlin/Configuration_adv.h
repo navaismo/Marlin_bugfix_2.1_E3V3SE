@@ -2225,6 +2225,10 @@
   #define M9001_DRAW_PROTOCOL
 #endif
 
+// Native OctoPrint uploads browser on C13 Pure/EVA01. Also enable it in the LCD plugin.
+// Costs additional Flash/RAM; host-only M9001 v2 is required. Off by default.
+//#define OCTOPRINT_FILE_BROWSER
+
 // Native encoder sound is independent of SD printing.
 #if ENABLED(DWIN_CREALITY_LCD)
   #define DWIN_LCD_BEEP

@@ -14,7 +14,7 @@ namespace LcdDraw {
 
 namespace LcdDrawIO {
   uint32_t now();
-  bool allowed(bool fullscreen=false);
+  bool allowed(uint8_t mode, uint32_t sid);
   bool begin_fullscreen();
   void end_fullscreen();
   uint8_t send(const uint8_t *frame, uint8_t length);

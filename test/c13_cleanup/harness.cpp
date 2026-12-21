@@ -4,12 +4,12 @@
 #include <deque>
 #include <iomanip>
 #include "../../Marlin/src/e3v3se/LcdDraw.h"
-static uint32_t clock_ms;
+static uint32_t clock_ms, preview_sid;
 static bool allowed = true, blocked = false, automatic = true;
 static std::deque<uint8_t> rx;
 namespace LcdDrawIO {
 uint32_t now() { return clock_ms; }
-bool allowed(bool) { return ::allowed; }
+bool allowed(uint8_t mode, uint32_t sid) { return ::allowed && (mode != 2 || sid == preview_sid); }
 bool begin_fullscreen() { return ::allowed; }
 void end_fullscreen() { std::cout << "CLOSED_UI\n"; }
 uint8_t send(const uint8_t *p, uint8_t n) {
@@ -36,6 +36,7 @@ int main() {
     else if (op == "G") { char c; unsigned n; std::cin >> c >> n; LcdDraw::before_command(c,n); }
     else if (op == "A") std::cin >> allowed;
     else if (op == "B") std::cin >> blocked;
+    else if (op == "V") std::cin >> preview_sid;
     else if (op == "H") std::cin >> automatic;
     else if (op == "R") { std::string s; std::cin >> s; for(size_t i=0;i<s.size();i+=2)rx.push_back(std::stoul(s.substr(i,2),nullptr,16)); }
     else return 2;

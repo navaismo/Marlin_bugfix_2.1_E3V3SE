@@ -27,6 +27,7 @@ prefix = r'''
 #define DWIN_LCD_BEEP 1
 #define DWIN_PRINT_DONE_SOUND SOUND_ENABLED
 #define M9001_DRAW_PROTOCOL 1
+#define OCTOPRINT_FILE_BROWSER 1
 #define DWIN_RENDER_THUMBNAIL 1
 #define OCTOPRINT_PLUGIN 1
 #define HAS_MEDIA SDSUPPORT
@@ -97,12 +98,18 @@ namespace LcdDraw{bool busy=false;bool active(){return busy;}void cancel(){busy=
 void DWIN_HandleScreen(){}void EachMomentUpdate(){}void HMI_SDCardUpdate(){}
 void Remove_card_window_check(){}
 struct {bool isPrinting(){return false;}}card;
-struct {char key=0;uint32_t value=0;const char *string_arg=nullptr;
+struct {char key=0;uint32_t value=0;const char *string_arg=nullptr,*command_ptr="M9000";
  bool seen(char c){return key==c;}bool seenval(char c){return seen(c);}
  bool boolval(char c){return seen(c)&&value;}bool value_bool(){return value;}
  int value_int(){return value;}uint32_t value_ulong(){return value;}
  uint16_t value_ushort(){return value;}uint8_t value_byte(){return value;}
  float value_float(){return value;}}parser;
+namespace HostBrowser {
+ bool receive(const char*){return false;}
+ void connection_changed(){}
+ bool blocks_legacy_start(){return false;}
+ bool owns_screen(){return false;}
+}
 struct GcodeSuite{static void M9000();};
 '''
 code = prefix + '\n#if ENABLED(DWIN_PRINT_DONE_SOUND)\n' + sound + '\n#endif\n'
