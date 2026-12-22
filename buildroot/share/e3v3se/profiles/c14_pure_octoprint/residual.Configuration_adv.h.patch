@@ -190,13 +190,17 @@
    #endif
  
    // Allow international symbols in long filenames. To display correctly, the
-@@ -2193,6 +2212,16 @@
+@@ -2193,6 +2212,20 @@
    //#define MARLIN_SNAKE
    //#define GAMES_EASTER_EGG          // Add extra blank lines above the "Games" sub-menu
  #endif
 +#if ENABLED(OCTOPRINT_PLUGIN) && DISABLED(SDSUPPORT)
 +  #define M9001_DRAW_PROTOCOL
 +#endif
++
++// Native OctoPrint uploads browser on C13/C14 Pure or EVA01. Also enable it in the LCD plugin.
++// Costs additional Flash/RAM; host-only M9001 v2 is required. Off by default.
++//#define OCTOPRINT_FILE_BROWSER
 +
 +// Native encoder sound is independent of SD printing.
 +#if ENABLED(DWIN_CREALITY_LCD)
@@ -207,7 +211,7 @@
  
  //
  // Additional options for DGUS / DWIN displays
-@@ -2395,6 +2424,7 @@
+@@ -2395,6 +2428,7 @@
   * Requires a display with a controllable backlight
   */
  //#define LCD_BACKLIGHT_TIMEOUT_MINS 1  // (minutes) Timeout before turning off the backlight
@@ -215,7 +219,7 @@
  
  #if defined(DISPLAY_SLEEP_MINUTES) || defined(LCD_BACKLIGHT_TIMEOUT_MINS)
    #define EDITABLE_DISPLAY_TIMEOUT      // Edit sleep / backlight timeout with M255 S<minutes> and a menu item
-@@ -2464,6 +2494,28 @@
+@@ -2464,6 +2498,28 @@
    #endif
  #endif
  
@@ -244,7 +248,7 @@
  // @section extruder
  
  /**
-@@ -2578,7 +2630,11 @@
+@@ -2578,7 +2634,11 @@
    #define PROBING_MARGIN_LEFT PROBING_MARGIN
    #define PROBING_MARGIN_RIGHT PROBING_MARGIN+10
    #define PROBING_MARGIN_FRONT PROBING_MARGIN
@@ -256,7 +260,7 @@
  #endif
  
  #if ANY(MESH_BED_LEVELING, AUTO_BED_LEVELING_UBL)
-@@ -3463,6 +3519,10 @@
+@@ -3463,6 +3523,10 @@
    #define  X_SLAVE_ADDRESS 0x03
    #define  Y_SLAVE_ADDRESS 0x03
    #define  Z_SLAVE_ADDRESS 0x03
@@ -267,7 +271,7 @@
    //#define X2_SLAVE_ADDRESS 0
    //#define Y2_SLAVE_ADDRESS 0
    //#define Z2_SLAVE_ADDRESS 0
-@@ -3474,7 +3534,7 @@
+@@ -3474,7 +3538,7 @@
    //#define  U_SLAVE_ADDRESS 0
    //#define  V_SLAVE_ADDRESS 0
    //#define  W_SLAVE_ADDRESS 0
@@ -276,7 +280,7 @@
    //#define E1_SLAVE_ADDRESS 0
    //#define E2_SLAVE_ADDRESS 0
    //#define E3_SLAVE_ADDRESS 0
-@@ -4265,9 +4325,7 @@
+@@ -4265,9 +4329,7 @@
  #if ENABLED(GCODE_MACROS)
    #define GCODE_MACROS_SLOTS       5  // Up to 10 may be used
    #define GCODE_MACROS_SLOT_SIZE  50  // Maximum length of a single macro
@@ -286,7 +290,7 @@
  #endif
  
  /**
-@@ -4562,9 +4620,7 @@
+@@ -4562,9 +4624,7 @@
  #if ENABLED(FREEZE_FEATURE)
    //#define FREEZE_PIN   -1   // Override the default (KILL) pin here
    #define FREEZE_STATE  LOW   // State of pin indicating freeze
@@ -296,7 +300,7 @@
    /**
     * Command P000 (REALTIME_REPORTING_COMMANDS and EMERGENCY_PARSER) or
     * FREEZE_PIN (FREEZE_FEATURE) initiates a soft feed hold that keeps
-@@ -4577,9 +4633,7 @@
+@@ -4577,9 +4637,7 @@
     * NOTE: Affects Laser PWM but DOES NOT pause Spindle, Fans, Heaters or other devices.
     */
    //#define SOFT_FEED_HOLD

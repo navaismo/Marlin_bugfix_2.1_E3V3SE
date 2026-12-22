@@ -3,6 +3,9 @@
 #if ENABLED(M9001_DRAW_PROTOCOL)
   #include "LcdDraw.h"
 #endif
+#if ENABLED(OCTOPRINT_FILE_BROWSER)
+  #include "HostBrowser.h"
+#endif
 
 bool serial_connection_active = false;
 
@@ -151,9 +154,21 @@ static void copy_title(char *dst, const size_t dstlen, const char *src) {
  *  S1        Open the print screen
  */
 void GcodeSuite::M9000() {
+  #if ENABLED(M9001_DRAW_PROTOCOL)
+    const char *args = parser.command_ptr;
+    while (*args && *args != ' ') ++args;
+    while (*args == ' ') ++args;
+    // Never interpret stale browser records as ordinary M9000 parameters when disabled.
+    if (*args == 'B' && args[1] == ' ') {
+      TERN_(OCTOPRINT_FILE_BROWSER, HostBrowser::receive(args));
+      return;
+    }
+  #endif
   if (parser.seen('A')) {
     serial_connection_active = parser.value_bool();
-    if (serial_connection_active && !marlin.printJobOngoing()) Goto_MainMenu();
+    TERN_(OCTOPRINT_FILE_BROWSER, HostBrowser::connection_changed());
+    if (serial_connection_active && !marlin.printJobOngoing()
+        && !TERN0(OCTOPRINT_FILE_BROWSER, HostBrowser::owns_screen())) Goto_MainMenu();
   }
 
   #if ENABLED(DWIN_RENDER_THUMBNAIL)
@@ -178,7 +193,7 @@ void GcodeSuite::M9000() {
 
   if (parser.boolval('S')) {
     #if ENABLED(M9001_DRAW_PROTOCOL)
-      if (marlin.printingIsPaused() || planner.has_blocks_queued() || marlin.wait_for_user
+      if (TERN0(OCTOPRINT_FILE_BROWSER, HostBrowser::blocks_legacy_start()) || marlin.printingIsPaused() || planner.has_blocks_queued() || marlin.wait_for_user
           || (checkkey != MainMenu && checkkey != SelectFile && checkkey != ThumbPrint && checkkey != M117Info)) return;
       HostPrint::clear_status();
     #endif

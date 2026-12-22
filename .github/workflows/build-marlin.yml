@@ -76,6 +76,10 @@ on:
         description: "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)"
         type: "boolean"
         default: false
+      octoprint_file_browser:
+        description: "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)"
+        type: "boolean"
+        default: false
       build_profile:
         description: "Build preset; explicit feature choices override its defaults"
         type: "choice"

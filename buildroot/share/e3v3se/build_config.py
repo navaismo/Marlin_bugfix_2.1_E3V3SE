@@ -142,6 +142,11 @@ def resolve(root=ROOT, profile=None, requested=None, inputs=None, environment=No
                 raise ConfigurationError(f'{name}=On requires SD; {target_name} is host-only.')
         for name, value in target['fixed_macros'].items():
             require(name, value, target_name + ' host protocol')
+    if enabled('OCTOPRINT_FILE_BROWSER'):
+        if target_name not in ('c13_pure_octoprint', 'c13_octorpint_cleanu_eva01', 'c14_pure_octoprint'):
+            raise ConfigurationError('OCTOPRINT_FILE_BROWSER is supported only on C13/C14 Pure OctoPrint and EVA01; no SD+host browser port is included.')
+        if not all(enabled(name) for name in ('OCTOPRINT_PLUGIN', 'M9001_DRAW_PROTOCOL', 'DWIN_RENDER_THUMBNAIL')) or enabled('SDSUPPORT'):
+            raise ConfigurationError('OCTOPRINT_FILE_BROWSER requires the host-only M9001 v2 plugin/thumbnail configuration; preserve its dependencies or disable the browser.')
     if enabled('AURA_DIAGNOSTICS') and not aura:
         raise ConfigurationError('AURA_DIAGNOSTICS=On requires AURA=On on a supported C13 branch; use Off/Auto otherwise.')
     if aura:

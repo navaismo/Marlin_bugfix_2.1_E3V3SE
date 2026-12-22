@@ -27,6 +27,7 @@ uint32_t now=100;
 uint32_t millis(){return now;}
 enum {MainMenu,ThumbPrint,ThumbTune,ThumbPrint_window,AdvancedPause,M117Info};
 int checkkey=ThumbPrint;
+constexpr int ThumbMROWS=4; int thumb_index_tune=0;
 bool OctoRefresh=true,hasThumbnail=true,isPaused=false,dwin_abort_flag=false;
 struct {bool pause_flag=false,Refresh_bottom_flag=false,pause_action=false,
  Level_check_start_flag=false,done_confirm_flag=false,print_finish=false,select_flag=false;int language=0;} HMI_flag;

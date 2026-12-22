@@ -42,3 +42,5 @@ These are this branch's actual dispatch inputs. Defaults below are the initial w
 - Pinput, where offered, derives FT Motion, resonance tests and the emergency parser. Skew menu derives Skew Correction. PLR derives both recovery and its LCD menu.
 - Existing C14 board/linker checks; C13 operational limits do not apply. Standard build eligibility checks remain enforced.
 - The source-specific firmware name is `v2.1.x Zelyonaya 1`; the compilation timestamp is separate from distribution metadata.
+
+`octoprint_file_browser` is an independent boolean option, OFF by default, for C13/C14 Pure OctoPrint and EVA01. It requires host-only M9001 v2 and the matching LCD plugin switch. Combined SD/host variants remain excluded.

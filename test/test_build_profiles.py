@@ -69,6 +69,27 @@ class BuildProfiles(unittest.TestCase):
         _, result = config.resolve(ROOT, requested={'FT_MOTION': False, 'DWIN_INPUT_SHAPING_MENU': True})
         self.assertTrue(result['resolved_options']['DWIN_INPUT_SHAPING_MENU'])
 
+    def test_host_browser_is_pure_eva_opt_in(self):
+        supported = ('c13_pure_octoprint', 'c13_octorpint_cleanu_eva01', 'c14_pure_octoprint')
+        for name, target in self.model['targets'].items():
+            self.assertEqual('octoprint_file_browser' in target['inputs'], name in supported)
+            if name in supported:
+                self.assertFalse(target['inputs']['octoprint_file_browser']['default'])
+        if self.model['target'] not in supported:
+            with self.assertRaises(config.ConfigurationError):
+                config.resolve(ROOT, requested={'OCTOPRINT_FILE_BROWSER': True})
+            return
+        self.assertFalse(config.state(config.snapshots(ROOT), 'OCTOPRINT_FILE_BROWSER'))
+        for profile in self.model['profiles']:
+            for value in (None, False, True):
+                inputs = {} if value is None else {'octoprint_file_browser': value}
+                texts, result = config.resolve(ROOT, profile=profile, inputs=inputs)
+                self.assertEqual(config.state(texts, 'OCTOPRINT_FILE_BROWSER'), bool(value))
+                self.assertEqual(result['resolved_options']['OCTOPRINT_FILE_BROWSER'], bool(value))
+        for dependency in ('OCTOPRINT_PLUGIN', 'M9001_DRAW_PROTOCOL', 'DWIN_RENDER_THUMBNAIL'):
+            with self.assertRaises(config.ConfigurationError):
+                config.resolve(ROOT, requested={'OCTOPRINT_FILE_BROWSER': True, dependency: False})
+
     def test_legacy_boolean_and_new_choice_interface(self):
         _, first = config.resolve(ROOT, requested={'DWIN_DIMM_MENU': 'false'})
         _, second = config.resolve(ROOT, inputs={'dwin_dimm_menu': False})

@@ -95,6 +95,9 @@
     ],
     "resonance_test": [
       "RESONANCE_TEST"
+    ],
+    "octoprint_file_browser": [
+      "OCTOPRINT_FILE_BROWSER"
     ]
   },
   "new_inputs": {
@@ -243,6 +246,11 @@
           "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
           "type": "boolean",
           "default": false
+        },
+        "octoprint_file_browser": {
+          "description": "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)",
+          "type": "boolean",
+          "default": false
         }
       },
       "fixed_macros": {
@@ -347,6 +355,11 @@
         },
         "x_routine_auto_offset": {
           "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        },
+        "octoprint_file_browser": {
+          "description": "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)",
           "type": "boolean",
           "default": false
         }
@@ -916,6 +929,11 @@
         },
         "x_routine_auto_offset": {
           "description": "X_ROUTINE_AUTO_OFFSET (Z offset, X pattern)",
+          "type": "boolean",
+          "default": false
+        },
+        "octoprint_file_browser": {
+          "description": "OCTOPRINT_FILE_BROWSER (C13 Pure/EVA native host files; enable in plugin too)",
           "type": "boolean",
           "default": false
         }
